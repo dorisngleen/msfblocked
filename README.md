@@ -19,6 +19,15 @@ This repo is a **working greybox**. The rooms, Mom and Dad are simple blocks for
 1. **Edit > Project Settings > XR Plug-in Management**: on the **Android** tab tick **OpenXR**, and under OpenXR add the **Meta Quest Touch Pro / Oculus Touch Controller Profile** and enable **Meta Quest Support**. On the **Windows** tab tick **OpenXR** too (for Quest Link testing).
 2. **File > Build Profiles** > Android > Switch Platform, then Build And Run with the Quest plugged in.
 
+## Real furniture and characters
+
+If **Furniture Mega Pack** and **Minimal Poly Free** are in `Assets`, **Child POV > Build Greybox Scene** uses them automatically:
+
+- Furniture is placed to match the original screenshots, and the matching grey blocks are switched off. To swap a piece (for example a different sofa), move it or resize it, edit `Assets/ChildPOV/FurnitureLayout.asset` and build again. Each entry has the prefab, position, which way its front faces, the space it must fit in, and an *Extra Turn* in case a model ends up backwards.
+- Mommy and Daddy become the Minimal Poly woman and man, scaled to 1.62 m and 1.75 m, with the pack's Stand and Walk animations hooked up (`Assets/ChildPOV/Animation/Parent.controller`). The controller also has the triggers *Shout, Stomp, Grab, Glare, Phone*. Drop more animations onto those to bring the fight to life.
+
+Both packs were made for URP, but this project uses Unity's built-in renderer, which is why they were pink. Their materials have been switched to the built-in Standard shader. If you ever import another URP pack, run **Child POV > Fix Pink Materials**.
+
 ## How the story works
 
 Select the **Story** object in the scene. Its children are the beats, one per storyboard panel, and they run top to bottom:

@@ -78,7 +78,9 @@ namespace ChildPOV
 
         public void Trigger(string trigger)
         {
-            if (animator != null && !string.IsNullOrEmpty(trigger)) animator.SetTrigger(trigger);
+            if (animator == null || string.IsNullOrEmpty(trigger)) return;
+            foreach (var p in animator.parameters)
+                if (p.name == trigger && p.type == AnimatorControllerParameterType.Trigger) { animator.SetTrigger(trigger); return; }
         }
 
         void TurnTowards(Vector3 dir)

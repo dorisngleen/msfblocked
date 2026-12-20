@@ -76,6 +76,18 @@ namespace ChildPOV.EditorTools
             var shoes = BuildShoes(apt);
             var liftDoors = BuildCorridorAndLift(outside);
 
+            // ---------- real furniture (Furniture Mega Pack), if it's in the project ----------
+            var placed = RealAssets.Dress(env);
+            if (placed.TryGetValue("Dining table", out var table))
+            {
+                float top = table.max.y;
+                var box = shoes.oldShoesOnTable.transform;
+                box.position = new Vector3(box.position.x, top + 0.065f, box.position.z);
+                foreach (var t in env.GetComponentsInChildren<Transform>(true))
+                    if (t.name == "Moving Box (on table)")
+                        t.position = new Vector3(t.position.x, top + t.localScale.y / 2 + 0.002f, t.position.z);
+            }
+
             // ---------- lights ----------
             PointLight("Light Living", new Vector3(2.6f, 2.5f, 7.8f), 7f, apt);
             PointLight("Light Bedroom", new Vector3(8.1f, 2.5f, 7.8f), 6f, apt);
@@ -398,6 +410,17 @@ namespace ChildPOV.EditorTools
             root.transform.SetParent(parent);
             var actor = root.AddComponent<StoryActor>();
             actor.who = who;
+
+            // Real character (Minimal Poly) if it's in the project, otherwise a block figure.
+            var real = RealAssets.AddCharacter(actor, height);
+            if (real != null)
+            {
+                actor.animator = real;
+                var cap = root.AddComponent<CapsuleCollider>();
+                cap.height = height; cap.center = new Vector3(0, height / 2, 0); cap.radius = 0.25f;
+                return actor;
+            }
+
             var model = Group("Placeholder Model (delete when adding real model)", root.transform);
 
             float s = height / 1.75f;
@@ -516,11 +539,11 @@ namespace ChildPOV.EditorTools
             {
                 (0.8f, 4.2f, 0, 0.55f, 10), (0.8f, 4.2f, 0.55f, 0.45f, 35), (1.6f, 4.8f, 0, 0.5f, -15),
                 (3.1f, 4.4f, 0, 0.6f, 20), (3.7f, 4.9f, 0, 0.45f, -5), (4.4f, 1.6f, 0, 0.5f, 40),
-                (0.7f, 1.4f, 0, 0.45f, 0), (2.0f, 2.45f, 0.755f, 0.3f, 15), (3.05f, 2.75f, 0.755f, 0.35f, -20),
+                (0.7f, 1.4f, 0, 0.45f, 0), (2.3f, 2.8f, 0.755f, 0.3f, 15), (2.9f, 2.75f, 0.755f, 0.3f, -20),
             };
             foreach (var b in spots)
             {
-                var box = Box("Moving Box", boxes, new Vector3(b.x, b.y + b.s * 0.45f, b.z), new Vector3(b.s, b.s * 0.9f, b.s * 0.9f), "Cardboard");
+                var box = Box(b.y > 0.7f ? "Moving Box (on table)" : "Moving Box", boxes, new Vector3(b.x, b.y + b.s * 0.45f, b.z), new Vector3(b.s, b.s * 0.9f, b.s * 0.9f), "Cardboard");
                 box.transform.rotation = Quaternion.Euler(0, b.rot, 0);
             }
             var flat = Box("Flat-packed Box", boxes, new Vector3(4.6f, 0.04f, 3.4f), new Vector3(0.9f, 0.08f, 0.7f), "CardboardLight");
