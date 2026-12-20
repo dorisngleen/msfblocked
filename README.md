@@ -2,15 +2,14 @@
 
 A VR experience from a child's point of view on moving day, while their parents fight. It follows the 9-panel storyboard.
 
-This repo is a **working greybox**. The rooms, Mom and Dad are simple blocks for now. The story system, child-height camera, dialogue, doors, lift and controller rumble are all real, so the whole experience can be built and tested before the final home scene and character models arrive. Then you swap them in (see [SWAP_IN_GUIDE.md](SWAP_IN_GUIDE.md)).
+This repo is a **working greybox**. The rooms are simple low-poly blocks, and Mom and Dad are the Minimal Poly characters. The story system, child-height camera, dialogue, doors, lift and controller rumble are all real, so the whole experience can be built and tested before the final home scene and character models arrive. Then you swap them in (see [SWAP_IN_GUIDE.md](SWAP_IN_GUIDE.md)).
 
 ## Quick start
 
-1. Install **Unity 6 (6000.0 LTS)** with **Android Build Support** (for Quest) from Unity Hub.
+1. Install **Unity 6000.3.13f1** with **Android Build Support** (for Quest) from Unity Hub.
 2. Unity Hub > **Add** > **Add project from disk** > pick this folder. The first open takes a few minutes while packages install.
-3. **Window > Package Manager > XR Interaction Toolkit > Samples > Starter Assets > Import.** This gives you the proper VR rig with hands and grabbing. (If Unity asks to fix Input System or interaction layers, click **Fix / Yes**.)
-4. Top menu **Child POV > Build Greybox Scene**. This creates `Assets/ChildPOV/Scenes/ChildPOV_Greybox.unity` with everything wired up.
-5. Press **Play**.
+3. Open **`Assets/ChildPOV/Scenes/ChildPOV_Greybox.unity`**. Everything is already in the scene file: rooms, Mom, Dad, the player rig, subtitles and all 9 beats. There is no menu to run.
+4. Press **Play**.
    - No headset: hold **right mouse** to look around. **N** skips to the next beat, **1-9** jumps to a beat, **R** restarts.
    - Quest Link / Air Link: just put the headset on.
 
@@ -19,14 +18,12 @@ This repo is a **working greybox**. The rooms, Mom and Dad are simple blocks for
 1. **Edit > Project Settings > XR Plug-in Management**: on the **Android** tab tick **OpenXR**, and under OpenXR add the **Meta Quest Touch Pro / Oculus Touch Controller Profile** and enable **Meta Quest Support**. On the **Windows** tab tick **OpenXR** too (for Quest Link testing).
 2. **File > Build Profiles** > Android > Switch Platform, then Build And Run with the Quest plugged in.
 
-## Real furniture and characters
+## Characters
 
-If **Furniture Mega Pack** and **Minimal Poly Free** are in `Assets`, **Child POV > Build Greybox Scene** uses them automatically:
+- Mommy and Daddy are the Minimal Poly woman and man (prefab instances under **Characters**), scaled to 1.62 m and 1.75 m, with the pack's Stand and Walk animations hooked up through `Assets/ChildPOV/Animation/Parent.controller`. The controller also has the triggers *Shout, Push, Stomp, Grab, PressButton*. Drop more animations onto those to bring the fight to life.
+- Daddy has two hairstyles under his `head_end` bone: **Hair (dark, memory)** and **Hair (grey, present day)**. Beats 1 and 8 switch on the grey one, beat 2 switches back to dark (see each beat's *On Beat Start*).
 
-- **Currently switched off** (the low-poly greybox furniture is used instead). To turn it back on, set `UseFurniturePack = true` in `GreyboxSceneBuilder.cs`. When on, furniture is placed to match the original screenshots, and the matching grey blocks are switched off. To swap a piece (for example a different sofa), move it or resize it, edit `Assets/ChildPOV/FurnitureLayout.asset` and build again. Each entry has the prefab, position, which way its front faces, the space it must fit in, and an *Extra Turn* in case a model ends up backwards.
-- Mommy and Daddy become the Minimal Poly woman and man, scaled to 1.62 m and 1.75 m, with the pack's Stand and Walk animations hooked up (`Assets/ChildPOV/Animation/Parent.controller`). The controller also has the triggers *Shout, Stomp, Grab, Glare, Phone*. Drop more animations onto those to bring the fight to life.
-
-Both packs were made for URP, but this project uses Unity's built-in renderer, which is why they were pink. Their materials have been switched to the built-in Standard shader. If you ever import another URP pack, run **Child POV > Fix Pink Materials**.
+Both packs were made for URP, but this project uses Unity's built-in renderer, which is why they were pink. Their materials have been switched to the built-in Standard shader. If you import another URP pack and it turns pink, switch its materials' shader to **Standard**.
 
 ## How the story works
 
@@ -40,7 +37,7 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 | 4 | The plush drops. Daddy: "Let's go." He grabs your arm and pulls you to the main door | Pulled along, rumble |
 | 5 | Shoes at the main door: "Daddy, tie.. (the shoes)" / "Faster..." / "HURRY UP!" | Look down at your feet |
 | 6 | Dragged down the corridor, a shoe slips off: "my... my shoe.." / "Daddy, why are you and mummy fighting.." | Pulled along |
-| 7 | In the lift, Daddy vents: "WHO SAYS WE'RE FIGHTING..." The light goes dark | Listen |
+| 7 | In the lift, Daddy vents: "WHO SAYS WE'RE FIGHTING..." | Listen |
 | 8 | Back at the packing table, a teenager again | Pick up the old shoes again |
 | 9 | End cards: "TOO LITTLE TO EXPLAIN, NOT TOO LITTLE TO FEEL." / MSF.gov.sg | Read |
 
@@ -63,9 +60,10 @@ Assets/ChildPOV/
   Scripts/Story     StoryManager, StoryBeat (the beat-by-beat system)
   Scripts/Player    PlayerRig (child height, teleport, glide, desktop look), Haptics
   Scripts/Actors    StoryActor (Mom/Dad: walk, face, animator triggers, voice)
-  Scripts/Props     SwingDoor (front door + slam), SlidingDoors (lift)
+  Scripts/Props     SwingDoor (doors + slam), SlidingDoors (lift), StoryProp (shoe box, plush)
   Scripts/UI        SubtitleDisplay (speech bubbles), ScreenFader (fades + flashback tint)
-  Editor            GreyboxSceneBuilder (menu: Child POV > Build Greybox Scene)
+  Scenes            ChildPOV_Greybox.unity (the whole experience)
+  Materials, Animation  greybox colours, Mom/Dad animator
   Audio, Models     put voiceover, SFX and models here
 ```
 

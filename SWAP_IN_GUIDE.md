@@ -13,7 +13,7 @@ The greybox was built so the real assets can replace it without redoing the stor
 
 1. Copy the whole `Assets/ChildPOV` folder into their project's `Assets` folder.
 2. Make sure their project has **XR Interaction Toolkit** (with the Starter Assets sample), **OpenXR** and **Input System** installed.
-3. Run **Child POV > Build Greybox Scene** once to get the rig, story and waypoints. Then copy the `Story`, `Waypoints`, `XR Origin` and `Characters` objects into their home scene.
+3. Open `Assets/ChildPOV/Scenes/ChildPOV_Greybox.unity`, copy the `Story`, `Waypoints`, `XR Origin (child)`, `Characters` and `XR Interaction Manager` objects, and paste them into their home scene.
 
 ## Replacing Mom and Dad
 
