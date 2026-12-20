@@ -1,0 +1,124 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.XR;
+
+namespace ChildPOV
+{
+    /// <summary>
+    /// Wraps the XR Origin so the story can move the player around and keep their eyes at a child's height.
+    /// Works with any rig: assign the rig root (XR Origin), its Camera Offset child and the head camera.
+    /// Without a headset (pressing Play in the editor) it falls back to a mouse-look desktop camera.
+    /// </summary>
+    public class PlayerRig : MonoBehaviour
+    {
+        [Header("Rig parts")]
+        [Tooltip("The XR Origin (root of the rig). Moving this moves the player.")]
+        public Transform rigRoot;
+        [Tooltip("The 'Camera Offset' child of the XR Origin. Its height is adjusted to make the player child-sized.")]
+        public Transform cameraOffset;
+        [Tooltip("The head camera (Main Camera under Camera Offset).")]
+        public Transform head;
+
+        [Header("Child height")]
+        [Tooltip("Eye height of a ~6 year old, in metres. Adults are ~1.6.")]
+        public float childEyeHeight = 1.1f;
+        [Tooltip("Re-measure the player's real head height and shrink them to child height when the scene starts.")]
+        public bool calibrateOnStart = true;
+
+        [Header("Desktop testing (no headset)")]
+        public bool desktopMouseLook = true;
+        public float mouseSensitivity = 0.15f;
+
+        float _yaw, _pitch;
+
+        public bool HeadsetActive => XRSettings.isDeviceActive;
+
+        void Reset()
+        {
+            rigRoot = transform;
+        }
+
+        IEnumerator Start()
+        {
+            if (!calibrateOnStart) yield break;
+            // Give the headset a moment to start tracking before measuring.
+            yield return new WaitForSeconds(0.5f);
+            CalibrateHeight();
+        }
+
+        /// <summary>Shifts the Camera Offset so the player's eyes sit at childEyeHeight, whatever their real height.</summary>
+        public void CalibrateHeight()
+        {
+            if (cameraOffset == null || head == null) return;
+            float realHeadHeight = HeadsetActive ? head.localPosition.y : 0f;
+            var p = cameraOffset.localPosition;
+            p.y = childEyeHeight - realHeadHeight;
+            cameraOffset.localPosition = p;
+        }
+
+        void Update()
+        {
+            if (HeadsetActive || !desktopMouseLook || head == null) return;
+            var mouse = Mouse.current;
+            if (mouse == null) return;
+            // Hold right mouse button to look around in the editor.
+            if (mouse.rightButton.isPressed)
+            {
+                Vector2 d = mouse.delta.ReadValue() * mouseSensitivity;
+                _yaw += d.x;
+                _pitch = Mathf.Clamp(_pitch - d.y, -85f, 85f);
+                head.localRotation = Quaternion.Euler(_pitch, _yaw, 0f);
+            }
+        }
+
+        /// <summary>Instantly places the player's head over the anchor, facing the anchor's forward.</summary>
+        public void TeleportTo(Transform anchor)
+        {
+            if (anchor == null || rigRoot == null || head == null) return;
+
+            // Rotate the rig around the head so the head faces the anchor's yaw.
+            float headYaw = Vector3.SignedAngle(Vector3.forward, Flat(head.forward), Vector3.up);
+            float targetYaw = anchor.eulerAngles.y;
+            rigRoot.RotateAround(head.position, Vector3.up, Mathf.DeltaAngle(headYaw, targetYaw));
+
+            // Then shift it so the head is above the anchor (keep the rig on the anchor's floor height).
+            Vector3 headOffset = head.position - rigRoot.position;
+            headOffset.y = 0f;
+            rigRoot.position = new Vector3(anchor.position.x, anchor.position.y, anchor.position.z) - headOffset;
+        }
+
+        /// <summary>Moves the player through the points at a fixed speed (used when Daddy drags the child along).</summary>
+        public IEnumerator GlideAlong(IList<Transform> path, float speed, bool faceDirection = false)
+        {
+            if (path == null || rigRoot == null || head == null) yield break;
+            foreach (var point in path)
+            {
+                if (point == null) continue;
+                while (true)
+                {
+                    Vector3 headFlat = head.position; headFlat.y = 0;
+                    Vector3 target = point.position; target.y = 0;
+                    Vector3 to = target - headFlat;
+                    float step = speed * Time.deltaTime;
+                    if (to.magnitude <= step) { rigRoot.position += to; break; }
+                    Vector3 move = to.normalized * step;
+                    rigRoot.position += move;
+                    if (faceDirection && !HeadsetActive)
+                    {
+                        // Only steer the view on desktop. Never rotate a VR player's view for them, it causes sickness.
+                        _yaw = Mathf.LerpAngle(_yaw, Quaternion.LookRotation(to).eulerAngles.y, Time.deltaTime * 2f);
+                        head.localRotation = Quaternion.Euler(_pitch, _yaw, 0f);
+                    }
+                    yield return null;
+                }
+            }
+        }
+
+        /// <summary>How far the player is looking down: 1 = straight down, 0 = level.</summary>
+        public float LookDownAmount => head == null ? 0f : Mathf.Clamp01(-head.forward.y);
+
+        static Vector3 Flat(Vector3 v) { v.y = 0; return v.sqrMagnitude < 1e-6f ? Vector3.forward : v.normalized; }
+    }
+}

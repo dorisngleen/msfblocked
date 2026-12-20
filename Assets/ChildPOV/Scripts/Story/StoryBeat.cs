@@ -1,0 +1,103 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
+
+namespace ChildPOV
+{
+    [Serializable]
+    public class DialogueLine
+    {
+        public Speaker speaker = Speaker.Daddy;
+        [TextArea(1, 3)] public string text;
+        [Tooltip("Optional voiceover clip. If empty, the subtitle stays up for a time based on its length.")]
+        public AudioClip clip;
+        [Tooltip("Seconds to wait before this line.")]
+        public float delayBefore = 0f;
+        [Tooltip("Extra seconds the subtitle stays up after the line ends.")]
+        public float holdAfter = 0.5f;
+        [Tooltip("Controller rumble while this line plays (e.g. 'Ouch! Pain!').")]
+        public bool rumble = false;
+    }
+
+    public enum CueAction { SnapTo, WalkTo, FacePlayer, AnimTrigger, Show, Hide }
+
+    [Serializable]
+    public class ActorCue
+    {
+        public StoryActor actor;
+        public CueAction action = CueAction.WalkTo;
+        [Tooltip("Waypoint for SnapTo / WalkTo.")]
+        public Transform target;
+        [Tooltip("Animator trigger for AnimTrigger (e.g. 'Shout', 'Phone'). Also fired at the start of a WalkTo if set.")]
+        public string animTrigger;
+        public float delay = 0f;
+        [Tooltip("Walk speed override. 0 = actor's default.")]
+        public float speed = 0f;
+        [Tooltip("Wait for this cue to finish before running the next cue in the list.")]
+        public bool waitUntilDone = true;
+        [Tooltip("Fired when this cue finishes, e.g. open the front door when Mommy reaches it. Actor can be empty for event-only cues.")]
+        public UnityEvent onCueDone = new UnityEvent();
+    }
+
+    public enum PlayerMove { StayPut, TeleportWithFade, TeleportInstant, GlideAlongPath }
+    public enum AdvanceWhen { AfterEverythingPlays, AfterSeconds, PlayerGrabs, PlayerLooksDown, PlayerReachesPoint, ManualOnly }
+
+    /// <summary>
+    /// One storyboard panel. Lives as a child of the StoryManager; beats run top to bottom.
+    /// Everything is set in the Inspector, so you can retime, rewrite lines and swap waypoints without code.
+    /// </summary>
+    public class StoryBeat : MonoBehaviour
+    {
+        [Header("What this beat is")]
+        public int storyboardPanel;
+        [TextArea(2, 4)] public string description;
+
+        [Header("Player")]
+        public PlayerMove playerMove = PlayerMove.StayPut;
+        [Tooltip("Where the child's eyes go (floor position + facing) for Teleport moves. Also used when you jump straight to this beat for testing.")]
+        public Transform playerAnchor;
+        [Tooltip("GlideAlongPath only: fade to black and move to the Player Anchor before the glide starts.")]
+        public bool fadeToAnchorFirst = false;
+        [Tooltip("Points the child is pulled through for GlideAlongPath.")]
+        public List<Transform> glidePath = new List<Transform>();
+        public float glideSpeed = 1.1f;
+        public float glideDelay = 0.5f;
+
+        [Header("Look & feel")]
+        [Tooltip("Warm sepia tint, for the flashback panel.")]
+        public bool flashback = false;
+        [Tooltip("Daddy gripping the child's arm: uneven controller rumble while the beat runs.")]
+        public bool armTugRumble = false;
+        public HandSide tugHand = HandSide.Right;
+        [Range(0, 1)] public float tugStrength = 0.6f;
+        [Tooltip("Optional ambience / sound effect started with this beat.")]
+        public AudioClip beatSound;
+
+        [Header("Characters")]
+        public List<ActorCue> actorCues = new List<ActorCue>();
+
+        [Header("Dialogue")]
+        public List<DialogueLine> lines = new List<DialogueLine>();
+
+        [Header("Moving on")]
+        public AdvanceWhen advanceWhen = AdvanceWhen.AfterEverythingPlays;
+        [Tooltip("If on, the player has to do the action first, then the dialogue plays (e.g. look down, then 'Daddy, tie...').")]
+        public bool playerActionBeforeDialogue = false;
+        public float seconds = 3f;
+        public XRBaseInteractable grabTarget;
+        [Range(0.3f, 1f)] public float lookDownThreshold = 0.65f;
+        public float lookDownHoldSeconds = 1.2f;
+        public Transform reachPoint;
+        public float reachRadius = 0.6f;
+        [Tooltip("Move on anyway after this many seconds, so a stuck player never gets lost. 0 = never.")]
+        public float fallbackTimeout = 30f;
+
+        [Header("Hooks (doors, props, sounds)")]
+        public UnityEvent onBeatStart = new UnityEvent();
+        public UnityEvent onBeatEnd = new UnityEvent();
+
+        public override string ToString() => $"Panel {storyboardPanel}: {name}";
+    }
+}

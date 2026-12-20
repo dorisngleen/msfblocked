@@ -1,0 +1,96 @@
+using System.Collections;
+using UnityEngine;
+
+namespace ChildPOV
+{
+    public enum Speaker { Child, Daddy, Mommy, Narrator }
+
+    /// <summary>
+    /// Mommy or Daddy. Works on the greybox capsule now and on your friend's real model later:
+    /// put this on the model's root, assign its Animator, and the story keeps working.
+    /// Animator parameters it uses if they exist: float "Speed", and any trigger names you type into beats.
+    /// </summary>
+    public class StoryActor : MonoBehaviour
+    {
+        public Speaker who = Speaker.Daddy;
+        [Tooltip("Optional. Your friend's character Animator (walking, fighting etc.).")]
+        public Animator animator;
+        [Tooltip("Plays this character's voice lines. Created automatically if empty.")]
+        public AudioSource voice;
+        public float walkSpeed = 1.4f;
+        public float turnSpeed = 360f;
+
+        static readonly int SpeedHash = Animator.StringToHash("Speed");
+        bool _hasSpeed;
+
+        void Awake()
+        {
+            if (animator == null) animator = GetComponentInChildren<Animator>();
+            if (animator != null)
+                foreach (var p in animator.parameters)
+                    if (p.nameHash == SpeedHash && p.type == AnimatorControllerParameterType.Float) _hasSpeed = true;
+            if (voice == null)
+            {
+                voice = gameObject.AddComponent<AudioSource>();
+                voice.spatialBlend = 1f;
+                voice.minDistance = 1.5f;
+                voice.playOnAwake = false;
+            }
+        }
+
+        public IEnumerator WalkTo(Transform target, float speed = -1f)
+        {
+            if (target == null) yield break;
+            if (speed <= 0) speed = walkSpeed;
+            SetSpeed(speed);
+            while (true)
+            {
+                Vector3 to = target.position - transform.position; to.y = 0;
+                float step = speed * Time.deltaTime;
+                if (to.magnitude <= step) { transform.position = new Vector3(target.position.x, transform.position.y, target.position.z); break; }
+                transform.position += to.normalized * step;
+                TurnTowards(to);
+                yield return null;
+            }
+            SetSpeed(0);
+            // Finish facing the way the waypoint faces.
+            float t = 0;
+            Quaternion end = Quaternion.Euler(0, target.eulerAngles.y, 0);
+            while (t < 0.4f) { transform.rotation = Quaternion.RotateTowards(transform.rotation, end, turnSpeed * Time.deltaTime); t += Time.deltaTime; yield return null; }
+        }
+
+        public void SnapTo(Transform target)
+        {
+            if (target == null) return;
+            transform.SetPositionAndRotation(target.position, Quaternion.Euler(0, target.eulerAngles.y, 0));
+        }
+
+        public IEnumerator FaceTowards(Vector3 worldPoint, float seconds = 0.5f)
+        {
+            float t = 0;
+            while (t < seconds)
+            {
+                TurnTowards(worldPoint - transform.position);
+                t += Time.deltaTime;
+                yield return null;
+            }
+        }
+
+        public void Trigger(string trigger)
+        {
+            if (animator != null && !string.IsNullOrEmpty(trigger)) animator.SetTrigger(trigger);
+        }
+
+        void TurnTowards(Vector3 dir)
+        {
+            dir.y = 0;
+            if (dir.sqrMagnitude < 1e-4f) return;
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(dir), turnSpeed * Time.deltaTime);
+        }
+
+        void SetSpeed(float s)
+        {
+            if (_hasSpeed) animator.SetFloat(SpeedHash, s);
+        }
+    }
+}
