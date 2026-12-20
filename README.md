@@ -34,16 +34,17 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 
 | # | Beat | What the player does |
 |---|------|----------------------|
-| 1 | Packing at the table. Mommy calls from the hallway: "Eh, faster leh! Movers are here liao.." | Pick up the "Old shoes" box |
-| 2 | Black screen, voices only: "Where do you always go...?" / "I'm outside trying to put food on the table..." | Listen |
-| 3 | The fight, watched from the hallway by the bedroom door, holding the yellow plush (warm memory tint) | Watch |
-| 4 | Same spot, no fade: Daddy shoves Mommy, stomps off and slams the front door | Watch, controllers jolt at the push |
-| 5 | The plush drops. Mommy: "Let's go." She grabs your arm and pulls you to the door | Pulled along, rumble |
-| 6 | Shoes at the door: "Mummy, tie.. (the shoes)" / "Faster..." / "HURRY UP!" | Look down at your feet |
-| 7 | Dragged down the corridor, a shoe slips off: "my... my shoe.." / "Mummy, why are you and daddy fighting.." | Pulled along |
-| 8 | In the lift, Mommy vents: "WHO SAYS WE'RE FIGHTING..." The light goes dark | Listen |
-| 9 | Back at the packing table (present day) | Pick up the old shoes again |
-| 10 | End cards: "TOO LITTLE TO EXPLAIN, NOT TOO LITTLE TO FEEL." / MSF.gov.sg | Read |
+| 1 | Present day, as a teenager (eyes at 1.5 m): packing at the far side of the table, facing the kitchen. To your right, older grey-haired Daddy at the main door: "Eh, faster leh! Movers are here liao.." | Look down at and pick up the old shoes |
+| 2 | Memory (warm tint, child height): the fight, watched from the hallway by the bedroom door, holding the yellow plush | Watch |
+| 3 | Same spot, no fade: Daddy shoves Mommy, she storms past you, "I CAN'T STAND YOU!", and slams the side door | Watch, controllers jolt at the push |
+| 4 | The plush drops. Daddy: "Let's go." He grabs your arm and pulls you to the main door | Pulled along, rumble |
+| 5 | Shoes at the main door: "Daddy, tie.. (the shoes)" / "Faster..." / "HURRY UP!" | Look down at your feet |
+| 6 | Dragged down the corridor, a shoe slips off: "my... my shoe.." / "Daddy, why are you and mummy fighting.." | Pulled along |
+| 7 | In the lift, Daddy vents: "WHO SAYS WE'RE FIGHTING..." The light goes dark | Listen |
+| 8 | Back at the packing table, a teenager again | Pick up the old shoes again |
+| 9 | End cards: "TOO LITTLE TO EXPLAIN, NOT TOO LITTLE TO FEEL." / MSF.gov.sg | Read |
+
+**Layout:** the main door (to the corridor and lift) is on the west wall between the living room and the kitchen. The side door on the east end of the hallway is the one Mommy storms out of.
 
 Each beat is edited in the Inspector, with no code needed:
 

@@ -65,6 +65,9 @@ namespace ChildPOV
         public float glideSpeed = 1.1f;
         public float glideDelay = 0.5f;
 
+        [Tooltip("Eye height for this beat in metres (e.g. 1.5 for the teenager in the present day). 0 = the rig's default child height.")]
+        public float eyeHeight = 0f;
+
         [Header("Look & feel")]
         [Tooltip("Keep the screen black for this beat (voices in the dark). The next beat fades back in.")]
         public bool stayBlack = false;

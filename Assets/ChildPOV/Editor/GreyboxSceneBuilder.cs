@@ -39,6 +39,7 @@ namespace ChildPOV.EditorTools
         const string MatFolder = Root + "/Materials";
         const float H = 2.7f;      // ceiling height
         const bool UseFurniturePack = false;
+        const float MainDoorZ = 3.45f;   // main door on the west wall, between the living room and the kitchen
         const float T = 0.12f;     // wall thickness
 
         static Dictionary<string, Material> _mats;
@@ -78,9 +79,11 @@ namespace ChildPOV.EditorTools
             BuildDiningKitchen(Group("Dining + Kitchen", apt));
             var hall = Group("Hallway", apt);
             BuildHallway(hall);
-            var frontDoor = BuildFrontDoor(hall);
+            var frontDoor = BuildFrontDoor(hall);   // side door (east) - Mommy storms out here
             var shoes = BuildShoes(apt);
+            var mainDoor = BuildMainDoor(apt);
             var liftDoors = BuildCorridorAndLift(outside);
+            BuildSideLanding(outside);
 
             // ---------- real furniture (Furniture Mega Pack), if it's in the project ----------
             // Off: Doris prefers the low-poly greybox furniture. Set UseFurniturePack = true to bring the pack back.
@@ -100,9 +103,9 @@ namespace ChildPOV.EditorTools
             PointLight("Light Bedroom", new Vector3(8.1f, 2.5f, 7.8f), 6f, apt);
             PointLight("Light Dining", new Vector3(2.6f, 2.5f, 2.8f), 7f, apt);
             PointLight("Light Hallway", new Vector3(8.0f, 2.5f, 4.4f), 5f, apt);
-            PointLight("Light Corridor A", new Vector3(13.5f, 2.5f, 4.1f), 5f, outside);
-            PointLight("Light Corridor B", new Vector3(17.0f, 2.5f, 4.1f), 5f, outside);
-            PointLight("Light Lift", new Vector3(20.1f, 2.4f, 4.1f), 3f, outside);
+            PointLight("Light Corridor A", new Vector3(-2.5f, 2.5f, MainDoorZ), 5f, outside);
+            PointLight("Light Corridor B", new Vector3(-6.0f, 2.5f, MainDoorZ), 5f, outside);
+            PointLight("Light Lift", new Vector3(-9.1f, 2.4f, MainDoorZ), 3f, outside);
 
             // ---------- player ----------
             var rig = BuildPlayerRig(out var head);
@@ -120,7 +123,7 @@ namespace ChildPOV.EditorTools
             var story = storyGo.AddComponent<StoryManager>();
             story.player = rig; story.subtitles = subtitles; story.fader = fader;
             story.actors = new List<StoryActor> { dad, mom };
-            BuildBeats(story, wp, dad, mom, frontDoor, liftDoors, shoes);
+            BuildBeats(story, wp, dad, mom, frontDoor, mainDoor, liftDoors, shoes);
 
             new GameObject("XR Interaction Manager").AddComponent<XRInteractionManager>();
 
@@ -137,42 +140,44 @@ namespace ChildPOV.EditorTools
         struct ShoeProps { public XRGrabInteractable oldShoesOnTable; public GameObject lostShoe; public StoryProp shoesBox; public StoryProp plush; }
 
         /// <summary>
-        /// The story, following the key visual video:
-        /// packing -> voices in the dark -> the fight (watched from the hallway) -> Daddy pushes Mommy and leaves ->
-        /// Mommy takes me -> shoes at the door -> dragged to the lift -> in the lift -> back at the table -> end cards.
-        /// Everything from the voices to the lift is a memory (warm tint).
+        /// The story (key visual video, with Doris's changes):
+        /// present day, a teenager packing; older grey-haired Daddy at the main door says hurry ->
+        /// memory: the fight, watched from the hallway holding a plush -> Daddy shoves Mommy, she storms out the side door ->
+        /// Daddy takes me -> shoes at the main door -> dragged to the lift -> Daddy vents in the lift ->
+        /// back at the table (present) -> end cards.
         /// </summary>
-        static void BuildBeats(StoryManager story, Transform wp, StoryActor dad, StoryActor mom, SwingDoor door, SlidingDoors lift, ShoeProps props)
+        static void BuildBeats(StoryManager story, Transform wp, StoryActor dad, StoryActor mom, SwingDoor sideDoor, SwingDoor mainDoor, SlidingDoors lift, ShoeProps props)
         {
             Transform W(string n, float x, float z, float yaw) { var t = new GameObject(n).transform; t.SetParent(wp); t.position = new Vector3(x, 0, z); t.rotation = Quaternion.Euler(0, yaw, 0); return t; }
+            const float Z = MainDoorZ;
+            const float TeenEyes = 1.5f;
 
-            // Child
-            var pTable = W("Child - at the packing table", 2.6f, 1.75f, 0);
+            // Child / teenager
+            var pTable = W("Teen - far side of the table, facing the kitchen", 2.6f, 3.45f, 180);
             var pWatch = W("Child - by bedroom door, watching the fight", 6.1f, 5.0f, -95);
-            var pPull1 = W("Child - pulled down the hallway", 7.8f, 4.35f, 90);
-            var pShoes = W("Child - at front door, shoes", 9.75f, 4.25f, 90);
-            var pOut1 = W("Child - out the door", 10.7f, 4.15f, 90);
-            var pOut2 = W("Child - corridor start", 12.0f, 4.1f, 90);
-            var pOut3 = W("Child - corridor", 13.6f, 4.1f, 90);
-            var pLiftFront = W("Child - in front of lift", 17.7f, 4.1f, 90);
-            var pInLift = W("Child - inside lift", 20.5f, 4.45f, -90);
-            // Mommy
-            var mPeek = W("Mommy - calling from the hallway", 4.9f, 4.6f, -141);
-            var mFight = W("Mommy - fight spot", 4.7f, 4.8f, -90);
-            var mPushed = W("Mommy - pushed back", 5.2f, 4.75f, -90);
-            var mAround = W("Mommy - steps round", 5.9f, 4.25f, 90);
-            var mToKid = W("Mommy - goes to child", 6.6f, 4.6f, -51);
-            var mDoor = W("Mommy - at front door", 10.5f, 3.85f, -90);
-            var mOut = W("Mommy - corridor", 14.4f, 4.0f, 90);
-            var mLift = W("Mommy - at lift", 18.4f, 3.8f, 90);
-            var mInLift = W("Mommy - inside lift, pressing buttons", 20.6f, 3.6f, -70);
+            var pW1 = W("Child - pulled across the dining area 1", 4.6f, 4.4f, -110);
+            var pW2 = W("Child - pulled across the dining area 2", 2.2f, 3.75f, -100);
+            var pShoes = W("Child - at main door, shoes", 0.95f, Z, -90);
+            var pC1 = W("Child - out the main door", 0.2f, Z, -90);
+            var pC2 = W("Child - corridor", -1.5f, Z, -90);
+            var pC3 = W("Child - corridor 2", -4.0f, Z, -90);
+            var pLiftFront = W("Child - in front of lift", -7.2f, Z, -90);
+            var pInLift = W("Child - inside lift", -9.3f, Z + 0.35f, 90);
             // Daddy
+            var dPresent = W("Daddy (present, older) - in the main doorway", 0.15f, Z, 90);
             var dFight = W("Daddy - fight spot", 3.7f, 4.7f, 90);
             var dLunge = W("Daddy - after pushing", 4.0f, 4.72f, 90);
-            var dHall1 = W("Daddy - storming off 1", 4.9f, 4.2f, 90);
-            var dHall2 = W("Daddy - storming off 2", 6.2f, 4.0f, 90);
-            var dDoor = W("Daddy - front door", 10.5f, 4.1f, 90);
-            var dGone = W("Daddy - gone", 12.2f, 4.1f, 90);
+            var dToKid = W("Daddy - goes to child", 5.55f, 4.75f, 65);
+            var dDoorIn = W("Daddy - by the main door", 0.7f, Z + 0.5f, 153);
+            var dCorr = W("Daddy - corridor", -3.5f, Z - 0.15f, -90);
+            var dLift = W("Daddy - at lift", -7.5f, Z - 0.45f, -90);
+            var dInLift = W("Daddy - inside lift, pressing buttons", -8.6f, Z - 0.6f, 125);
+            // Mommy
+            var mFight = W("Mommy - fight spot", 4.7f, 4.8f, -90);
+            var mPushed = W("Mommy - pushed back", 5.2f, 4.75f, -90);
+            var mHall = W("Mommy - storming down the hallway", 5.8f, 4.3f, 90);
+            var mSide = W("Mommy - side door", 10.5f, 4.1f, 90);
+            var mGone = W("Mommy - gone", 12.0f, 4.1f, 90);
 
             StoryBeat Beat(int n, string name, string desc)
             {
@@ -187,122 +192,127 @@ namespace ChildPOV.EditorTools
             DialogueLine Line(Speaker s, string text, float delay = 0, bool rumble = false)
                 => new DialogueLine { speaker = s, text = text, delayBefore = delay, rumble = rumble };
             void On(UnityEngine.Events.UnityEvent e, UnityEngine.Events.UnityAction a) => UnityEventTools.AddVoidPersistentListener(e, a);
+            void Set(UnityEngine.Events.UnityEvent e, GameObject go, bool active) { if (go) UnityEventTools.AddBoolPersistentListener(e, go.SetActive, active); }
 
-            // 1 - packing
-            var b1 = Beat(1, "Packing - the Old Shoes box", "I pack at our round table. In front of me is a box marked 'Old shoes'. Mommy calls from the hallway: the movers are here.");
-            b1.playerMove = PlayerMove.TeleportWithFade; b1.playerAnchor = pTable;
-            On(b1.onBeatStart, door.Close); On(b1.onBeatStart, props.shoesBox.ResetToStart); On(b1.onBeatStart, props.plush.ResetToStart);
-            UnityEventTools.AddBoolPersistentListener(b1.onBeatStart, props.lostShoe.SetActive, false);
-            b1.actorCues.Add(Cue(dad, CueAction.Hide));
-            b1.actorCues.Add(Cue(mom, CueAction.SnapTo, mPeek));
-            b1.actorCues.Add(Cue(mom, CueAction.Show));
-            b1.lines.Add(Line(Speaker.Mommy, "Eh, faster leh! Movers are here liao..", 2.5f));
+            GameObject FindChild(Component root, string name)
+            {
+                foreach (var t in root.GetComponentsInChildren<Transform>(true)) if (t.name == name) return t.gameObject;
+                return null;
+            }
+            var dadHairDark = FindChild(dad, "Hair (dark, memory)");
+            var dadHairGrey = FindChild(dad, "Hair (grey, present day)");
+            void PresentDay(StoryBeat b) { Set(b.onBeatStart, dadHairGrey, true); Set(b.onBeatStart, dadHairDark, false); }
+            void Memory(StoryBeat b) { Set(b.onBeatStart, dadHairGrey, false); Set(b.onBeatStart, dadHairDark, true); }
+
+            // 1 - present day: packing, older Daddy at the main door
+            var b1 = Beat(1, "Packing - Old Shoes (present day)", "Now a teenager, I pack at our table facing the kitchen and look down at my old shoes. To my right, older grey-haired Daddy calls from the main door.");
+            b1.playerMove = PlayerMove.TeleportWithFade; b1.playerAnchor = pTable; b1.eyeHeight = TeenEyes;
+            PresentDay(b1);
+            On(b1.onBeatStart, sideDoor.Close); On(b1.onBeatStart, mainDoor.Open); On(b1.onBeatStart, lift.Close);
+            On(b1.onBeatStart, props.shoesBox.ResetToStart); On(b1.onBeatStart, props.plush.ResetToStart);
+            Set(b1.onBeatStart, props.lostShoe, false);
+            b1.actorCues.Add(Cue(mom, CueAction.Hide));
+            b1.actorCues.Add(Cue(dad, CueAction.SnapTo, dPresent));
+            b1.actorCues.Add(Cue(dad, CueAction.Show));
+            b1.lines.Add(Line(Speaker.Daddy, "Eh, faster leh! Movers are here liao..", 3.0f));
             b1.advanceWhen = AdvanceWhen.PlayerGrabs; b1.grabTarget = props.oldShoesOnTable; b1.fallbackTimeout = 25f;
 
-            // 2 - black screen, voices only
-            var b2 = Beat(2, "Voices in the dark", "Black screen. I only hear them.");
-            b2.playerMove = PlayerMove.TeleportWithFade; b2.playerAnchor = pWatch; b2.stayBlack = true; b2.flashback = true;
-            b2.fadeSecondsOverride = 1.2f;
-            On(b2.onBeatStart, props.shoesBox.ResetToStart); On(b2.onBeatStart, props.plush.Hold);
+            // 2 - memory: the fight, watched from the hallway
+            var b2 = Beat(2, "Memory - the fight", "I'm small again, peeking from the hallway with my yellow plush. They are very loud and scary.");
+            b2.playerMove = PlayerMove.TeleportWithFade; b2.playerAnchor = pWatch; b2.flashback = true; b2.fadeSecondsOverride = 1.2f;
+            Memory(b2);
+            On(b2.onBeatStart, mainDoor.Close); On(b2.onBeatStart, props.shoesBox.ResetToStart); On(b2.onBeatStart, props.plush.Hold);
             b2.actorCues.Add(Cue(dad, CueAction.SnapTo, dFight)); b2.actorCues.Add(Cue(dad, CueAction.Show));
             b2.actorCues.Add(Cue(mom, CueAction.SnapTo, mFight)); b2.actorCues.Add(Cue(mom, CueAction.Show));
-            b2.lines.Add(Line(Speaker.Mommy, "Where do you always go, why are you always out?", 1.0f));
-            b2.lines.Add(Line(Speaker.Daddy, "I'm outside trying to put food on the table and caring for our bloody family lah!", 0.3f));
-            b2.advanceWhen = AdvanceWhen.AfterSeconds; b2.seconds = 0.5f;
+            b2.actorCues.Add(Cue(mom, CueAction.AnimTrigger, null, "Shout", 0.8f));
+            b2.actorCues.Add(Cue(dad, CueAction.AnimTrigger, null, "Shout", 3.0f));
+            b2.lines.Add(Line(Speaker.Mommy, "Where do you always go, why are you always out?", 0.8f));
+            b2.lines.Add(Line(Speaker.Daddy, "I'm outside trying to put food on the table and caring for our bloody family lah!", 0.2f));
+            b2.lines.Add(Line(Speaker.Mommy, "Walao, you can't even pick your son up from school... what kind of husband are you??", 0.2f));
+            b2.lines.Add(Line(Speaker.Daddy, "It was one bloody time, stop bringing it up leh!", 0.2f));
 
-            // 3 - the fight, from the hallway, holding my plush
-            var b3 = Beat(3, "The fight", "I peek from the hallway, holding my yellow plush. They are very loud and scary.");
+            // 3 - same spot, no fade: Daddy shoves Mommy, she storms out the side door
+            var b3 = Beat(3, "Daddy pushes Mommy - she storms out", "Daddy shoves Mommy. She stomps past me down the hallway and slams the side door.");
             b3.playerMove = PlayerMove.StayPut; b3.playerAnchor = pWatch; b3.flashback = true;
-            On(b3.onBeatStart, props.plush.Hold);
             b3.actorCues.Add(Cue(dad, CueAction.SnapTo, dFight)); b3.actorCues.Add(Cue(mom, CueAction.SnapTo, mFight));
-            b3.actorCues.Add(Cue(dad, CueAction.Show)); b3.actorCues.Add(Cue(mom, CueAction.Show));
-            b3.actorCues.Add(Cue(mom, CueAction.AnimTrigger, null, "Shout", 0.5f));
-            b3.actorCues.Add(Cue(dad, CueAction.AnimTrigger, null, "Shout", 3.5f));
-            b3.lines.Add(Line(Speaker.Mommy, "Walao, you can't even pick your son up from school... what kind of husband are you??", 0.6f));
-            b3.lines.Add(Line(Speaker.Daddy, "It was one bloody time, stop bringing it up leh!", 0.2f));
-
-            // 4 - Daddy pushes Mommy and storms out (same spot, no fade)
-            var b4 = Beat(4, "Daddy pushes Mommy and storms out", "Daddy shoves Mommy, then stomps off down the hallway and slams the front door.");
-            b4.playerMove = PlayerMove.StayPut; b4.playerAnchor = pWatch; b4.flashback = true;
-            b4.actorCues.Add(Cue(dad, CueAction.SnapTo, dFight)); b4.actorCues.Add(Cue(mom, CueAction.SnapTo, mFight));
-            b4.actorCues.Add(Cue(dad, CueAction.AnimTrigger, null, "Push", 0.3f));
-            b4.actorCues.Add(Cue(dad, CueAction.Shove, dLunge, null, 0, false, 0.25f));
+            b3.actorCues.Add(Cue(dad, CueAction.AnimTrigger, null, "Push", 0.3f));
+            b3.actorCues.Add(Cue(dad, CueAction.Shove, dLunge, null, 0, false, 0.25f));
             var shoved = Cue(mom, CueAction.Shove, mPushed, null, 0.12f, true, 0.35f);
             On(shoved.onCueDone, story.PushRumble);
-            b4.actorCues.Add(shoved);
-            b4.actorCues.Add(Cue(dad, CueAction.WalkTo, dHall1, "Stomp", 1.0f, true, 1.9f));
-            b4.actorCues.Add(Cue(dad, CueAction.WalkTo, dHall2, null, 0, true, 1.9f));
-            var dadAtDoor = Cue(dad, CueAction.WalkTo, dDoor, null, 0, true, 1.9f);
-            On(dadAtDoor.onCueDone, door.Open);
-            b4.actorCues.Add(dadAtDoor);
-            b4.actorCues.Add(Cue(dad, CueAction.WalkTo, dGone, null, 0.4f, true, 1.9f));
-            var dadGone = Cue(dad, CueAction.Hide);
-            On(dadGone.onCueDone, door.Slam);
-            b4.actorCues.Add(dadGone);
+            b3.actorCues.Add(shoved);
+            b3.actorCues.Add(Cue(mom, CueAction.WalkTo, mHall, "Stomp", 0.9f, true, 1.9f));
+            var atSide = Cue(mom, CueAction.WalkTo, mSide, null, 0, true, 1.9f);
+            On(atSide.onCueDone, sideDoor.Open);
+            b3.actorCues.Add(atSide);
+            b3.actorCues.Add(Cue(mom, CueAction.WalkTo, mGone, null, 0.4f, true, 1.9f));
+            var momGone = Cue(mom, CueAction.Hide);
+            On(momGone.onCueDone, sideDoor.Slam);
+            b3.actorCues.Add(momGone);
+            b3.lines.Add(Line(Speaker.Mommy, "I CAN'T STAND YOU!", 1.6f));
 
-            // 5 - Mommy takes me; I drop my plush
-            var b5 = Beat(5, "Mommy - Let's go", "My plush falls at Mommy's feet. She grabs my arm and pulls me to the front door.");
-            b5.playerMove = PlayerMove.GlideAlongPath; b5.playerAnchor = pWatch;
-            b5.glidePath.Add(pPull1); b5.glidePath.Add(pShoes);
-            b5.glideDelay = 4.0f; b5.glideSpeed = 0.9f; b5.armTugRumble = true; b5.flashback = true;
-            On(b5.onBeatStart, props.plush.Drop);
-            b5.actorCues.Add(Cue(mom, CueAction.SnapTo, mPushed));
-            b5.actorCues.Add(Cue(mom, CueAction.FacePlayer, null, null, 1.0f));
-            b5.actorCues.Add(Cue(mom, CueAction.WalkTo, mAround, null, 0, true, 1.3f));
-            b5.actorCues.Add(Cue(mom, CueAction.WalkTo, mToKid, null, 0, true, 1.2f));
-            b5.actorCues.Add(Cue(mom, CueAction.AnimTrigger, null, "Grab"));
-            b5.actorCues.Add(Cue(mom, CueAction.WalkTo, mDoor, null, 1.0f, true, 1.0f));
-            b5.lines.Add(Line(Speaker.Mommy, "Let's go.", 2.2f, true));
+            // 4 - Daddy takes me; the plush drops
+            var b4 = Beat(4, "Daddy - Let's go", "My plush falls. Daddy grabs my arm and pulls me to the main door.");
+            b4.playerMove = PlayerMove.GlideAlongPath; b4.playerAnchor = pWatch; b4.flashback = true;
+            b4.glidePath.Add(pW1); b4.glidePath.Add(pW2); b4.glidePath.Add(pShoes);
+            b4.glideDelay = 3.6f; b4.glideSpeed = 1.0f; b4.armTugRumble = true;
+            On(b4.onBeatStart, props.plush.Drop);
+            b4.actorCues.Add(Cue(dad, CueAction.SnapTo, dLunge));
+            b4.actorCues.Add(Cue(dad, CueAction.FacePlayer, null, null, 0.8f));
+            b4.actorCues.Add(Cue(dad, CueAction.WalkTo, dToKid, null, 0, true, 1.3f));
+            b4.actorCues.Add(Cue(dad, CueAction.AnimTrigger, null, "Grab"));
+            b4.actorCues.Add(Cue(dad, CueAction.WalkTo, dDoorIn, null, 0.9f, true, 1.1f));
+            b4.lines.Add(Line(Speaker.Daddy, "Let's go.", 2.2f, true));
 
-            // 6 - shoes at the front door
-            var b6 = Beat(6, "Shoes at the door", "I look down at my shoes and ask Mommy to tie them. She tells me to hurry.");
-            b6.playerMove = PlayerMove.StayPut; b6.playerAnchor = pShoes; b6.flashback = true;
-            b6.actorCues.Add(Cue(mom, CueAction.SnapTo, mDoor));
-            b6.actorCues.Add(Cue(mom, CueAction.FacePlayer));
-            b6.advanceWhen = AdvanceWhen.PlayerLooksDown; b6.playerActionBeforeDialogue = true; b6.fallbackTimeout = 15f;
-            b6.lines.Add(Line(Speaker.Child, "Mummy, tie.. (the shoes)", 0.3f));
-            b6.lines.Add(Line(Speaker.Mommy, "Faster...", 0.3f));
-            b6.lines.Add(Line(Speaker.Mommy, "HURRY UP!", 0.6f, true));
+            // 5 - shoes at the main door
+            var b5 = Beat(5, "Shoes at the main door", "I look down at my shoes and ask Daddy to tie them. He tells me to hurry.");
+            b5.playerMove = PlayerMove.StayPut; b5.playerAnchor = pShoes; b5.flashback = true;
+            b5.actorCues.Add(Cue(dad, CueAction.SnapTo, dDoorIn));
+            b5.actorCues.Add(Cue(dad, CueAction.FacePlayer));
+            b5.advanceWhen = AdvanceWhen.PlayerLooksDown; b5.playerActionBeforeDialogue = true; b5.fallbackTimeout = 15f;
+            b5.lines.Add(Line(Speaker.Child, "Daddy, tie.. (the shoes)", 0.3f));
+            b5.lines.Add(Line(Speaker.Daddy, "Faster...", 0.3f));
+            b5.lines.Add(Line(Speaker.Daddy, "HURRY UP!", 0.6f, true));
 
-            // 7 - dragged out to the lift, losing a shoe
-            var b7 = Beat(7, "Dragged to the lift", "Mommy drags me out by the wrist. My shoe slips off. I ask why they are fighting.");
-            b7.playerMove = PlayerMove.GlideAlongPath; b7.playerAnchor = pShoes; b7.flashback = true;
-            b7.glidePath.Add(pOut1); b7.glidePath.Add(pOut2); b7.glidePath.Add(pOut3); b7.glidePath.Add(pLiftFront);
-            b7.glideDelay = 0.8f; b7.glideSpeed = 1.2f; b7.armTugRumble = true; b7.tugStrength = 0.75f;
-            On(b7.onBeatStart, door.Open);
-            UnityEventTools.AddBoolPersistentListener(b7.onBeatStart, props.lostShoe.SetActive, true);
-            On(b7.onBeatEnd, lift.Open);
-            b7.actorCues.Add(Cue(mom, CueAction.SnapTo, mDoor));
-            b7.actorCues.Add(Cue(mom, CueAction.WalkTo, mOut, null, 0.6f, true, 1.25f));
-            b7.actorCues.Add(Cue(mom, CueAction.WalkTo, mLift, null, 0, true, 1.3f));
-            b7.lines.Add(Line(Speaker.Child, "my... my shoe..", 1.6f));
-            b7.lines.Add(Line(Speaker.Child, "Mummy, why are you and daddy fighting..", 2.5f));
+            // 6 - dragged to the lift, losing a shoe
+            var b6 = Beat(6, "Dragged to the lift", "Daddy drags me out by the wrist. My shoe slips off. I ask why they are fighting.");
+            b6.playerMove = PlayerMove.GlideAlongPath; b6.playerAnchor = pShoes; b6.flashback = true;
+            b6.glidePath.Add(pC1); b6.glidePath.Add(pC2); b6.glidePath.Add(pC3); b6.glidePath.Add(pLiftFront);
+            b6.glideDelay = 0.8f; b6.glideSpeed = 1.2f; b6.armTugRumble = true; b6.tugStrength = 0.75f;
+            On(b6.onBeatStart, mainDoor.Open);
+            Set(b6.onBeatStart, props.lostShoe, true);
+            On(b6.onBeatEnd, lift.Open);
+            b6.actorCues.Add(Cue(dad, CueAction.SnapTo, dDoorIn));
+            b6.actorCues.Add(Cue(dad, CueAction.WalkTo, dCorr, null, 0.4f, true, 1.3f));
+            b6.actorCues.Add(Cue(dad, CueAction.WalkTo, dLift, null, 0, true, 1.3f));
+            b6.lines.Add(Line(Speaker.Child, "my... my shoe..", 1.6f));
+            b6.lines.Add(Line(Speaker.Child, "Daddy, why are you and mummy fighting..", 2.0f));
 
-            // 8 - in the lift
-            var b8 = Beat(8, "In the lift", "Mommy presses the buttons and vents. The light goes dark.");
-            b8.playerMove = PlayerMove.TeleportWithFade; b8.playerAnchor = pInLift; b8.flashback = true;
-            On(b8.onBeatStart, lift.Close);
-            b8.actorCues.Add(Cue(mom, CueAction.SnapTo, mInLift));
-            b8.actorCues.Add(Cue(mom, CueAction.AnimTrigger, null, "PressButton", 0.5f));
-            b8.lines.Add(Line(Speaker.Mommy, "WHO SAYS WE'RE FIGHTING", 0.8f));
-            b8.lines.Add(Line(Speaker.Mommy, "He's always arguing with me about so many pointless things..", 0.4f));
-            b8.lines.Add(Line(Speaker.Mommy, "and why can't he just accept that he's in the wrong for once?", 0.2f));
-            b8.lines.Add(Line(Speaker.Mommy, "and like somehow he doesn't even come home you know..", 0.2f));
-            b8.advanceWhen = AdvanceWhen.AfterSeconds; b8.seconds = 1.0f;
+            // 7 - in the lift
+            var b7 = Beat(7, "In the lift", "Daddy presses the buttons and vents. The light goes dark.");
+            b7.playerMove = PlayerMove.TeleportWithFade; b7.playerAnchor = pInLift; b7.flashback = true;
+            On(b7.onBeatStart, lift.Close); On(b7.onBeatStart, mainDoor.Close);
+            b7.actorCues.Add(Cue(dad, CueAction.SnapTo, dInLift));
+            b7.actorCues.Add(Cue(dad, CueAction.AnimTrigger, null, "PressButton", 0.5f));
+            b7.lines.Add(Line(Speaker.Daddy, "WHO SAYS WE'RE FIGHTING", 0.8f));
+            b7.lines.Add(Line(Speaker.Daddy, "She's always arguing with me about so many pointless things..", 0.4f));
+            b7.lines.Add(Line(Speaker.Daddy, "and why can't she just accept that she's in the wrong for once?", 0.2f));
+            b7.lines.Add(Line(Speaker.Daddy, "and like somehow she doesn't even come home you know..", 0.2f));
+            b7.advanceWhen = AdvanceWhen.AfterSeconds; b7.seconds = 1.0f;
 
-            // 9 - back at the table
-            var b9 = Beat(9, "Back at the table", "Back at the packing table. I hold my old shoes over the box again.");
-            b9.playerMove = PlayerMove.TeleportWithFade; b9.playerAnchor = pTable; b9.fadeSecondsOverride = 3f;
-            On(b9.onBeatStart, props.shoesBox.ResetToStart); On(b9.onBeatStart, props.plush.ResetToStart);
-            On(b9.onBeatStart, door.Close); On(b9.onBeatStart, lift.Close);
-            UnityEventTools.AddBoolPersistentListener(b9.onBeatStart, props.lostShoe.SetActive, false);
-            b9.actorCues.Add(Cue(mom, CueAction.Hide)); b9.actorCues.Add(Cue(dad, CueAction.Hide));
-            b9.advanceWhen = AdvanceWhen.PlayerGrabs; b9.grabTarget = props.oldShoesOnTable; b9.fallbackTimeout = 20f;
+            // 8 - back at the table (present day)
+            var b8 = Beat(8, "Back at the table (present day)", "Back at the packing table, a teenager again. I hold my old shoes over the box.");
+            b8.playerMove = PlayerMove.TeleportWithFade; b8.playerAnchor = pTable; b8.eyeHeight = TeenEyes; b8.fadeSecondsOverride = 3f;
+            PresentDay(b8);
+            On(b8.onBeatStart, props.shoesBox.ResetToStart); On(b8.onBeatStart, props.plush.ResetToStart);
+            On(b8.onBeatStart, sideDoor.Close); On(b8.onBeatStart, mainDoor.Close); On(b8.onBeatStart, lift.Close);
+            Set(b8.onBeatStart, props.lostShoe, false);
+            b8.actorCues.Add(Cue(mom, CueAction.Hide)); b8.actorCues.Add(Cue(dad, CueAction.Hide));
+            b8.advanceWhen = AdvanceWhen.PlayerGrabs; b8.grabTarget = props.oldShoesOnTable; b8.fallbackTimeout = 20f;
 
-            // 10 - end cards
-            var b10 = Beat(10, "End cards", "Too little to explain, not too little to feel.");
-            b10.playerMove = PlayerMove.StayPut; b10.fadeSecondsOverride = 1.5f; b10.cardSeconds = 5f;
-            b10.cards = new[]
+            // 9 - end cards
+            var b9 = Beat(9, "End cards", "Too little to explain, not too little to feel.");
+            b9.playerMove = PlayerMove.StayPut; b9.eyeHeight = TeenEyes; b9.fadeSecondsOverride = 1.5f; b9.cardSeconds = 5f;
+            b9.cards = new[]
             {
                 "TOO LITTLE TO EXPLAIN,\nNOT TOO LITTLE TO FEEL.",
                 "Don't let your problems affect your children.\nSeek help and guidance at MSF.gov.sg today.",
@@ -518,7 +528,9 @@ namespace ChildPOV.EditorTools
 
             // outer walls
             Wall("Wall South", shell, new Vector3(0, 0, 0), new Vector3(11, 0, 0), "Wall");
-            Wall("Wall West", shell, new Vector3(0, 0, 0), new Vector3(0, 0, 10), "Wall");
+            Wall("Wall West (kitchen)", shell, new Vector3(0, 0, 0), new Vector3(0, 0, MainDoorZ - 0.5f), "Wall");
+            Wall("Wall West (living)", shell, new Vector3(0, 0, MainDoorZ + 0.5f), new Vector3(0, 0, 10), "Wall");
+            Box("Wall West (door header)", shell, new Vector3(0, (H + 2.1f) / 2, MainDoorZ), new Vector3(T, H - 2.1f, 1.0f), "Wall");
             Wall("Wall North (living)", shell, new Vector3(0, 0, 10), new Vector3(5.2f, 0, 10), "Wall");
             Wall("Wall North (bedroom)", shell, new Vector3(5.2f, 0, 10), new Vector3(11, 0, 10), "Teal");
             Wall("Wall East (bedroom)", shell, new Vector3(11, 0, 5.6f), new Vector3(11, 0, 10), "Teal");
@@ -539,7 +551,7 @@ namespace ChildPOV.EditorTools
             // windows (dark panels)
             Box("Window Living", shell, new Vector3(2.6f, 1.5f, 9.93f), new Vector3(2.4f, 1.1f, 0.04f), "Window");
             Box("Window Bedroom", shell, new Vector3(7.6f, 1.5f, 9.93f), new Vector3(2.0f, 1.0f, 0.04f), "Window");
-            Box("Window Kitchen", shell, new Vector3(0.07f, 1.6f, 2.6f), new Vector3(0.04f, 0.9f, 1.4f), "Window");
+            Box("Window Kitchen", shell, new Vector3(0.07f, 1.6f, 1.6f), new Vector3(0.04f, 0.9f, 1.2f), "Window");
         }
 
         static void BuildLivingRoom(Transform g)
@@ -584,16 +596,16 @@ namespace ChildPOV.EditorTools
             Box("Dining Table Top", g, new Vector3(2.6f, 0.73f, 2.6f), new Vector3(1.6f, 0.05f, 0.95f), "White");
             foreach (var x in new[] { 1.9f, 3.3f }) foreach (var z in new[] { 2.2f, 3.0f })
                 Box("Table Leg", g, new Vector3(x, 0.36f, z), new Vector3(0.06f, 0.72f, 0.06f), "Wood");
-            Chair(g, new Vector3(2.2f, 0, 3.3f), 180); Chair(g, new Vector3(3.0f, 0, 3.3f), 180);
+            Chair(g, new Vector3(2.2f, 0, 1.9f), 0); Chair(g, new Vector3(3.0f, 0, 1.9f), 0);
             Chair(g, new Vector3(3.8f, 0, 2.6f), -90);
 
             // moving boxes (from the moving-day screenshot)
             var boxes = Group("Moving Boxes", g);
             var spots = new (float x, float z, float y, float s, float rot)[]
             {
-                (0.8f, 4.2f, 0, 0.55f, 10), (0.8f, 4.2f, 0.55f, 0.45f, 35), (1.6f, 4.8f, 0, 0.5f, -15),
-                (1.5f, 3.9f, 0, 0.6f, 20), (2.35f, 4.95f, 0, 0.45f, -5), (4.4f, 1.6f, 0, 0.5f, 40),
-                (0.7f, 1.4f, 0, 0.45f, 0), (2.3f, 2.8f, 0.755f, 0.3f, 15), (2.9f, 2.75f, 0.755f, 0.3f, -20),
+                (0.6f, 5.3f, 0, 0.55f, 10), (0.6f, 5.3f, 0.55f, 0.45f, 35), (1.5f, 5.35f, 0, 0.5f, -15),
+                (1.0f, 1.1f, 0, 0.6f, 20), (2.35f, 5.1f, 0, 0.45f, -5), (4.4f, 1.6f, 0, 0.5f, 40),
+                (0.7f, 1.4f, 0, 0.45f, 0), (1.95f, 2.35f, 0.755f, 0.3f, 15), (3.2f, 2.3f, 0.755f, 0.3f, -20),
             };
             foreach (var b in spots)
             {
@@ -602,7 +614,7 @@ namespace ChildPOV.EditorTools
             }
             var flat = Box("Flat-packed Box", boxes, new Vector3(4.6f, 0.04f, 3.4f), new Vector3(0.9f, 0.08f, 0.7f), "CardboardLight");
             flat.transform.rotation = Quaternion.Euler(0, 25, 0);
-            var leaning = Box("Leaning Box", boxes, new Vector3(0.45f, 0.6f, 3.4f), new Vector3(0.3f, 1.2f, 0.3f), "CardboardLight");
+            var leaning = Box("Leaning Box", boxes, new Vector3(3.8f, 0.6f, 1.0f), new Vector3(0.3f, 1.2f, 0.3f), "CardboardLight");
             leaning.transform.rotation = Quaternion.Euler(0, 0, -25);
         }
 
@@ -647,7 +659,7 @@ namespace ChildPOV.EditorTools
             // Panel 1: the box marked "Old shoes" on the dining table, with the baby shoes in it. Grabbable.
             var oldBox = new GameObject("Old Shoes Box (grab me)");
             oldBox.transform.SetParent(props);
-            oldBox.transform.position = new Vector3(2.6f, 0.82f, 2.3f);
+            oldBox.transform.position = new Vector3(2.6f, 0.82f, 2.85f);
             LocalBox("Box", oldBox.transform, Vector3.zero, new Vector3(0.4f, 0.12f, 0.3f), "CardboardLight");
             LocalBox("Label 'Old shoes'", oldBox.transform, new Vector3(0, 0.061f, 0), new Vector3(0.2f, 0.002f, 0.12f), "White");
             LocalBox("Baby Shoe L", oldBox.transform, new Vector3(-0.08f, 0.1f, 0), new Vector3(0.09f, 0.08f, 0.16f), "Pink");
@@ -658,16 +670,16 @@ namespace ChildPOV.EditorTools
             var grab = oldBox.AddComponent<XRGrabInteractable>();
 
             // Panels 6-7: the child's shoes by the front door, and the one that slips off.
-            Box("Child Shoe L (door)", props, new Vector3(9.95f, 0.04f, 4.15f), new Vector3(0.1f, 0.08f, 0.18f), "Pink");
-            Box("Child Shoe R (door)", props, new Vector3(10.1f, 0.04f, 4.35f), new Vector3(0.1f, 0.08f, 0.18f), "Pink");
-            var lost = Box("Lost Shoe (drops in panel 7)", props, new Vector3(11.3f, 0.5f, 4.2f), new Vector3(0.1f, 0.08f, 0.18f), "Pink");
+            Box("Child Shoe L (main door)", props, new Vector3(0.5f, 0.04f, MainDoorZ - 0.1f), new Vector3(0.18f, 0.08f, 0.1f), "Pink");
+            Box("Child Shoe R (main door)", props, new Vector3(0.45f, 0.04f, MainDoorZ + 0.12f), new Vector3(0.18f, 0.08f, 0.1f), "Pink");
+            var lost = Box("Lost Shoe (slips off in the corridor)", props, new Vector3(-0.6f, 0.5f, MainDoorZ), new Vector3(0.18f, 0.08f, 0.1f), "Pink");
             lost.AddComponent<Rigidbody>().mass = 0.2f;
             lost.SetActive(false);
 
             // The yellow plush from the video: sits on the table, then is in my hand during the fight.
             var plush = new GameObject("Yellow Plush");
             plush.transform.SetParent(props);
-            plush.transform.SetPositionAndRotation(new Vector3(2.05f, 0.84f, 2.35f), Quaternion.Euler(0, 160, 0));
+            plush.transform.SetPositionAndRotation(new Vector3(2.1f, 0.84f, 2.85f), Quaternion.Euler(0, -20, 0));
             LocalBox("Body", plush.transform, Vector3.zero, new Vector3(0.13f, 0.14f, 0.1f), "Plush");
             LocalBox("Head", plush.transform, new Vector3(0, 0.11f, 0.01f), new Vector3(0.12f, 0.1f, 0.1f), "Plush");
             LocalBox("Ear L", plush.transform, new Vector3(-0.045f, 0.17f, 0.01f), new Vector3(0.035f, 0.035f, 0.03f), "Plush");
@@ -686,36 +698,50 @@ namespace ChildPOV.EditorTools
             };
         }
 
+        /// <summary>Small landing outside the side door (x = 11), where Mommy storms out.</summary>
+        static void BuildSideLanding(Transform g)
+        {
+            Box("Side Landing Floor", g, new Vector3(12f, -0.05f, 4.1f), new Vector3(2f, 0.1f, 1.8f), "Tiles");
+            Box("Side Landing Ceiling", g, new Vector3(12f, H + 0.05f, 4.1f), new Vector3(2f, 0.1f, 1.8f), "Ceiling");
+            Wall("Side Landing Wall N", g, new Vector3(11, 0, 5.0f), new Vector3(13, 0, 5.0f), "CorridorWall");
+            Wall("Side Landing Wall S", g, new Vector3(11, 0, 3.2f), new Vector3(13, 0, 3.2f), "CorridorWall");
+            Wall("Side Landing Wall E", g, new Vector3(13, 0, 3.2f), new Vector3(13, 0, 5.0f), "CorridorWall");
+        }
+
+        /// <summary>
+        /// Main door (west wall, between living room and kitchen) leads to the common corridor and the lift.
+        /// Corridor x 0..-8, z 2.55..4.35. Lift car x -8..-10.2.
+        /// </summary>
         static SlidingDoors BuildCorridorAndLift(Transform g)
         {
-            // common corridor outside the flat, x 11..19, z 3.2..5.0
-            Box("Corridor Floor", g, new Vector3(15f, -0.05f, 4.1f), new Vector3(8.2f, 0.1f, 1.8f), "Tiles");
-            Box("Corridor Ceiling", g, new Vector3(15f, H + 0.05f, 4.1f), new Vector3(8.2f, 0.1f, 1.8f), "Ceiling");
-            Wall("Corridor Wall (flat side)", g, new Vector3(11, 0, 5.0f), new Vector3(19, 0, 5.0f), "CorridorWall");
+            const float z = MainDoorZ;
+            Box("Corridor Floor", g, new Vector3(-4.1f, -0.05f, z), new Vector3(8.2f, 0.1f, 1.8f), "Tiles");
+            Box("Corridor Ceiling", g, new Vector3(-4.1f, H + 0.05f, z), new Vector3(8.2f, 0.1f, 1.8f), "Ceiling");
+            Wall("Corridor Wall (flat side)", g, new Vector3(0, 0, z + 0.9f), new Vector3(-8, 0, z + 0.9f), "CorridorWall");
             // open-air side with a parapet, like an HDB corridor
-            Box("Corridor Parapet", g, new Vector3(15f, 0.5f, 3.2f), new Vector3(8.2f, 1.0f, 0.15f), "CorridorWall");
-            Box("Corridor Railing", g, new Vector3(15f, 1.05f, 3.2f), new Vector3(8.2f, 0.05f, 0.08f), "Metal");
-            // lift lobby wall with door opening (z 3.6..4.6) at x = 19
-            Wall("Lift Wall A", g, new Vector3(19, 0, 3.0f), new Vector3(19, 0, 3.6f), "CorridorWall");
-            Wall("Lift Wall B", g, new Vector3(19, 0, 4.6f), new Vector3(19, 0, 5.2f), "CorridorWall");
-            Box("Lift Header", g, new Vector3(19, 2.4f, 4.1f), new Vector3(T, 0.6f, 1.0f), "CorridorWall");
-            Box("Lift Floor Display", g, new Vector3(18.93f, 2.25f, 4.1f), new Vector3(0.02f, 0.12f, 0.3f), "Black");
-            Box("Lift Button", g, new Vector3(18.93f, 1.1f, 4.85f), new Vector3(0.02f, 0.12f, 0.08f), "Metal");
+            Box("Corridor Parapet", g, new Vector3(-4.1f, 0.5f, z - 0.9f), new Vector3(8.2f, 1.0f, 0.15f), "CorridorWall");
+            Box("Corridor Railing", g, new Vector3(-4.1f, 1.05f, z - 0.9f), new Vector3(8.2f, 0.05f, 0.08f), "Metal");
+            // lift lobby wall with door opening (1 m) at x = -8
+            Wall("Lift Wall A", g, new Vector3(-8, 0, z - 1.1f), new Vector3(-8, 0, z - 0.5f), "CorridorWall");
+            Wall("Lift Wall B", g, new Vector3(-8, 0, z + 0.5f), new Vector3(-8, 0, z + 1.1f), "CorridorWall");
+            Box("Lift Header", g, new Vector3(-8, 2.4f, z), new Vector3(T, 0.6f, 1.0f), "CorridorWall");
+            Box("Lift Floor Display", g, new Vector3(-7.93f, 2.25f, z), new Vector3(0.02f, 0.12f, 0.3f), "Black");
+            Box("Lift Button", g, new Vector3(-7.93f, 1.1f, z + 0.75f), new Vector3(0.02f, 0.12f, 0.08f), "Metal");
 
-            // lift car x 19..21.2, z 3.0..5.2
             var car = Group("Lift Car", g);
-            Box("Lift Car Floor", car, new Vector3(20.1f, -0.05f, 4.1f), new Vector3(2.2f, 0.1f, 2.2f), "Metal");
-            Box("Lift Car Ceiling", car, new Vector3(20.1f, H + 0.05f, 4.1f), new Vector3(2.2f, 0.1f, 2.2f), "Metal");
-            Wall("Lift Car Back", car, new Vector3(21.2f, 0, 3.0f), new Vector3(21.2f, 0, 5.2f), "Metal");
-            Wall("Lift Car Side A", car, new Vector3(19, 0, 3.0f), new Vector3(21.2f, 0, 3.0f), "Metal");
-            Wall("Lift Car Side B", car, new Vector3(19, 0, 5.2f), new Vector3(21.2f, 0, 5.2f), "Metal");
-            Box("Handrail", car, new Vector3(21.1f, 0.9f, 4.1f), new Vector3(0.05f, 0.05f, 1.8f), "White");
+            Box("Lift Car Floor", car, new Vector3(-9.1f, -0.05f, z), new Vector3(2.2f, 0.1f, 2.2f), "Metal");
+            Box("Lift Car Ceiling", car, new Vector3(-9.1f, H + 0.05f, z), new Vector3(2.2f, 0.1f, 2.2f), "Metal");
+            Wall("Lift Car Back", car, new Vector3(-10.2f, 0, z - 1.1f), new Vector3(-10.2f, 0, z + 1.1f), "Metal");
+            Wall("Lift Car Side A", car, new Vector3(-8, 0, z - 1.1f), new Vector3(-10.2f, 0, z - 1.1f), "Metal");
+            Wall("Lift Car Side B", car, new Vector3(-8, 0, z + 1.1f), new Vector3(-10.2f, 0, z + 1.1f), "Metal");
+            Box("Handrail", car, new Vector3(-10.1f, 0.9f, z), new Vector3(0.05f, 0.05f, 1.8f), "White");
+            Box("Lift Buttons (inside)", car, new Vector3(-8.15f, 1.1f, z - 0.9f), new Vector3(0.15f, 0.3f, 0.02f), "Metal");
 
             // sliding doors: parent turned so its local X runs along world Z
             var doors = new GameObject("Lift Doors");
             doors.transform.SetParent(g);
-            doors.transform.position = new Vector3(19.0f, 0, 4.1f);
-            doors.transform.rotation = Quaternion.Euler(0, -90, 0);
+            doors.transform.position = new Vector3(-8.0f, 0, z);
+            doors.transform.rotation = Quaternion.Euler(0, 90, 0);
             var left = Box("Panel L", doors.transform, Vector3.zero, new Vector3(0.5f, 2.1f, 0.04f), "Metal");
             left.transform.localPosition = new Vector3(-0.25f, 1.05f, 0); left.transform.localRotation = Quaternion.identity;
             var right = Box("Panel R", doors.transform, Vector3.zero, new Vector3(0.5f, 2.1f, 0.04f), "Metal");
@@ -723,6 +749,23 @@ namespace ChildPOV.EditorTools
             var sd = doors.AddComponent<SlidingDoors>();
             sd.leftPanel = left.transform; sd.rightPanel = right.transform; sd.slideDistance = 0.5f;
             return sd;
+        }
+
+        static SwingDoor BuildMainDoor(Transform g)
+        {
+            // hinge at the south edge of the opening; opens into the flat (towards +X)
+            var hinge = new GameObject("Main Door (hinge) - to the lift");
+            hinge.transform.SetParent(g);
+            hinge.transform.position = new Vector3(0f, 0, MainDoorZ - 0.5f);
+            var panel = Box("Door Panel", hinge.transform, Vector3.zero, new Vector3(0.05f, 2.05f, 0.98f), "Wood");
+            panel.transform.localPosition = new Vector3(0, 1.025f, 0.5f);
+            var handle = Box("Handle", hinge.transform, Vector3.zero, new Vector3(0.12f, 0.04f, 0.04f), "Metal");
+            handle.transform.localPosition = new Vector3(0, 1.0f, 0.88f);
+            var door = hinge.AddComponent<SwingDoor>();
+            door.openAngle = 95f;
+            Box("Gate (open)", g, new Vector3(-0.5f, 1.0f, MainDoorZ - 0.85f), new Vector3(0.9f, 2.0f, 0.03f), "Metal");
+            Box("Shoe Rack (main door)", g, new Vector3(0.3f, 0.3f, MainDoorZ - 1.0f), new Vector3(0.45f, 0.6f, 0.6f), "Wood");
+            return door;
         }
 
         // =====================================================================

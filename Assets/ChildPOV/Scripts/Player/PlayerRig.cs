@@ -50,6 +50,13 @@ namespace ChildPOV
             CalibrateHeight();
         }
 
+        /// <summary>Change how tall the player is (child in the memory, teenager in the present).</summary>
+        public void SetEyeHeight(float metres)
+        {
+            childEyeHeight = metres;
+            CalibrateHeight();
+        }
+
         /// <summary>Shifts the Camera Offset so the player's eyes sit at childEyeHeight, whatever their real height.</summary>
         public void CalibrateHeight()
         {

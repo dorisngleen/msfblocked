@@ -38,6 +38,7 @@ namespace ChildPOV
 
         bool _skip;
         bool _black;
+        float _defaultEye = -1f;
         Coroutine _run;
         readonly List<Coroutine> _beatRoutines = new List<Coroutine>();
 
@@ -117,6 +118,8 @@ namespace ChildPOV
                 else if (glide && beat.glidePath.Count > 0) player.TeleportTo(beat.glidePath[0]);
             }
             if (first) SnapActorsToFirstPositions(beat);
+            if (_defaultEye < 0 && player) _defaultEye = player.childEyeHeight;
+            if (player) player.SetEyeHeight(beat.eyeHeight > 0 ? beat.eyeHeight : _defaultEye);
 
             if (fader) StartCoroutine(fader.SetFlashback(beat.flashback, _black ? 0f : fadeSeconds));
             beat.onBeatStart.Invoke();

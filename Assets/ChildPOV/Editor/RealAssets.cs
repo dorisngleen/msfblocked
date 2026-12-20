@@ -164,11 +164,61 @@ namespace ChildPOV.EditorTools
                 model.transform.position += Vector3.up * (actor.transform.position.y - b.min.y);
             }
 
+            AddFace(model.transform, actor.who == Speaker.Mommy);
+
             var anim = model.GetComponentInChildren<Animator>();
             if (anim == null) anim = model.AddComponent<Animator>();
             anim.runtimeAnimatorController = ParentController();
             anim.applyRootMotion = false; // StoryActor moves them; the walk plays in place
             return anim;
+        }
+
+        /// <summary>
+        /// The pack's prefabs come bald and without eyes or mouth: these go under the head_end bone.
+        /// Daddy gets two hairstyles: dark (in the memory) and grey (older, in the present day), switched by the story.
+        /// </summary>
+        static void AddFace(Transform model, bool female)
+        {
+            Transform headEnd = null;
+            foreach (var t in model.GetComponentsInChildren<Transform>(true)) if (t.name == "head_end") { headEnd = t; break; }
+            if (headEnd == null) return;
+            string folder = female ? "Woman" : "Man";
+
+            GameObject Attach(string assetPath, string name, Material mat)
+            {
+                var asset = AssetDatabase.LoadAssetAtPath<GameObject>(assetPath);
+                if (asset == null) return null;
+                var go = (GameObject)PrefabUtility.InstantiatePrefab(asset);
+                go.name = name;
+                go.transform.SetParent(headEnd, false);
+                go.transform.localPosition = Vector3.zero; go.transform.localRotation = Quaternion.identity; go.transform.localScale = Vector3.one;
+                if (mat) foreach (var r in go.GetComponentsInChildren<Renderer>()) r.sharedMaterial = mat;
+                return go;
+            }
+            Material M(string path) => AssetDatabase.LoadAssetAtPath<Material>(path);
+
+            Attach(MP + "Models/MP_Eyes_Type1.fbx", "Eyes", M(MP + "Materials/" + folder + "/Eye_Type1.mat"));
+            Attach(MP + "Models/MP_Mouth_Type1.fbx", "Mouth", M(MP + "Materials/" + folder + "/Mouth_Type1.mat"));
+            if (female)
+            {
+                Attach(MP + "Prefabs/Hair/MP_Hair_Type1_F_SemiLong3.prefab", "Hair", M(MP + "Materials/Woman/Hair.mat"));
+            }
+            else
+            {
+                Attach(MP + "Prefabs/Hair/MP_Hair_Type1_CrewCut2.prefab", "Hair (dark, memory)", PlainMat("DadHairDark", new Color(0.12f, 0.11f, 0.11f)));
+                var grey = Attach(MP + "Prefabs/Hair/MP_Hair_Type1_CrewCut2.prefab", "Hair (grey, present day)", PlainMat("DadHairGrey", new Color(0.62f, 0.62f, 0.6f)));
+                if (grey) grey.SetActive(false);
+            }
+        }
+
+        static Material PlainMat(string name, Color c)
+        {
+            string path = "Assets/ChildPOV/Materials/" + name + ".mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m) return m;
+            m = new Material(Shader.Find("Standard")) { color = c };
+            AssetDatabase.CreateAsset(m, path);
+            return m;
         }
 
         /// <summary>Stand / Walk driven by the float "Speed", plus the story's triggers ready for more animations.</summary>
