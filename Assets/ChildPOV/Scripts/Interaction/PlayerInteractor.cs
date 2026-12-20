@@ -6,7 +6,7 @@ namespace ChildPOV
 {
     /// <summary>
     /// Finds the StoryInteractable the player is looking at (keyboard) or pointing the right controller at (VR),
-    /// highlights it, shows "[E] Pick up ..." at the top middle of the view and uses it on E / left mouse / right trigger / right grip.
+    /// highlights it, shows "Pull the trigger to pick up ..." at the top middle of the view and uses it on E / left mouse / right trigger / right grip.
     /// When a beat is waiting for the player and they haven't found the thing yet, the same spot shows a hint.
     /// </summary>
     public class PlayerInteractor : MonoBehaviour
@@ -74,6 +74,8 @@ namespace ChildPOV
             Refresh();
         }
 
+        static string LowerFirst(string s) => string.IsNullOrEmpty(s) ? s : char.ToLowerInvariant(s[0]) + s.Substring(1);
+
         void Target(StoryInteractable it)
         {
             if (_current) _current.SetHighlighted(false);
@@ -85,7 +87,8 @@ namespace ChildPOV
         {
             bool vr = rig && rig.HeadsetActive;
             string text = null; Color c = promptColor;
-            if (_current) text = (vr ? "Trigger:  " : "[E]  ") + _current.prompt;
+            // Worded for the headset (the trigger). E / left click still work on a keyboard.
+            if (_current) text = "Pull the trigger to " + LowerFirst(_current.prompt);
             else if (!string.IsNullOrEmpty(_hint)) { text = _hint; c = hintColor; }
 
             if (promptText) { promptText.enabled = text != null; promptText.text = text ?? ""; promptText.color = c; }

@@ -11,6 +11,9 @@ namespace ChildPOV
     public class ParentGestures : MonoBehaviour
     {
         public Animator animator;
+        [Tooltip("While set, the right arm reaches for this (Daddy holding the child's hand while pulling them along).")]
+        public Transform holdTarget;
+        float _holdWeight;
 
         string _gesture;
         float _t, _length;
@@ -40,7 +43,19 @@ namespace ChildPOV
 
         void LateUpdate()
         {
-            if (_gesture == null || animator == null || !animator.isHuman) return;
+            if (animator == null || !animator.isHuman) return;
+            _holdWeight = Mathf.MoveTowards(_holdWeight, holdTarget ? 1f : 0f, Time.deltaTime * 3f);
+            if (_holdWeight > 0f && holdTarget)
+            {
+                var shoulder = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
+                if (shoulder)
+                {
+                    Vector3 to = (holdTarget.position - shoulder.position).normalized;
+                    Aim(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, to, _holdWeight);
+                    Aim(HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, to, _holdWeight);
+                }
+            }
+            if (_gesture == null) return;
             _t += Time.deltaTime;
             if (_t >= _length) { _gesture = null; return; }
             float k = _t / _length;

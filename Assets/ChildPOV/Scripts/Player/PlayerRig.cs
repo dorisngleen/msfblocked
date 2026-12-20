@@ -114,15 +114,29 @@ namespace ChildPOV
                     if (to.magnitude <= step) { rigRoot.position += to; break; }
                     Vector3 move = to.normalized * step;
                     rigRoot.position += move;
-                    if (faceDirection && !HeadsetActive)
-                    {
-                        // Only steer the view on desktop. Never rotate a VR player's view for them, it causes sickness.
-                        _yaw = Mathf.LerpAngle(_yaw, Quaternion.LookRotation(to).eulerAngles.y, Time.deltaTime * 2f);
-                        head.localRotation = Quaternion.Euler(_pitch, _yaw, 0f);
-                    }
+                    if (faceDirection) LookTowards(head.position + to.normalized * 3f + Vector3.down * 0.3f);
                     yield return null;
                 }
             }
+        }
+
+        /// <summary>
+        /// Keyboard view only: smoothly turns the camera towards a point (e.g. Daddy while he pulls you).
+        /// Never turns a VR player's view for them, which causes motion sickness.
+        /// </summary>
+        public void LookTowards(Vector3 worldPoint, float sharpness = 2.5f)
+        {
+            if (HeadsetActive || head == null || rigRoot == null) return;
+            Vector3 d = worldPoint - head.position;
+            if (d.sqrMagnitude < 1e-4f) return;
+            // The camera's rotation is local to the rig, so take the rig's own turn off the world direction.
+            Vector3 local = Quaternion.Inverse(rigRoot.rotation) * d;
+            float targetYaw = Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg;
+            float targetPitch = -Mathf.Atan2(local.y, new Vector2(local.x, local.z).magnitude) * Mathf.Rad2Deg;
+            float k = 1f - Mathf.Exp(-sharpness * Time.deltaTime);
+            _yaw = Mathf.LerpAngle(_yaw, targetYaw, k);
+            _pitch = Mathf.Clamp(Mathf.LerpAngle(_pitch, targetPitch, k), -60f, 60f);
+            head.localRotation = Quaternion.Euler(_pitch, _yaw, 0f);
         }
 
         /// <summary>How far the player is looking down: 1 = straight down, 0 = level.</summary>

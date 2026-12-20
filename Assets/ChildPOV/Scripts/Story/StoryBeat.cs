@@ -67,6 +67,11 @@ namespace ChildPOV
         public List<Transform> glidePath = new List<Transform>();
         public float glideSpeed = 1.1f;
         public float glideDelay = 0.5f;
+        [Tooltip("Who is pulling the child along this path. Set it and the child is dragged by the hand behind this character " +
+                 "(once StoryManager.StartPull is called, e.g. from a cue's On Cue Done), then finishes at the last path point.")]
+        public StoryActor pulledBy;
+        [Tooltip("How far behind the puller the child trails, in metres.")]
+        public float pullDistance = 0.8f;
 
         [Tooltip("Eye height for this beat in metres (e.g. 1.5 for the teenager in the present day). 0 = the rig's default child height.")]
         public float eyeHeight = 0f;

@@ -45,6 +45,8 @@ namespace ChildPOV
         bool _skip, _skipLine;
         PlayerMovement _movement;
         PlayerInteractor _interactor;
+        ChildHands _hands;
+        bool _pulling;
         StoryInteractable[] _interactables = new StoryInteractable[0];
         InputAction _nextLine;
         bool _black;
@@ -58,7 +60,7 @@ namespace ChildPOV
             GetComponentsInChildren(true, Beats);
             if (childVoice == null) { childVoice = gameObject.AddComponent<AudioSource>(); childVoice.spatialBlend = 0f; childVoice.playOnAwake = false; }
             if (sfx == null) { sfx = gameObject.AddComponent<AudioSource>(); sfx.spatialBlend = 0f; sfx.playOnAwake = false; }
-            if (player) { _movement = player.GetComponent<PlayerMovement>(); _interactor = player.GetComponent<PlayerInteractor>(); }
+            if (player) { _movement = player.GetComponent<PlayerMovement>(); _interactor = player.GetComponent<PlayerInteractor>(); _hands = player.GetComponent<ChildHands>(); }
             _interactables = FindObjectsByType<StoryInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             _nextLine = new InputAction("Next Line", InputActionType.Button);
             _nextLine.AddBinding("<Keyboard>/space");
@@ -90,6 +92,21 @@ namespace ChildPOV
 
         /// <summary>A hard jolt in both controllers, for the push.</summary>
         public void PushRumble() => Haptics.Pulse(HandSide.Both, 0.8f, 0.25f);
+
+        /// <summary>The current beat's Pulled By character takes the child's hand and starts dragging them. Call from a cue's On Cue Done or On Beat Start.</summary>
+        public void StartPull()
+        {
+            var b = Current;
+            if (b == null || b.pulledBy == null) return;
+            _pulling = true;
+            if (_hands) _hands.Pull(b.pulledBy);
+        }
+
+        void StopPull()
+        {
+            _pulling = false;
+            if (_hands) _hands.Release();
+        }
 
         /// <summary>Skip the rest of the current beat. Call from a button, a trigger or a UnityEvent.</summary>
         public void Next() => _skip = true;
@@ -181,7 +198,7 @@ namespace ChildPOV
             // 2. Run characters, player movement and rumble side by side.
             var running = new HashSet<string>();
             Track(running, "cues", RunCues(beat));
-            if (beat.playerMove == PlayerMove.GlideAlongPath) Track(running, "glide", Glide(beat));
+            if (beat.playerMove == PlayerMove.GlideAlongPath) Track(running, "glide", beat.pulledBy ? Pulled(beat, running) : Glide(beat));
             if (beat.armTugRumble) StartBeatRoutine(TugWhile(beat, running));
 
             // 3. Dialogue and the player's action, in the order the beat asks for.
@@ -199,6 +216,7 @@ namespace ChildPOV
 
             while (running.Count > 0 && !_skip) yield return null;
             if (_skip) { StopBeatRoutines(); FinishInstantly(beat); }
+            StopPull();
             if (subtitles) subtitles.Hide();
             beat.onBeatEnd.Invoke();
         }
@@ -242,6 +260,36 @@ namespace ChildPOV
         {
             if (beat.glideDelay > 0) yield return new WaitForSeconds(beat.glideDelay);
             yield return player.GlideAlong(beat.glidePath, beat.glideSpeed, true);
+        }
+
+        /// <summary>Dragged by the hand: trail behind the puller while their cues run, then settle on the last path point.</summary>
+        IEnumerator Pulled(StoryBeat beat, HashSet<string> running)
+        {
+            var who = beat.pulledBy.transform;
+            while (!_pulling)
+            {
+                if (_skip || !running.Contains("cues")) { StartPull(); break; }   // nobody called StartPull: start once the cues are done
+                yield return null;
+            }
+            while (running.Contains("cues") && !_skip)
+            {
+                Vector3 head = player.head.position; head.y = 0;
+                Vector3 to = who.position - head; to.y = 0;
+                float slack = to.magnitude - beat.pullDistance;
+                if (slack > 0.01f)
+                {
+                    float step = Mathf.Min(slack, Mathf.Max(slack * 6f, 0.5f) * Time.deltaTime, 2.2f * Time.deltaTime);
+                    player.rigRoot.position += to.normalized * step;
+                }
+                player.LookTowards(who.position + Vector3.up * 1.2f);
+                yield return null;
+            }
+            if (beat.glidePath.Count > 0)
+            {
+                var last = new List<Transform> { beat.glidePath[beat.glidePath.Count - 1] };
+                yield return player.GlideAlong(last, 0.8f, false);
+            }
+            StopPull();
         }
 
         IEnumerator TugWhile(StoryBeat beat, HashSet<string> running)

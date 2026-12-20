@@ -47,9 +47,11 @@ The player can walk in every beat except while Daddy is pulling them along. In t
 
 **Interactions:** things you can use have a bobbing yellow **!** above them and light up when you look or point at them. If a beat is waiting for you and you haven't found the thing after 6 seconds, a yellow hint appears at the top (each beat's **Interact Hint**). On a keyboard there is a small dot in the middle of the view so you can tell what you're aiming at.
 
+**Hands and being pulled:** the child has visible hands (on the controllers in VR, low in the view on a keyboard). In beats 4 and 6 Daddy takes the child's right hand: the arm reaches out into his grip, his arm turns back towards you, and you're dragged along behind him (each beat's **Pulled By**, started by `StoryManager.StartPull`). On a keyboard the camera smoothly follows Daddy; in VR your view is never turned for you, to avoid motion sickness.
+
 **Moving day:** the moving boxes, rolled carpets and the old shoes box are under **Moving Day (present day only)**. They show in the present-day beats and are hidden during the memory.
 
-**On screen:** the interaction prompt ("[E] Pick up the old shoes") is top middle, subtitles are bottom middle. Both follow your view in VR and on a monitor, and always draw on top of the scene so walls never hide them.
+**On screen:** the interaction prompt ("Pull the trigger to pick up the old shoes", worded for the headset; E still works on a keyboard) is top middle, subtitles are bottom middle. Both follow your view in VR and on a monitor, and always draw on top of the scene so walls never hide them.
 
 **Likaelle's hooks:**
 - **Post-processing / flashback look:** `Story` > **On Flashback (Boolean)** is called with *true* when a memory beat starts and *false* when back in the present. Point it at a script or Volume that switches the look.

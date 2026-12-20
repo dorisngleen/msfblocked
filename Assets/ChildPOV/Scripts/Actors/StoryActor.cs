@@ -22,6 +22,21 @@ namespace ChildPOV
         [Tooltip("Play the built-in Shout / Push / Grab / PressButton / Stomp gestures (bones bent in code). Turn off once real animation clips are in the controller.")]
         public bool codeGestures = true;
         ParentGestures _gestures;
+        public ParentGestures Gestures => _gestures;
+
+        /// <summary>Where this character's right hand is (the hand bone if the model has one).</summary>
+        public Vector3 RightHandPosition
+        {
+            get
+            {
+                if (animator && animator.isHuman)
+                {
+                    var h = animator.GetBoneTransform(HumanBodyBones.RightHand);
+                    if (h) return h.position;
+                }
+                return transform.position + transform.up * 0.9f + transform.right * 0.25f;
+            }
+        }
 
         static readonly int SpeedHash = Animator.StringToHash("Speed");
         bool _hasSpeed;
