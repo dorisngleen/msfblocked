@@ -1280,7 +1280,7 @@ Transform:
   m_GameObject: {fileID: 100141}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: 4.2, y: 0, z: 7.4}
+  m_LocalPosition: {x: 4.6, y: 0, z: 7.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6798,7 +6798,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100857}
   m_Layer: 0
-  m_Name: Child - behind the sofa, watching the fight
+  m_Name: Child - in the hallway, watching the fight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6812,8 +6812,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100856}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.793353, z: 0, w: 0.608761}
-  m_LocalPosition: {x: 4.85, y: 0, z: 7.1}
+  m_LocalRotation: {x: 0, y: -0.515038, z: 0, w: 0.857167}
+  m_LocalPosition: {x: 5.75, y: 0, z: 5.05}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6829,7 +6829,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100859}
   m_Layer: 0
-  m_Name: Child - pulled around the sofa
+  m_Name: Child - pulled out of the hallway
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6843,8 +6843,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100858}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.906308, z: 0, w: 0.422618}
-  m_LocalPosition: {x: 4.8, y: 0, z: 6}
+  m_LocalRotation: {x: 0, y: -0.819152, z: 0, w: 0.573576}
+  m_LocalPosition: {x: 4.5, y: 0, z: 4.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6874,8 +6874,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100860}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.819152, z: 0, w: 0.573576}
-  m_LocalPosition: {x: 3, y: 0, z: 4.5}
+  m_LocalRotation: {x: 0, y: -0.793353, z: 0, w: 0.608761}
+  m_LocalPosition: {x: 3, y: 0, z: 4.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7215,8 +7215,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100882}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.5, z: 0, w: 0.866025}
-  m_LocalPosition: {x: 4.45, y: 0, z: 6.1}
+  m_LocalRotation: {x: 0, y: 0.766044, z: 0, w: 0.642788}
+  m_LocalPosition: {x: 5.15, y: 0, z: 4.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7464,7 +7464,7 @@ Transform:
   m_GameObject: {fileID: 100898}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: 5.8, y: 0, z: 4.3}
+  m_LocalPosition: {x: 5.9, y: 0, z: 3.95}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19597,12 +19597,12 @@ MonoBehaviour:
       m_Name: Head Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: 358a4e5a-f06f-4776-9361-8b41c1fef798
+      m_Id: f44602d6-1955-456a-b13f-744f20942bd7
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 10920840-2ef3-4fa0-801f-6738dfe245d0
+        m_Id: 42f089aa-29d0-4c68-8932-b5d6696184d3
         m_Path: <XRHMD>/centerEyePosition
         m_Interactions: 
         m_Processors: 
@@ -19617,12 +19617,12 @@ MonoBehaviour:
       m_Name: Head Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 71642d2a-2379-4140-bb00-4ea2a920a8e9
+      m_Id: b5b5d22d-2875-45c1-8527-203b2f89a435
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 80c434f3-fc26-4fd8-981d-d84f3915f73e
+        m_Id: a745bcf5-312e-4452-98be-e6fb47affb1f
         m_Path: <XRHMD>/centerEyeRotation
         m_Interactions: 
         m_Processors: 
@@ -19637,7 +19637,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: eb96040e-9745-4d0f-8bd4-11eebc6ee9d2
+      m_Id: 57ea8d4b-a46a-4092-88bb-2523f1e22cf1
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -19647,7 +19647,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 9f4398de-aafc-4edb-9127-a64dbee68ccc
+    m_Id: 58869c76-5ddd-4fb1-8d7e-e5ab915f780a
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19656,7 +19656,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: c982f2be-2eb0-4c4e-8461-c0a565c38ccb
+    m_Id: 93162f3b-ce7a-4b29-ab3d-d28cf2ee0903
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19682,12 +19682,12 @@ MonoBehaviour:
       m_Name: Left Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: 6d3990d7-2b01-45d3-9f61-aa19fc292130
+      m_Id: 80a9458e-c90f-4038-a41a-4f1235105678
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 7e3e2a52-57b7-409e-933a-935b560870a3
+        m_Id: e0792f37-d56b-445f-a302-3e4687501894
         m_Path: <XRController>{LeftHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -19702,12 +19702,12 @@ MonoBehaviour:
       m_Name: Left Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 865a8f04-78f2-4ad6-9b38-76236f01341c
+      m_Id: 7f2a7000-b6a6-4344-975d-71bab4e22a8b
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 70459241-e6b7-499f-8258-7c19c5fa3881
+        m_Id: e5101710-0d65-452d-a69b-09f278dc5dcd
         m_Path: <XRController>{LeftHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -19722,7 +19722,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: 17704d7c-bc5a-42e5-bf0f-062fac91d465
+      m_Id: 17bac657-720a-4128-ba25-ecdea204309d
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -19732,7 +19732,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 90e9989b-182c-487d-b79d-3d347f6ec7f4
+    m_Id: 72c8ad0c-dd36-4c51-afc4-277106d8f42f
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19741,7 +19741,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 598f0261-3bf9-4fa7-8a80-705d7ef6dca1
+    m_Id: 532c05e5-1669-492d-8f6d-5515c85f430f
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19824,12 +19824,12 @@ MonoBehaviour:
       m_Name: Right Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: f35144f2-35b6-4160-984b-eef1448d7393
+      m_Id: 465a4529-a7c4-4b69-87ad-306ffb87b57b
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 5ad56bab-fe68-457d-a0b6-3ae8dbc2e451
+        m_Id: 28e2607e-5280-4c36-ba3f-da84ee520ae1
         m_Path: <XRController>{RightHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -19844,12 +19844,12 @@ MonoBehaviour:
       m_Name: Right Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 24aa7503-1b4a-4800-9269-ef4fc365165c
+      m_Id: 9ba92c7e-a487-410f-ac7e-4e91508c4a96
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 597b5338-d1b9-4fe0-b770-35a7d34eaea4
+        m_Id: b2d1bb26-c1f4-4728-8f7b-83b968196f13
         m_Path: <XRController>{RightHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -19864,7 +19864,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: e49378a4-c126-41c3-ba3a-d6528375b151
+      m_Id: 2eee4492-0af2-466e-bc7b-b22f65afdc65
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -19874,7 +19874,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: bdfc1c5e-2b3c-41b6-bc62-250e64b137df
+    m_Id: 87ea0b45-ebbb-41cf-af8f-0ec992d19dc0
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19883,7 +19883,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: e937b6ad-21e8-4d65-8122-b7ef172f2fbb
+    m_Id: 61623fc5-23a9-41d4-99e7-cbacda7d4e78
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -20979,7 +20979,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
   storyboardPanel: 2
-  description: "I'm small again, peeking from behind the sofa with my yellow plush. They fight between the TV and the sofa. They are very loud and scary."
+  description: "I'm small again, peeking from the hallway with my yellow plush. They fight between the TV and the sofa. They are very loud and scary."
   playerMove: 1
   playerAnchor: {fileID: 100857}
   fadeToAnchorFirst: 0

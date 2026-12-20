@@ -58,7 +58,7 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 | # | Beat | What the player does |
 |---|------|----------------------|
 | 1 | Present day, as a teenager (eyes at 1.5 m): packing at the far side of the table, facing the kitchen. To your right, older grey-haired Daddy at the main door tells you to hurry | Pick up the old shoes (**E** / trigger) |
-| 2 | Memory (child height): the fight in the living room between the TV and the sofa, Daddy on the door side and Mommy on the window side, watched from behind the sofa holding the yellow plush | Watch, walk a little |
+| 2 | Memory (child height): the fight in the living room between the TV and the sofa, Daddy on the door side and Mommy on the window side, watched from the hallway holding the yellow plush | Watch, walk a little |
 | 3 | Same spot, no fade: Daddy shoves Mommy, she storms past him and slams the side door | Watch, controllers jolt at the push |
 | 4 | The plush drops. Daddy grabs your arm and pulls you to the main door | Pulled along, rumble |
 | 5 | Shoes at the main door, you ask Daddy to tie them, he tells you to hurry | Use your shoes (**E** / trigger) |
