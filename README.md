@@ -32,8 +32,8 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 | # | Beat | What the player does |
 |---|------|----------------------|
 | 1 | Present day, as a teenager (eyes at 1.5 m): packing at the far side of the table, facing the kitchen. To your right, older grey-haired Daddy at the main door: "Eh, faster leh! Movers are here liao.." | Look down at and pick up the old shoes |
-| 2 | Memory (warm tint, child height): the fight, watched from the hallway by the bedroom door, holding the yellow plush | Watch |
-| 3 | Same spot, no fade: Daddy shoves Mommy, she storms past you, "I CAN'T STAND YOU!", and slams the side door | Watch, controllers jolt at the push |
+| 2 | Memory (warm tint, child height): the fight in the living room between the TV and the sofa, Daddy on the door side and Mommy on the window side, watched from behind the sofa holding the yellow plush. Ends with "STOP PRETENDING TO BE THE VICTIM!..." / "IT'S ALWAYS EVERYONE'S FAULT BUT YOURS!..." | Watch |
+| 3 | Same spot, no fade: Daddy shoves Mommy, she storms past him, "I CAN'T STAND YOU!", and slams the side door | Watch, controllers jolt at the push |
 | 4 | The plush drops. Daddy: "Let's go." He grabs your arm and pulls you to the main door | Pulled along, rumble |
 | 5 | Shoes at the main door: "Daddy, tie.. (the shoes)" / "Faster..." / "HURRY UP!" | Look down at your feet |
 | 6 | Dragged down the corridor, a shoe slips off: "my... my shoe.." / "Daddy, why are you and mummy fighting.." | Pulled along |

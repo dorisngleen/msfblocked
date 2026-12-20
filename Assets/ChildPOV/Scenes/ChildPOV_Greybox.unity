@@ -1280,7 +1280,7 @@ Transform:
   m_GameObject: {fileID: 100141}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: 4.6, y: 0, z: 7.4}
+  m_LocalPosition: {x: 4.2, y: 0, z: 7.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6678,6 +6678,8 @@ Transform:
   - {fileID: 100884}
   - {fileID: 100886}
   - {fileID: 100888}
+  - {fileID: 100890}
+  - {fileID: 100892}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &100843
@@ -6721,7 +6723,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100846}
   m_Layer: 0
-  m_Name: Child - by bedroom door, watching the fight
+  m_Name: Child - behind the sofa, watching the fight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6735,8 +6737,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100845}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.737277, z: 0, w: 0.67559}
-  m_LocalPosition: {x: 6.1, y: 0, z: 5}
+  m_LocalRotation: {x: 0, y: -0.793353, z: 0, w: 0.608761}
+  m_LocalPosition: {x: 4.85, y: 0, z: 7.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6752,7 +6754,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100848}
   m_Layer: 0
-  m_Name: Child - pulled across the dining area 1
+  m_Name: Child - pulled around the sofa
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6766,8 +6768,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100847}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.819152, z: 0, w: 0.573576}
-  m_LocalPosition: {x: 4.6, y: 0, z: 4.4}
+  m_LocalRotation: {x: 0, y: -0.906308, z: 0, w: 0.422618}
+  m_LocalPosition: {x: 4.8, y: 0, z: 6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6783,7 +6785,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100850}
   m_Layer: 0
-  m_Name: Child - pulled across the dining area 2
+  m_Name: Child - pulled across the dining area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6797,8 +6799,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100849}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.766044, z: 0, w: 0.642788}
-  m_LocalPosition: {x: 2.2, y: 0, z: 3.75}
+  m_LocalRotation: {x: 0, y: -0.819152, z: 0, w: 0.573576}
+  m_LocalPosition: {x: 3, y: 0, z: 4.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6814,7 +6816,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100852}
   m_Layer: 0
-  m_Name: Child - at main door, shoes
+  m_Name: Child - pulled across the dining area 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6828,8 +6830,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100851}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: 0.95, y: 0, z: 3.45}
+  m_LocalRotation: {x: 0, y: -0.766044, z: 0, w: 0.642788}
+  m_LocalPosition: {x: 2, y: 0, z: 3.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6845,7 +6847,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100854}
   m_Layer: 0
-  m_Name: Child - out the main door
+  m_Name: Child - at main door, shoes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6860,7 +6862,7 @@ Transform:
   m_GameObject: {fileID: 100853}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: 0.2, y: 0, z: 3.45}
+  m_LocalPosition: {x: 0.95, y: 0, z: 3.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6876,7 +6878,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100856}
   m_Layer: 0
-  m_Name: Child - corridor
+  m_Name: Child - out the main door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6891,7 +6893,7 @@ Transform:
   m_GameObject: {fileID: 100855}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: -1.5, y: 0, z: 3.45}
+  m_LocalPosition: {x: 0.2, y: 0, z: 3.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6907,7 +6909,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100858}
   m_Layer: 0
-  m_Name: Child - corridor 2
+  m_Name: Child - corridor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6922,7 +6924,7 @@ Transform:
   m_GameObject: {fileID: 100857}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: -4, y: 0, z: 3.45}
+  m_LocalPosition: {x: -1.5, y: 0, z: 3.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6938,7 +6940,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100860}
   m_Layer: 0
-  m_Name: Child - in front of lift
+  m_Name: Child - corridor 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6953,7 +6955,7 @@ Transform:
   m_GameObject: {fileID: 100859}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: -7.2, y: 0, z: 3.45}
+  m_LocalPosition: {x: -4, y: 0, z: 3.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6969,7 +6971,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100862}
   m_Layer: 0
-  m_Name: Child - inside lift
+  m_Name: Child - in front of lift
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6983,8 +6985,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100861}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: -9.3, y: 0, z: 3.8}
+  m_LocalRotation: {x: 0, y: -0.707107, z: 0, w: 0.707107}
+  m_LocalPosition: {x: -7.2, y: 0, z: 3.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7000,7 +7002,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100864}
   m_Layer: 0
-  m_Name: Daddy (present, older) - in the main doorway
+  m_Name: Child - inside lift
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7015,7 +7017,7 @@ Transform:
   m_GameObject: {fileID: 100863}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: 0.15, y: 0, z: 3.45}
+  m_LocalPosition: {x: -9.3, y: 0, z: 3.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7031,7 +7033,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100866}
   m_Layer: 0
-  m_Name: Daddy - fight spot
+  m_Name: Daddy (present, older) - in the main doorway
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7046,7 +7048,7 @@ Transform:
   m_GameObject: {fileID: 100865}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: 3.7, y: 0, z: 4.7}
+  m_LocalPosition: {x: 0.15, y: 0, z: 3.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7062,7 +7064,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100868}
   m_Layer: 0
-  m_Name: Daddy - after pushing
+  m_Name: Daddy - fight spot (living room, door side)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7076,8 +7078,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100867}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: 4, y: 0, z: 4.72}
+  m_LocalRotation: {x: 0, y: 0.0871557, z: 0, w: 0.996195}
+  m_LocalPosition: {x: 1.3, y: 0, z: 6.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7093,7 +7095,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100870}
   m_Layer: 0
-  m_Name: Daddy - goes to child
+  m_Name: Daddy - after pushing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7107,8 +7109,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100869}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.5373, z: 0, w: 0.843391}
-  m_LocalPosition: {x: 5.55, y: 0, z: 4.75}
+  m_LocalRotation: {x: 0, y: 0.0871557, z: 0, w: 0.996195}
+  m_LocalPosition: {x: 1.36, y: 0, z: 7.05}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7124,7 +7126,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100872}
   m_Layer: 0
-  m_Name: Daddy - by the main door
+  m_Name: Daddy - goes to child
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7138,8 +7140,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100871}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.97237, z: 0, w: 0.233445}
-  m_LocalPosition: {x: 0.7, y: 0, z: 3.95}
+  m_LocalRotation: {x: 0, y: 0.5, z: 0, w: 0.866025}
+  m_LocalPosition: {x: 4.45, y: 0, z: 6.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7155,7 +7157,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100874}
   m_Layer: 0
-  m_Name: Daddy - corridor
+  m_Name: Daddy - by the main door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7169,8 +7171,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100873}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: -3.5, y: 0, z: 3.3}
+  m_LocalRotation: {x: 0, y: 0.97237, z: 0, w: 0.233445}
+  m_LocalPosition: {x: 0.7, y: 0, z: 3.95}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7186,7 +7188,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100876}
   m_Layer: 0
-  m_Name: Daddy - at lift
+  m_Name: Daddy - corridor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7201,7 +7203,7 @@ Transform:
   m_GameObject: {fileID: 100875}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: -7.5, y: 0, z: 3}
+  m_LocalPosition: {x: -3.5, y: 0, z: 3.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7217,7 +7219,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100878}
   m_Layer: 0
-  m_Name: Daddy - inside lift, pressing buttons
+  m_Name: Daddy - at lift
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7231,8 +7233,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100877}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.887011, z: 0, w: 0.461749}
-  m_LocalPosition: {x: -8.6, y: 0, z: 2.85}
+  m_LocalRotation: {x: 0, y: -0.707107, z: 0, w: 0.707107}
+  m_LocalPosition: {x: -7.5, y: 0, z: 3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7248,7 +7250,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100880}
   m_Layer: 0
-  m_Name: Mommy - fight spot
+  m_Name: Daddy - inside lift, pressing buttons
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7262,8 +7264,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100879}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: 4.7, y: 0, z: 4.8}
+  m_LocalRotation: {x: 0, y: 0.887011, z: 0, w: 0.461749}
+  m_LocalPosition: {x: -8.6, y: 0, z: 2.85}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7279,7 +7281,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100882}
   m_Layer: 0
-  m_Name: Mommy - pushed back
+  m_Name: Mommy - fight spot (living room, window side)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7293,8 +7295,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100881}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: 5.2, y: 0, z: 4.75}
+  m_LocalRotation: {x: 0, y: 0.996195, z: 0, w: -0.0871557}
+  m_LocalPosition: {x: 1.5, y: 0, z: 7.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7310,7 +7312,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100884}
   m_Layer: 0
-  m_Name: Mommy - storming down the hallway
+  m_Name: Mommy - pushed back
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7324,8 +7326,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100883}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: 5.8, y: 0, z: 4.3}
+  m_LocalRotation: {x: 0, y: 0.996195, z: 0, w: -0.0871557}
+  m_LocalPosition: {x: 1.6, y: 0, z: 8.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7341,7 +7343,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100886}
   m_Layer: 0
-  m_Name: Mommy - side door
+  m_Name: Mommy - storming past Daddy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7355,8 +7357,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100885}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: 10.5, y: 0, z: 4.1}
+  m_LocalRotation: {x: 0, y: 0.984808, z: 0, w: 0.173648}
+  m_LocalPosition: {x: 1.95, y: 0, z: 6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7372,7 +7374,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100888}
   m_Layer: 0
-  m_Name: Mommy - gone
+  m_Name: Mommy - storming down the hallway
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7387,7 +7389,7 @@ Transform:
   m_GameObject: {fileID: 100887}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.707107, z: 0, w: 0.707107}
-  m_LocalPosition: {x: 12, y: 0, z: 4.1}
+  m_LocalPosition: {x: 5.8, y: 0, z: 4.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7402,9 +7404,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 100890}
-  - component: {fileID: 100891}
   m_Layer: 0
-  m_Name: Story
+  m_Name: Mommy - side door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7418,23 +7419,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100889}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0.707107, z: 0, w: 0.707107}
+  m_LocalPosition: {x: 10.5, y: 0, z: 4.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 100893}
-  - {fileID: 100896}
-  - {fileID: 100899}
-  - {fileID: 100902}
-  - {fileID: 100905}
-  - {fileID: 100908}
-  - {fileID: 100911}
-  - {fileID: 100914}
-  - {fileID: 100917}
-  m_Father: {fileID: 0}
+  m_Children: []
+  m_Father: {fileID: 100842}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &100892
+--- !u!1 &100891
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -7442,8 +7434,80 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 100893}
+  - component: {fileID: 100892}
+  m_Layer: 0
+  m_Name: Mommy - gone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &100892
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100891}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.707107, z: 0, w: 0.707107}
+  m_LocalPosition: {x: 12, y: 0, z: 4.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 100842}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &100893
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
   - component: {fileID: 100894}
+  - component: {fileID: 100895}
+  m_Layer: 0
+  m_Name: Story
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &100894
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100893}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 100897}
+  - {fileID: 100900}
+  - {fileID: 100903}
+  - {fileID: 100906}
+  - {fileID: 100909}
+  - {fileID: 100912}
+  - {fileID: 100915}
+  - {fileID: 100918}
+  - {fileID: 100921}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &100896
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 100897}
+  - component: {fileID: 100898}
   m_Layer: 0
   m_Name: 01 Packing - Old Shoes (present day)
   m_TagString: Untagged
@@ -7451,22 +7515,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &100893
+--- !u!4 &100897
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100892}
+  m_GameObject: {fileID: 100896}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 100890}
+  m_Father: {fileID: 100894}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &100895
+--- !u!1 &100899
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -7474,8 +7538,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 100896}
-  - component: {fileID: 100897}
+  - component: {fileID: 100900}
+  - component: {fileID: 100901}
   m_Layer: 0
   m_Name: 02 Memory - the fight
   m_TagString: Untagged
@@ -7483,22 +7547,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &100896
+--- !u!4 &100900
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100895}
+  m_GameObject: {fileID: 100899}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 100890}
+  m_Father: {fileID: 100894}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &100898
+--- !u!1 &100902
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -7506,8 +7570,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 100899}
-  - component: {fileID: 100900}
+  - component: {fileID: 100903}
+  - component: {fileID: 100904}
   m_Layer: 0
   m_Name: 03 Daddy pushes Mommy - she storms out
   m_TagString: Untagged
@@ -7515,22 +7579,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &100899
+--- !u!4 &100903
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100898}
+  m_GameObject: {fileID: 100902}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 100890}
+  m_Father: {fileID: 100894}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &100901
+--- !u!1 &100905
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -7538,8 +7602,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 100902}
-  - component: {fileID: 100903}
+  - component: {fileID: 100906}
+  - component: {fileID: 100907}
   m_Layer: 0
   m_Name: 04 Daddy - Let's go
   m_TagString: Untagged
@@ -7547,22 +7611,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &100902
+--- !u!4 &100906
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100901}
+  m_GameObject: {fileID: 100905}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 100890}
+  m_Father: {fileID: 100894}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &100904
+--- !u!1 &100908
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -7570,8 +7634,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 100905}
-  - component: {fileID: 100906}
+  - component: {fileID: 100909}
+  - component: {fileID: 100910}
   m_Layer: 0
   m_Name: 05 Shoes at the main door
   m_TagString: Untagged
@@ -7579,22 +7643,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &100905
+--- !u!4 &100909
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100904}
+  m_GameObject: {fileID: 100908}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 100890}
+  m_Father: {fileID: 100894}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &100907
+--- !u!1 &100911
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -7602,8 +7666,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 100908}
-  - component: {fileID: 100909}
+  - component: {fileID: 100912}
+  - component: {fileID: 100913}
   m_Layer: 0
   m_Name: 06 Dragged to the lift
   m_TagString: Untagged
@@ -7611,22 +7675,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &100908
+--- !u!4 &100912
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100907}
+  m_GameObject: {fileID: 100911}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 100890}
+  m_Father: {fileID: 100894}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &100910
+--- !u!1 &100914
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -7634,8 +7698,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 100911}
-  - component: {fileID: 100912}
+  - component: {fileID: 100915}
+  - component: {fileID: 100916}
   m_Layer: 0
   m_Name: 07 In the lift
   m_TagString: Untagged
@@ -7643,22 +7707,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &100911
+--- !u!4 &100915
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100910}
+  m_GameObject: {fileID: 100914}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 100890}
+  m_Father: {fileID: 100894}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &100913
+--- !u!1 &100917
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -7666,8 +7730,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 100914}
-  - component: {fileID: 100915}
+  - component: {fileID: 100918}
+  - component: {fileID: 100919}
   m_Layer: 0
   m_Name: 08 Back at the table (present day)
   m_TagString: Untagged
@@ -7675,22 +7739,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &100914
+--- !u!4 &100918
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100913}
+  m_GameObject: {fileID: 100917}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 100890}
+  m_Father: {fileID: 100894}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &100916
+--- !u!1 &100920
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -7698,8 +7762,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 100917}
-  - component: {fileID: 100918}
+  - component: {fileID: 100921}
+  - component: {fileID: 100922}
   m_Layer: 0
   m_Name: 09 End cards
   m_TagString: Untagged
@@ -7707,22 +7771,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &100917
+--- !u!4 &100921
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100916}
+  m_GameObject: {fileID: 100920}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 100890}
+  m_Father: {fileID: 100894}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &100919
+--- !u!1 &100923
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -7730,8 +7794,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 100920}
-  - component: {fileID: 100921}
+  - component: {fileID: 100924}
+  - component: {fileID: 100925}
   m_Layer: 0
   m_Name: XR Interaction Manager
   m_TagString: Untagged
@@ -7739,13 +7803,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &100920
+--- !u!4 &100924
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100919}
+  m_GameObject: {fileID: 100923}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -19437,12 +19501,12 @@ MonoBehaviour:
       m_Name: Head Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: f8741692-b155-4914-88d6-b4c88cd5683c
+      m_Id: 4c4bf348-707c-41c6-ac49-953784827a8d
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 48bcfc43-00e5-4eea-afb8-9a247e42773a
+        m_Id: bf85ec4f-1ca8-499d-950b-0c392db1ab64
         m_Path: <XRHMD>/centerEyePosition
         m_Interactions: 
         m_Processors: 
@@ -19457,12 +19521,12 @@ MonoBehaviour:
       m_Name: Head Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 53e97213-d9ff-42ed-891c-86cdc94ac866
+      m_Id: a9f8e96d-477e-4d5a-ab6b-9bc918d8696e
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 155db390-1c3b-4342-8c4e-0f5d82fd691a
+        m_Id: 27493d95-f085-4f4a-8f56-de97520f0861
         m_Path: <XRHMD>/centerEyeRotation
         m_Interactions: 
         m_Processors: 
@@ -19477,7 +19541,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: 44a968c0-3682-4ed6-8c3e-b9c81ff7cc21
+      m_Id: a6b2ea96-49c8-4321-a79a-9632f4e7e590
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -19487,7 +19551,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 8b620ec9-dcb5-411f-a465-35da5ea9f6b4
+    m_Id: 01d42355-e2dc-4b63-bc1f-494c438de38a
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19496,7 +19560,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: eeb6a295-d6da-40f0-98d0-700ffe28668b
+    m_Id: 97c3e1ea-7112-464d-a06c-b9e78fc2fb06
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19522,12 +19586,12 @@ MonoBehaviour:
       m_Name: Left Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: 7b19d874-1f95-4246-8cb3-a68401e7a54e
+      m_Id: 2a356422-e7e9-4ca0-a90b-4b3acc08d91d
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: aa7017ef-159b-4c38-8f5c-04bc90536766
+        m_Id: f1e325fe-2e35-49c8-a008-bcf5e5257e8a
         m_Path: <XRController>{LeftHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -19542,12 +19606,12 @@ MonoBehaviour:
       m_Name: Left Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 35b42100-712e-4bf5-94d8-7eee7f3d45c0
+      m_Id: 8e3dbc56-ed9b-4472-9ed4-ffcf22eb3425
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 8cde59ee-78e3-4a7b-8da8-eafd9940f601
+        m_Id: 57563fdc-34b0-4314-a247-adc8fb45f6b0
         m_Path: <XRController>{LeftHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -19562,7 +19626,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: 9b55608a-7a3a-4168-bdb2-d11e8f9d091a
+      m_Id: ee272690-a0ed-4dc2-8cfa-1814dabca485
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -19572,7 +19636,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: c92e0c37-bf70-4b99-8e2b-3ca30b71b9b4
+    m_Id: 92978854-7a6f-4ef3-83a9-a2bae1f8baaa
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19581,7 +19645,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: bebc48d7-a290-4ccb-9e34-60c76be51493
+    m_Id: 1ee60214-e6c3-45a4-aed2-4d168dafeb80
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19664,12 +19728,12 @@ MonoBehaviour:
       m_Name: Right Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: 89671497-991b-47ec-91eb-ca8985a7d1b8
+      m_Id: 7bc50c08-f904-4b86-9e6e-a602f2d7777a
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 0464c9ec-df20-447a-abd4-2d449f269853
+        m_Id: 9ec751cc-b668-4958-b3c8-b86fc3c5d910
         m_Path: <XRController>{RightHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -19684,12 +19748,12 @@ MonoBehaviour:
       m_Name: Right Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 8d57fbb3-b53f-4638-a6e3-00896df0e26e
+      m_Id: f7d46b1d-f6bd-4bd9-9052-c3f8fcef4917
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 231e1629-7feb-4e34-b7dc-f0fb20ec499d
+        m_Id: ffb7f1ba-8484-4950-921d-6466ffde9718
         m_Path: <XRController>{RightHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -19704,7 +19768,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: 16f2a7c8-d845-474d-ad3e-5a50b2c9ac13
+      m_Id: 793384dc-25be-4580-8e73-a5c65d488428
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -19714,7 +19778,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: a88b0be2-e4cf-473a-9b5f-fa22d3a61c9d
+    m_Id: 31e958da-1dac-4caa-8d2f-1fe7d7881050
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19723,7 +19787,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 57274eeb-f1f0-4a18-b570-49e9aaa4c70c
+    m_Id: edd6c05e-5c83-43e7-8d7e-8ebdbf57b0cf
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -20508,13 +20572,13 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
---- !u!114 &100894
+--- !u!114 &100898
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100892}
+  m_GameObject: {fileID: 100896}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -20551,7 +20615,7 @@ MonoBehaviour:
         m_Calls: []
   - actor: {fileID: 100834}
     action: 0
-    target: {fileID: 100864}
+    target: {fileID: 100866}
     animTrigger: 
     delay: 0
     speed: 0
@@ -20687,20 +20751,20 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &100897
+--- !u!114 &100901
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100895}
+  m_GameObject: {fileID: 100899}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
   storyboardPanel: 2
-  description: "I'm small again, peeking from the hallway with my yellow plush. They are very loud and scary."
+  description: "I'm small again, peeking from behind the sofa with my yellow plush. They fight between the TV and the sofa. They are very loud and scary."
   playerMove: 1
   playerAnchor: {fileID: 100846}
   fadeToAnchorFirst: 0
@@ -20720,7 +20784,7 @@ MonoBehaviour:
   actorCues:
   - actor: {fileID: 100834}
     action: 0
-    target: {fileID: 100866}
+    target: {fileID: 100868}
     animTrigger: 
     delay: 0
     speed: 0
@@ -20740,7 +20804,7 @@ MonoBehaviour:
         m_Calls: []
   - actor: {fileID: 100840}
     action: 0
-    target: {fileID: 100880}
+    target: {fileID: 100882}
     animTrigger: 
     delay: 0
     speed: 0
@@ -20799,6 +20863,18 @@ MonoBehaviour:
     rumble: 0
   - speaker: 1
     text: "It was one bloody time, stop bringing it up leh!"
+    clip: {fileID: 0}
+    delayBefore: 0.2
+    holdAfter: 0.5
+    rumble: 0
+  - speaker: 1
+    text: "STOP PRETENDING TO BE THE VICTIM! YOU NEVER ONCE OFFERED TO HELP!"
+    clip: {fileID: 0}
+    delayBefore: 0.2
+    holdAfter: 0.5
+    rumble: 0
+  - speaker: 2
+    text: "IT'S ALWAYS EVERYONE'S FAULT BUT YOURS! YOU NEVER ADMIT IT'S YOUR FAULT!"
     clip: {fileID: 0}
     delayBefore: 0.2
     holdAfter: 0.5
@@ -20878,13 +20954,13 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &100900
+--- !u!114 &100904
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100898}
+  m_GameObject: {fileID: 100902}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -20911,7 +20987,7 @@ MonoBehaviour:
   actorCues:
   - actor: {fileID: 100834}
     action: 0
-    target: {fileID: 100866}
+    target: {fileID: 100868}
     animTrigger: 
     delay: 0
     speed: 0
@@ -20921,7 +20997,7 @@ MonoBehaviour:
         m_Calls: []
   - actor: {fileID: 100840}
     action: 0
-    target: {fileID: 100880}
+    target: {fileID: 100882}
     animTrigger: 
     delay: 0
     speed: 0
@@ -20941,7 +21017,7 @@ MonoBehaviour:
         m_Calls: []
   - actor: {fileID: 100834}
     action: 6
-    target: {fileID: 100868}
+    target: {fileID: 100870}
     animTrigger: 
     delay: 0
     speed: 0.25
@@ -20951,7 +21027,7 @@ MonoBehaviour:
         m_Calls: []
   - actor: {fileID: 100840}
     action: 6
-    target: {fileID: 100882}
+    target: {fileID: 100884}
     animTrigger: 
     delay: 0.12
     speed: 0.35
@@ -20959,7 +21035,7 @@ MonoBehaviour:
     onCueDone:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 100891}
+        - m_Target: {fileID: 100895}
           m_TargetAssemblyTypeName: ChildPOV.StoryManager, ChildPOV.Runtime
           m_MethodName: PushRumble
           m_Mode: 1
@@ -20973,7 +21049,7 @@ MonoBehaviour:
           m_CallState: 2
   - actor: {fileID: 100840}
     action: 1
-    target: {fileID: 100884}
+    target: {fileID: 100886}
     animTrigger: Stomp
     delay: 0.9
     speed: 1.9
@@ -20983,7 +21059,17 @@ MonoBehaviour:
         m_Calls: []
   - actor: {fileID: 100840}
     action: 1
-    target: {fileID: 100886}
+    target: {fileID: 100888}
+    animTrigger: 
+    delay: 0
+    speed: 1.9
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100840}
+    action: 1
+    target: {fileID: 100890}
     animTrigger: 
     delay: 0
     speed: 1.9
@@ -21005,7 +21091,7 @@ MonoBehaviour:
           m_CallState: 2
   - actor: {fileID: 100840}
     action: 1
-    target: {fileID: 100888}
+    target: {fileID: 100892}
     animTrigger: 
     delay: 0.4
     speed: 1.9
@@ -21057,13 +21143,13 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &100903
+--- !u!114 &100907
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100901}
+  m_GameObject: {fileID: 100905}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -21078,6 +21164,7 @@ MonoBehaviour:
   - {fileID: 100848}
   - {fileID: 100850}
   - {fileID: 100852}
+  - {fileID: 100854}
   glideSpeed: 1
   glideDelay: 3.6
   eyeHeight: 0
@@ -21093,7 +21180,7 @@ MonoBehaviour:
   actorCues:
   - actor: {fileID: 100834}
     action: 0
-    target: {fileID: 100868}
+    target: {fileID: 100870}
     animTrigger: 
     delay: 0
     speed: 0
@@ -21113,7 +21200,7 @@ MonoBehaviour:
         m_Calls: []
   - actor: {fileID: 100834}
     action: 1
-    target: {fileID: 100870}
+    target: {fileID: 100872}
     animTrigger: 
     delay: 0
     speed: 1.3
@@ -21133,7 +21220,7 @@ MonoBehaviour:
         m_Calls: []
   - actor: {fileID: 100834}
     action: 1
-    target: {fileID: 100872}
+    target: {fileID: 100874}
     animTrigger: 
     delay: 0.9
     speed: 1.1
@@ -21175,13 +21262,13 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &100906
+--- !u!114 &100910
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100904}
+  m_GameObject: {fileID: 100908}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -21190,7 +21277,7 @@ MonoBehaviour:
   storyboardPanel: 5
   description: "I look down at my shoes and ask Daddy to tie them. He tells me to hurry."
   playerMove: 0
-  playerAnchor: {fileID: 100852}
+  playerAnchor: {fileID: 100854}
   fadeToAnchorFirst: 0
   glidePath: []
   glideSpeed: 1.1
@@ -21208,7 +21295,7 @@ MonoBehaviour:
   actorCues:
   - actor: {fileID: 100834}
     action: 0
-    target: {fileID: 100872}
+    target: {fileID: 100874}
     animTrigger: 
     delay: 0
     speed: 0
@@ -21260,13 +21347,13 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &100909
+--- !u!114 &100913
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100907}
+  m_GameObject: {fileID: 100911}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -21275,13 +21362,13 @@ MonoBehaviour:
   storyboardPanel: 6
   description: "Daddy drags me out by the wrist. My shoe slips off. I ask why they are fighting."
   playerMove: 3
-  playerAnchor: {fileID: 100852}
+  playerAnchor: {fileID: 100854}
   fadeToAnchorFirst: 0
   glidePath:
-  - {fileID: 100854}
   - {fileID: 100856}
   - {fileID: 100858}
   - {fileID: 100860}
+  - {fileID: 100862}
   glideSpeed: 1.2
   glideDelay: 0.8
   eyeHeight: 0
@@ -21297,7 +21384,7 @@ MonoBehaviour:
   actorCues:
   - actor: {fileID: 100834}
     action: 0
-    target: {fileID: 100872}
+    target: {fileID: 100874}
     animTrigger: 
     delay: 0
     speed: 0
@@ -21307,7 +21394,7 @@ MonoBehaviour:
         m_Calls: []
   - actor: {fileID: 100834}
     action: 1
-    target: {fileID: 100874}
+    target: {fileID: 100876}
     animTrigger: 
     delay: 0.4
     speed: 1.3
@@ -21317,7 +21404,7 @@ MonoBehaviour:
         m_Calls: []
   - actor: {fileID: 100834}
     action: 1
-    target: {fileID: 100876}
+    target: {fileID: 100878}
     animTrigger: 
     delay: 0
     speed: 1.3
@@ -21389,13 +21476,13 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &100912
+--- !u!114 &100916
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100910}
+  m_GameObject: {fileID: 100914}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -21404,7 +21491,7 @@ MonoBehaviour:
   storyboardPanel: 7
   description: "Daddy presses the buttons and vents."
   playerMove: 1
-  playerAnchor: {fileID: 100862}
+  playerAnchor: {fileID: 100864}
   fadeToAnchorFirst: 0
   glidePath: []
   glideSpeed: 1.1
@@ -21422,7 +21509,7 @@ MonoBehaviour:
   actorCues:
   - actor: {fileID: 100834}
     action: 0
-    target: {fileID: 100878}
+    target: {fileID: 100880}
     animTrigger: 
     delay: 0
     speed: 0
@@ -21504,13 +21591,13 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &100915
+--- !u!114 &100919
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100913}
+  m_GameObject: {fileID: 100917}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -21667,13 +21754,13 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &100918
+--- !u!114 &100922
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100916}
+  m_GameObject: {fileID: 100920}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -21716,13 +21803,13 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &100891
+--- !u!114 &100895
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100889}
+  m_GameObject: {fileID: 100893}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e0a8ab4ad7f7e4b4991032fafce2f970, type: 3}
@@ -21744,13 +21831,13 @@ MonoBehaviour:
   onStoryFinished:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &100921
+--- !u!114 &100925
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 100919}
+  m_GameObject: {fileID: 100923}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 83e4e6cca11330d4088d729ab4fc9d9f, type: 3}
@@ -21767,5 +21854,5 @@ SceneRoots:
   - {fileID: 100771}
   - {fileID: 100829}
   - {fileID: 100842}
-  - {fileID: 100890}
-  - {fileID: 100920}
+  - {fileID: 100894}
+  - {fileID: 100924}
