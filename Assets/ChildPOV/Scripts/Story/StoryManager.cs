@@ -8,7 +8,8 @@ namespace ChildPOV
 {
     /// <summary>
     /// Plays the storyboard beat by beat. Beats are the StoryBeat children of this object, in hierarchy order.
-    /// Editor shortcuts while playing: N = skip to next beat, R = restart, 1-9 = jump to that beat.
+    /// Keys while playing: Space / Enter (or A on the right VR controller) = next subtitle line.
+    /// Testing shortcuts: N = skip to next beat, R = restart, 1-9 = jump to that beat.
     /// </summary>
     public class StoryManager : MonoBehaviour
     {
@@ -36,7 +37,9 @@ namespace ChildPOV
         public int CurrentIndex { get; private set; } = -1;
         public StoryBeat Current => CurrentIndex >= 0 && CurrentIndex < Beats.Count ? Beats[CurrentIndex] : null;
 
-        bool _skip;
+        bool _skip, _skipLine;
+        PlayerMovement _movement;
+        InputAction _nextLine;
         bool _black;
         float _defaultEye = -1f;
         Coroutine _run;
@@ -48,7 +51,19 @@ namespace ChildPOV
             GetComponentsInChildren(true, Beats);
             if (childVoice == null) { childVoice = gameObject.AddComponent<AudioSource>(); childVoice.spatialBlend = 0f; childVoice.playOnAwake = false; }
             if (sfx == null) { sfx = gameObject.AddComponent<AudioSource>(); sfx.spatialBlend = 0f; sfx.playOnAwake = false; }
+            if (player) _movement = player.GetComponent<PlayerMovement>();
+            _nextLine = new InputAction("Next Line", InputActionType.Button);
+            _nextLine.AddBinding("<Keyboard>/space");
+            _nextLine.AddBinding("<Keyboard>/enter");
+            _nextLine.AddBinding("<XRController>{RightHand}/{PrimaryButton}");
+            _nextLine.AddBinding("<Gamepad>/buttonSouth");
         }
+
+        void OnEnable() => _nextLine?.Enable();
+        void OnDisable() => _nextLine?.Disable();
+
+        /// <summary>Cut the current subtitle short and go to the next line.</summary>
+        public void NextLine() => _skipLine = true;
 
         IEnumerator Start()
         {
@@ -73,6 +88,7 @@ namespace ChildPOV
 
         void Update()
         {
+            if (_nextLine != null && _nextLine.WasPressedThisFrame()) NextLine();
             if (!enableDebugKeys) return;
             var kb = Keyboard.current;
             if (kb == null) return;
@@ -122,6 +138,13 @@ namespace ChildPOV
             if (player) player.SetEyeHeight(beat.eyeHeight > 0 ? beat.eyeHeight : _defaultEye);
 
             if (fader) StartCoroutine(fader.SetFlashback(beat.flashback, _black ? 0f : fadeSeconds));
+            if (_movement)
+            {
+                _movement.canWalk = beat.allowWalking && !glide;
+                Vector3 centre = beat.playerAnchor ? beat.playerAnchor.position : player.head.position;
+                _movement.SetArea(centre, glide ? 0f : beat.roamRadius);
+            }
+            if (beat.interactTarget) beat.interactTarget.ResetUse();
             beat.onBeatStart.Invoke();
             if (beat.beatSound && sfx) sfx.PlayOneShot(beat.beatSound);
 
@@ -225,18 +248,22 @@ namespace ChildPOV
                 if (_skip) yield break;
                 if (line.delayBefore > 0) yield return new WaitForSeconds(line.delayBefore);
                 if (subtitles) subtitles.Show(line.speaker, line.text);
+                _skipLine = false;
+                AudioSource src = null;
 
                 float duration = EstimateSeconds(line.text);
                 if (line.clip)
                 {
-                    var src = VoiceFor(line.speaker);
+                    src = VoiceFor(line.speaker);
                     if (src) src.PlayOneShot(line.clip);
                     duration = line.clip.length;
                 }
                 if (line.rumble) Haptics.Pulse(HandSide.Both, 0.9f, Mathf.Min(duration, 0.6f));
 
                 float t = 0, total = duration + line.holdAfter;
-                while (t < total && !_skip) { t += Time.deltaTime; yield return null; }
+                while (t < total && !_skip && !_skipLine) { t += Time.deltaTime; yield return null; }
+                if (_skipLine && src) src.Stop();
+                _skipLine = false;
                 if (subtitles) subtitles.Hide();
             }
         }
@@ -261,6 +288,8 @@ namespace ChildPOV
                         if (beat.reachPoint == null || timeout()) yield break;
                         Vector3 d = player.head.position - beat.reachPoint.position; d.y = 0;
                         if (d.magnitude <= beat.reachRadius) yield break; break;
+                    case AdvanceWhen.PlayerInteracts:
+                        if (beat.interactTarget == null || beat.interactTarget.WasUsed || timeout()) yield break; break;
                     case AdvanceWhen.ManualOnly: break;
                 }
                 yield return null;

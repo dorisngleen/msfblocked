@@ -42,7 +42,7 @@ namespace ChildPOV
     }
 
     public enum PlayerMove { StayPut, TeleportWithFade, TeleportInstant, GlideAlongPath }
-    public enum AdvanceWhen { AfterEverythingPlays, AfterSeconds, PlayerGrabs, PlayerLooksDown, PlayerReachesPoint, ManualOnly }
+    public enum AdvanceWhen { AfterEverythingPlays, AfterSeconds, PlayerGrabs, PlayerLooksDown, PlayerReachesPoint, ManualOnly, PlayerInteracts }
 
     /// <summary>
     /// One storyboard panel. Lives as a child of the StoryManager; beats run top to bottom.
@@ -67,6 +67,11 @@ namespace ChildPOV
 
         [Tooltip("Eye height for this beat in metres (e.g. 1.5 for the teenager in the present day). 0 = the rig's default child height.")]
         public float eyeHeight = 0f;
+
+        [Tooltip("Let the player walk around during this beat (WASD / left thumbstick). Always off while being pulled along a path.")]
+        public bool allowWalking = true;
+        [Tooltip("0 = they can walk anywhere. Otherwise they must stay within this many metres of the Player Anchor (move and look around, but can't leave).")]
+        public float roamRadius = 0f;
 
         [Header("Look & feel")]
         [Tooltip("Keep the screen black for this beat (voices in the dark). The next beat fades back in.")]
@@ -97,6 +102,8 @@ namespace ChildPOV
         public bool playerActionBeforeDialogue = false;
         public float seconds = 3f;
         public XRBaseInteractable grabTarget;
+        [Tooltip("For 'Player Interacts': the thing they must use (look at it and press E, or point and pull the trigger in VR).")]
+        public StoryInteractable interactTarget;
         [Range(0.3f, 1f)] public float lookDownThreshold = 0.65f;
         public float lookDownHoldSeconds = 1.2f;
         public Transform reachPoint;

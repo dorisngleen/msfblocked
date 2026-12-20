@@ -10,8 +10,22 @@ This repo is a **working greybox**. The rooms are simple low-poly blocks, and Mo
 2. Unity Hub > **Add** > **Add project from disk** > pick this folder. The first open takes a few minutes while packages install.
 3. Open **`Assets/ChildPOV/Scenes/ChildPOV_Greybox.unity`**. Everything is already in the scene file: rooms, Mom, Dad, the player rig, subtitles and all 9 beats. There is no menu to run.
 4. Press **Play**.
-   - No headset: hold **right mouse** to look around. **N** skips to the next beat, **1-9** jumps to a beat, **R** restarts.
-   - Quest Link / Air Link: just put the headset on.
+
+### Controls
+
+| | Keyboard + mouse | VR (Quest) |
+|---|---|---|
+| Look around | Hold **right mouse** and move | Turn your head |
+| Walk | **W A S D** or arrow keys | Left thumbstick (right thumbstick snap-turns) |
+| Interact (pick up, use) | Look at it, press **E** (or left click) | Point the right controller at it (or touch it), pull the **trigger** or **grip** |
+| Next subtitle line | **Space** or **Enter** | **A** button |
+| Testing only | **N** skip beat, **1-9** jump to a beat, **R** restart | |
+
+D is part of WASD walking, so "next" is on Space instead.
+
+The player can walk in every beat except while Daddy is pulling them along. In the crucial beats (the fight, Mommy storming out, the shoes, the lift) they can move and look around but are kept inside a small circle around their spot. Each beat's **Allow Walking** and **Roam Radius** set this (0 = walk anywhere).
+
+**Voice acting:** every subtitle line has a **Clip** slot (Story > a beat > Lines). Drop the recording in and the subtitle stays up exactly as long as the clip. Mommy's and Daddy's lines play from their bodies, the child's lines play "inside your head".
 
 ### Building to Meta Quest
 
@@ -31,14 +45,14 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 
 | # | Beat | What the player does |
 |---|------|----------------------|
-| 1 | Present day, as a teenager (eyes at 1.5 m): packing at the far side of the table, facing the kitchen. To your right, older grey-haired Daddy at the main door: "Eh, faster leh! Movers are here liao.." | Look down at and pick up the old shoes |
+| 1 | Present day, as a teenager (eyes at 1.5 m): packing at the far side of the table, facing the kitchen. To your right, older grey-haired Daddy at the main door: "Eh, faster leh! Movers are here liao.." | Pick up the old shoes (**E** / trigger) |
 | 2 | Memory (warm tint, child height): the fight in the living room between the TV and the sofa, Daddy on the door side and Mommy on the window side, watched from behind the sofa holding the yellow plush. Ends with "STOP PRETENDING TO BE THE VICTIM!..." / "IT'S ALWAYS EVERYONE'S FAULT BUT YOURS!..." | Watch |
 | 3 | Same spot, no fade: Daddy shoves Mommy, she storms past him, "I CAN'T STAND YOU!", and slams the side door | Watch, controllers jolt at the push |
 | 4 | The plush drops. Daddy: "Let's go." He grabs your arm and pulls you to the main door | Pulled along, rumble |
-| 5 | Shoes at the main door: "Daddy, tie.. (the shoes)" / "Faster..." / "HURRY UP!" | Look down at your feet |
+| 5 | Shoes at the main door: "Daddy, tie.. (the shoes)" / "Faster..." / "HURRY UP!" | Use your shoes (**E** / trigger) to ask Daddy to tie them |
 | 6 | Dragged down the corridor, a shoe slips off: "my... my shoe.." / "Daddy, why are you and mummy fighting.." | Pulled along |
 | 7 | In the lift, Daddy vents: "WHO SAYS WE'RE FIGHTING..." | Listen |
-| 8 | Back at the packing table, a teenager again | Pick up the old shoes again |
+| 8 | Back at the packing table, a teenager again | Pick up the old shoes again (**E** / trigger) |
 | 9 | End cards: "TOO LITTLE TO EXPLAIN, NOT TOO LITTLE TO FEEL." / MSF.gov.sg | Read |
 
 **Layout:** the main door (to the corridor and lift) is on the west wall between the living room and the kitchen. The side door on the east end of the hallway is the one Mommy storms out of.
@@ -58,7 +72,8 @@ Waypoints live under **Waypoints** in the scene. Move them to re-block the scene
 ```
 Assets/ChildPOV/
   Scripts/Story     StoryManager, StoryBeat (the beat-by-beat system)
-  Scripts/Player    PlayerRig (child height, teleport, glide, desktop look), Haptics
+  Scripts/Player    PlayerRig (child height, teleport, glide, desktop look), PlayerMovement (walking, roam limits), Haptics
+  Scripts/Interaction  StoryInteractable (things you can use), PlayerInteractor (E / trigger, on-screen prompt)
   Scripts/Actors    StoryActor (Mom/Dad: walk, face, animator triggers, voice)
   Scripts/Props     SwingDoor (doors + slam), SlidingDoors (lift), StoryProp (shoe box, plush)
   Scripts/UI        SubtitleDisplay (speech bubbles), ScreenFader (fades + flashback tint)
