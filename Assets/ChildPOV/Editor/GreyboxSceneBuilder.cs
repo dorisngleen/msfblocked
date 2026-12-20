@@ -45,6 +45,11 @@ namespace ChildPOV.EditorTools
         [MenuItem("Child POV/Build Greybox Scene", priority = 0)]
         public static void Build()
         {
+            if (File.Exists(ScenePath) && !EditorUtility.DisplayDialog("Rebuild the scene?",
+                    "This replaces " + ScenePath + " and throws away any changes made to it by hand.\n\n" +
+                    "You only need this once. After that, changes come in already made to the scene when you pull.",
+                    "Rebuild", "Cancel"))
+                return;
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
             Directory.CreateDirectory(MatFolder);
