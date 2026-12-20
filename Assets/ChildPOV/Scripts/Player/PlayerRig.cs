@@ -20,6 +20,8 @@ namespace ChildPOV
         public Transform cameraOffset;
         [Tooltip("The head camera (Main Camera under Camera Offset).")]
         public Transform head;
+        [Tooltip("Right controller / hand. Props the child holds (the plush) attach here.")]
+        public Transform rightHand;
 
         [Header("Child height")]
         [Tooltip("Eye height of a ~6 year old, in metres. Adults are ~1.6.")]

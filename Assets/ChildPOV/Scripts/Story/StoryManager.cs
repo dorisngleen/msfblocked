@@ -37,6 +37,7 @@ namespace ChildPOV
         public StoryBeat Current => CurrentIndex >= 0 && CurrentIndex < Beats.Count ? Beats[CurrentIndex] : null;
 
         bool _skip;
+        bool _black;
         Coroutine _run;
         readonly List<Coroutine> _beatRoutines = new List<Coroutine>();
 
@@ -59,6 +60,7 @@ namespace ChildPOV
         {
             if (_run != null) StopCoroutine(_run);
             StopBeatRoutines();
+            if (fader) fader.HideCard();
             _run = StartCoroutine(RunFrom(Mathf.Clamp(fromBeat, 0, Mathf.Max(0, Beats.Count - 1))));
         }
 
@@ -88,7 +90,8 @@ namespace ChildPOV
                 if (pauseBetweenBeats > 0) yield return new WaitForSeconds(pauseBetweenBeats);
             }
             if (subtitles) subtitles.Hide();
-            if (fader) yield return fader.FadeOut(2f);
+            if (fader && !_black) yield return fader.FadeOut(2f);
+            _black = true;
             onStoryFinished.Invoke();
             _run = null;
         }
@@ -103,7 +106,9 @@ namespace ChildPOV
             bool teleport = beat.playerMove == PlayerMove.TeleportWithFade || beat.playerMove == PlayerMove.TeleportInstant
                             || (glide && beat.fadeToAnchorFirst);
             bool needsFade = first || beat.playerMove == PlayerMove.TeleportWithFade || (glide && beat.fadeToAnchorFirst);
-            if (needsFade && fader) yield return fader.FadeOut(first ? 0f : fadeSeconds);
+            float fs = beat.fadeSecondsOverride > 0 ? beat.fadeSecondsOverride : fadeSeconds;
+            if (needsFade && fader && !_black) yield return fader.FadeOut(first ? 0f : fs);
+            if (needsFade) _black = true;
             if (teleport && beat.playerAnchor) player.TeleportTo(beat.playerAnchor);
             else if (first)
             {
@@ -113,10 +118,29 @@ namespace ChildPOV
             }
             if (first) SnapActorsToFirstPositions(beat);
 
-            if (fader) StartCoroutine(fader.SetFlashback(beat.flashback, needsFade ? 0f : fadeSeconds));
+            if (fader) StartCoroutine(fader.SetFlashback(beat.flashback, _black ? 0f : fadeSeconds));
             beat.onBeatStart.Invoke();
             if (beat.beatSound && sfx) sfx.PlayOneShot(beat.beatSound);
-            if (needsFade && fader) yield return fader.FadeIn(fadeSeconds);
+
+            if (beat.cards != null && beat.cards.Length > 0)
+            {
+                if (fader && !_black) yield return fader.FadeOut(fs);
+                _black = true;
+                foreach (var card in beat.cards)
+                {
+                    if (_skip) break;
+                    if (fader) fader.ShowCard(card);
+                    float t = 0;
+                    while (t < beat.cardSeconds && !_skip) { t += Time.deltaTime; yield return null; }
+                    if (fader) fader.HideCard();
+                    yield return new WaitForSeconds(0.4f);
+                }
+            }
+            else if (_black && !beat.stayBlack && fader)
+            {
+                yield return fader.FadeIn(fadeSeconds);
+                _black = false;
+            }
 
             // 2. Run characters, player movement and rumble side by side.
             var running = new HashSet<string>();

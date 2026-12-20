@@ -34,15 +34,16 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 
 | # | Beat | What the player does |
 |---|------|----------------------|
-| 1 | Old shoes on the table | Pick up the "Old shoes" box (moves on by itself after 25 s) |
-| 2 | Daddy peeks in: "Eh faster leh! The movers are here already!" | Watch |
-| 3 | Flashback: the fight, watched from the hallway by the bedroom door (sepia tint) | Watch |
-| 4 | Same spot, no fade: Daddy pushes Mommy, she storms past you, "I CAN'T STAND YOU!", door slams | Watch, controllers jolt at the push |
-| 5 | Daddy grabs your arm: "COME. LET'S GO." / "Ouch! Pain!" | Pulled along, controller rumbles |
-| 6 | Shoes by the door | Look down at your feet, then "Daddy, tie..." |
-| 7 | Daddy tugs you out, a shoe slips off: "Eh faster leh!" / "My- my shoe...." | Pulled along |
-| 8 | Dragged down the corridor: "HURRY UP HURRY UP!" | Pulled along, lift doors open |
-| 9 | In the lift: "I don't understand why she is always so sensitive..." / "Daddy, why you and mummy fighting?" | Watch, fade out |
+| 1 | Packing at the table. Mommy calls from the hallway: "Eh, faster leh! Movers are here liao.." | Pick up the "Old shoes" box |
+| 2 | Black screen, voices only: "Where do you always go...?" / "I'm outside trying to put food on the table..." | Listen |
+| 3 | The fight, watched from the hallway by the bedroom door, holding the yellow plush (warm memory tint) | Watch |
+| 4 | Same spot, no fade: Daddy shoves Mommy, stomps off and slams the front door | Watch, controllers jolt at the push |
+| 5 | The plush drops. Mommy: "Let's go." She grabs your arm and pulls you to the door | Pulled along, rumble |
+| 6 | Shoes at the door: "Mummy, tie.. (the shoes)" / "Faster..." / "HURRY UP!" | Look down at your feet |
+| 7 | Dragged down the corridor, a shoe slips off: "my... my shoe.." / "Mummy, why are you and daddy fighting.." | Pulled along |
+| 8 | In the lift, Mommy vents: "WHO SAYS WE'RE FIGHTING..." The light goes dark | Listen |
+| 9 | Back at the packing table (present day) | Pick up the old shoes again |
+| 10 | End cards: "TOO LITTLE TO EXPLAIN, NOT TOO LITTLE TO FEEL." / MSF.gov.sg | Read |
 
 Each beat is edited in the Inspector, with no code needed:
 

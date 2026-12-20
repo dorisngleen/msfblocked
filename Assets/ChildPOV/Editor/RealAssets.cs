@@ -180,7 +180,7 @@ namespace ChildPOV.EditorTools
             System.IO.Directory.CreateDirectory("Assets/ChildPOV/Animation");
             var c = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
             c.AddParameter("Speed", AnimatorControllerParameterType.Float);
-            foreach (var t in new[] { "Shout", "Push", "Stomp", "Grab", "Glare", "Phone" })
+            foreach (var t in new[] { "Shout", "Push", "Stomp", "Grab", "PressButton" })
                 c.AddParameter(t, AnimatorControllerParameterType.Trigger);
 
             var sm = c.layers[0].stateMachine;

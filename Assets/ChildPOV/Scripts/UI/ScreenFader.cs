@@ -12,13 +12,19 @@ namespace ChildPOV
     {
         public Image fadeImage;   // black fade
         public Image tintImage;   // flashback tint
+        [Tooltip("Big text shown on black (end cards). Lives on its own canvas further away so it is comfortable to read.")]
+        public Text cardText;
         public Color flashbackTint = new Color(0.55f, 0.38f, 0.18f, 0.35f);
 
         void Awake()
         {
             if (fadeImage) fadeImage.color = new Color(0, 0, 0, 0);
             if (tintImage) tintImage.color = Color.clear;
+            HideCard();
         }
+
+        public void ShowCard(string text) { if (cardText) { cardText.text = text; cardText.enabled = true; } }
+        public void HideCard() { if (cardText) cardText.enabled = false; }
 
         public IEnumerator FadeOut(float seconds) { yield return Fade(fadeImage, new Color(0, 0, 0, 1), seconds); }
         public IEnumerator FadeIn(float seconds) { yield return Fade(fadeImage, new Color(0, 0, 0, 0), seconds); }

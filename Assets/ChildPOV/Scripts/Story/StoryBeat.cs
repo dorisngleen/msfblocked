@@ -66,6 +66,13 @@ namespace ChildPOV
         public float glideDelay = 0.5f;
 
         [Header("Look & feel")]
+        [Tooltip("Keep the screen black for this beat (voices in the dark). The next beat fades back in.")]
+        public bool stayBlack = false;
+        [Tooltip("Fade length for this beat's fade to black. 0 = the Story Manager's default.")]
+        public float fadeSecondsOverride = 0f;
+        [Tooltip("Full-screen text cards shown on black, one after another (end cards).")]
+        [TextArea(2, 4)] public string[] cards = new string[0];
+        public float cardSeconds = 5f;
         [Tooltip("Warm sepia tint, for the flashback panel.")]
         public bool flashback = false;
         [Tooltip("Daddy gripping the child's arm: uneven controller rumble while the beat runs.")]

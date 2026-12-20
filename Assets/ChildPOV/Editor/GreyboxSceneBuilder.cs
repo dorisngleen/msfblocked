@@ -106,6 +106,7 @@ namespace ChildPOV.EditorTools
 
             // ---------- player ----------
             var rig = BuildPlayerRig(out var head);
+            shoes.shoesBox.player = rig; shoes.plush.player = rig;
             BuildHeadUI(head, out var subtitles, out var fader);
 
             // ---------- characters ----------
@@ -126,165 +127,186 @@ namespace ChildPOV.EditorTools
             EditorSceneManager.SaveScene(scene, ScenePath);
             AddSceneToBuild(ScenePath);
             Selection.activeGameObject = storyGo;
-            Debug.Log("[Child POV] Greybox scene built at " + ScenePath + ". Press Play: hold right mouse to look, N skips a beat, 1-9 jumps to a beat.");
+            Debug.Log("[Child POV] Greybox scene built at " + ScenePath + ". Press Play: hold right mouse to look, N skips a beat, 1-9 jumps to a beat. Save the scene (Ctrl+S) and commit it.");
         }
 
         // =====================================================================
         // Story beats (one per storyboard panel)
         // =====================================================================
 
-        struct ShoeProps { public XRGrabInteractable oldShoesOnTable; public GameObject lostShoe; }
+        struct ShoeProps { public XRGrabInteractable oldShoesOnTable; public GameObject lostShoe; public StoryProp shoesBox; public StoryProp plush; }
 
-        static void BuildBeats(StoryManager story, Transform wp, StoryActor dad, StoryActor mom, SwingDoor door, SlidingDoors lift, ShoeProps shoes)
+        /// <summary>
+        /// The story, following the key visual video:
+        /// packing -> voices in the dark -> the fight (watched from the hallway) -> Daddy pushes Mommy and leaves ->
+        /// Mommy takes me -> shoes at the door -> dragged to the lift -> in the lift -> back at the table -> end cards.
+        /// Everything from the voices to the lift is a memory (warm tint).
+        /// </summary>
+        static void BuildBeats(StoryManager story, Transform wp, StoryActor dad, StoryActor mom, SwingDoor door, SlidingDoors lift, ShoeProps props)
         {
             Transform W(string n, float x, float z, float yaw) { var t = new GameObject(n).transform; t.SetParent(wp); t.position = new Vector3(x, 0, z); t.rotation = Quaternion.Euler(0, yaw, 0); return t; }
 
-            // Waypoints
-            var pTable = W("Child - at dining table", 2.6f, 1.75f, 0);
-            var pHallView = W("Child - looking down hallway", 4.4f, 4.4f, 90);
+            // Child
+            var pTable = W("Child - at the packing table", 2.6f, 1.75f, 0);
             var pWatch = W("Child - by bedroom door, watching the fight", 6.1f, 5.0f, -95);
-            var pGrab = W("Child - hallway, Daddy grabs arm", 6.6f, 4.4f, 90);
-            var pPull1 = W("Child - pulled 1", 7.8f, 4.35f, 90);
+            var pPull1 = W("Child - pulled down the hallway", 7.8f, 4.35f, 90);
             var pShoes = W("Child - at front door, shoes", 9.75f, 4.25f, 90);
             var pOut1 = W("Child - out the door", 10.7f, 4.15f, 90);
             var pOut2 = W("Child - corridor start", 12.0f, 4.1f, 90);
             var pOut3 = W("Child - corridor", 13.6f, 4.1f, 90);
             var pLiftFront = W("Child - in front of lift", 17.7f, 4.1f, 90);
             var pInLift = W("Child - inside lift", 20.5f, 4.45f, -90);
-
-            var dOutside = W("Daddy - outside front door", 11.9f, 4.1f, -90);
-            var dPeek = W("Daddy - peeking in doorway", 10.75f, 4.1f, -90);
-            var dFight = W("Daddy - fight spot", 3.7f, 4.7f, 90);
-            var dLunge = W("Daddy - after pushing", 4.0f, 4.72f, 90);
-            var dGrab = W("Daddy - grabs child", 7.2f, 4.35f, -90);
-            var dDoor = W("Daddy - at front door", 10.5f, 3.85f, -90);
-            var dOut = W("Daddy - corridor", 14.4f, 4.0f, 90);
-            var dLift = W("Daddy - at lift", 18.4f, 3.8f, 90);
-            var dInLift = W("Daddy - inside lift (phone)", 20.6f, 3.6f, -60);
-
+            // Mommy
+            var mPeek = W("Mommy - calling from the hallway", 4.9f, 4.6f, -141);
             var mFight = W("Mommy - fight spot", 4.7f, 4.8f, -90);
             var mPushed = W("Mommy - pushed back", 5.2f, 4.75f, -90);
-            var mHall = W("Mommy - hallway", 5.8f, 4.3f, 90);
-            var mDoor = W("Mommy - front door", 10.5f, 4.1f, 90);
-            var mGone = W("Mommy - outside", 12.2f, 4.1f, 90);
+            var mAround = W("Mommy - steps round", 5.9f, 4.25f, 90);
+            var mToKid = W("Mommy - goes to child", 6.6f, 4.6f, -51);
+            var mDoor = W("Mommy - at front door", 10.5f, 3.85f, -90);
+            var mOut = W("Mommy - corridor", 14.4f, 4.0f, 90);
+            var mLift = W("Mommy - at lift", 18.4f, 3.8f, 90);
+            var mInLift = W("Mommy - inside lift, pressing buttons", 20.6f, 3.6f, -70);
+            // Daddy
+            var dFight = W("Daddy - fight spot", 3.7f, 4.7f, 90);
+            var dLunge = W("Daddy - after pushing", 4.0f, 4.72f, 90);
+            var dHall1 = W("Daddy - storming off 1", 4.9f, 4.2f, 90);
+            var dHall2 = W("Daddy - storming off 2", 6.2f, 4.0f, 90);
+            var dDoor = W("Daddy - front door", 10.5f, 4.1f, 90);
+            var dGone = W("Daddy - gone", 12.2f, 4.1f, 90);
 
-            StoryBeat Beat(int panel, string name, string desc)
+            StoryBeat Beat(int n, string name, string desc)
             {
-                var go = new GameObject($"{panel:00} {name}");
+                var go = new GameObject($"{n:00} {name}");
                 go.transform.SetParent(story.transform);
                 var b = go.AddComponent<StoryBeat>();
-                b.storyboardPanel = panel; b.description = desc;
+                b.storyboardPanel = n; b.description = desc;
                 return b;
             }
             ActorCue Cue(StoryActor a, CueAction act, Transform target = null, string trig = null, float delay = 0, bool wait = true, float speed = 0)
                 => new ActorCue { actor = a, action = act, target = target, animTrigger = trig, delay = delay, waitUntilDone = wait, speed = speed };
             DialogueLine Line(Speaker s, string text, float delay = 0, bool rumble = false)
                 => new DialogueLine { speaker = s, text = text, delayBefore = delay, rumble = rumble };
+            void On(UnityEngine.Events.UnityEvent e, UnityEngine.Events.UnityAction a) => UnityEventTools.AddVoidPersistentListener(e, a);
 
-            // 1
-            var b1 = Beat(1, "Old shoes on the table", "I look down at our round table as I pack up the house. In front of me is a box with 'Old shoes' written on it.");
+            // 1 - packing
+            var b1 = Beat(1, "Packing - the Old Shoes box", "I pack at our round table. In front of me is a box marked 'Old shoes'. Mommy calls from the hallway: the movers are here.");
             b1.playerMove = PlayerMove.TeleportWithFade; b1.playerAnchor = pTable;
-            b1.actorCues.Add(Cue(mom, CueAction.Hide));
-            b1.actorCues.Add(Cue(dad, CueAction.SnapTo, dOutside));
-            b1.advanceWhen = AdvanceWhen.PlayerGrabs; b1.grabTarget = shoes.oldShoesOnTable; b1.fallbackTimeout = 25f;
-            UnityEventTools.AddVoidPersistentListener(b1.onBeatStart, door.Close);
+            On(b1.onBeatStart, door.Close); On(b1.onBeatStart, props.shoesBox.ResetToStart); On(b1.onBeatStart, props.plush.ResetToStart);
+            UnityEventTools.AddBoolPersistentListener(b1.onBeatStart, props.lostShoe.SetActive, false);
+            b1.actorCues.Add(Cue(dad, CueAction.Hide));
+            b1.actorCues.Add(Cue(mom, CueAction.SnapTo, mPeek));
+            b1.actorCues.Add(Cue(mom, CueAction.Show));
+            b1.lines.Add(Line(Speaker.Mommy, "Eh, faster leh! Movers are here liao..", 2.5f));
+            b1.advanceWhen = AdvanceWhen.PlayerGrabs; b1.grabTarget = props.oldShoesOnTable; b1.fallbackTimeout = 25f;
 
-            // 2
-            var b2 = Beat(2, "Daddy peeks in - movers are here", "Boxes line the hallway as Daddy peeks in from the doorway, calling out that the movers are already here.");
-            b2.playerMove = PlayerMove.TeleportWithFade; b2.playerAnchor = pHallView;
-            b2.actorCues.Add(Cue(null, CueAction.Show, null, null, 0.3f));
-            UnityEventTools.AddVoidPersistentListener(b2.actorCues[0].onCueDone, door.Open);
-            b2.actorCues.Add(Cue(dad, CueAction.SnapTo, dOutside));
-            b2.actorCues.Add(Cue(dad, CueAction.WalkTo, dPeek, null, 0.6f));
-            b2.actorCues.Add(Cue(dad, CueAction.FacePlayer));
-            b2.lines.Add(Line(Speaker.Daddy, "Eh faster leh! The movers are here already!", 2.2f));
+            // 2 - black screen, voices only
+            var b2 = Beat(2, "Voices in the dark", "Black screen. I only hear them.");
+            b2.playerMove = PlayerMove.TeleportWithFade; b2.playerAnchor = pWatch; b2.stayBlack = true; b2.flashback = true;
+            b2.fadeSecondsOverride = 1.2f;
+            On(b2.onBeatStart, props.shoesBox.ResetToStart); On(b2.onBeatStart, props.plush.Hold);
+            b2.actorCues.Add(Cue(dad, CueAction.SnapTo, dFight)); b2.actorCues.Add(Cue(dad, CueAction.Show));
+            b2.actorCues.Add(Cue(mom, CueAction.SnapTo, mFight)); b2.actorCues.Add(Cue(mom, CueAction.Show));
+            b2.lines.Add(Line(Speaker.Mommy, "Where do you always go, why are you always out?", 1.0f));
+            b2.lines.Add(Line(Speaker.Daddy, "I'm outside trying to put food on the table and caring for our bloody family lah!", 0.3f));
+            b2.advanceWhen = AdvanceWhen.AfterSeconds; b2.seconds = 0.5f;
 
-            // 3
-            var b3 = Beat(3, "Flashback - the fight", "Flashback: from the hallway I watch Daddy and Mommy shout at each other. They are very loud and scary.");
-            b3.playerMove = PlayerMove.TeleportWithFade; b3.playerAnchor = pWatch; b3.flashback = true;
-            UnityEventTools.AddVoidPersistentListener(b3.onBeatStart, door.Close);
-            b3.actorCues.Add(Cue(dad, CueAction.SnapTo, dFight));
-            b3.actorCues.Add(Cue(mom, CueAction.SnapTo, mFight));
-            b3.actorCues.Add(Cue(dad, CueAction.Show));
-            b3.actorCues.Add(Cue(mom, CueAction.Show));
-            b3.actorCues.Add(Cue(dad, CueAction.AnimTrigger, null, "Shout"));
-            b3.lines.Add(Line(Speaker.Daddy, "STOP PRETENDING TO BE THE VICTIM! YOU NEVER ONCE OFFERED TO HELP!", 0.8f));
-            b3.lines.Add(Line(Speaker.Mommy, "IT'S ALWAYS EVERYONE'S FAULT BUT YOURS! YOU NEVER ADMIT IT'S YOUR FAULT!", 0.2f));
+            // 3 - the fight, from the hallway, holding my plush
+            var b3 = Beat(3, "The fight", "I peek from the hallway, holding my yellow plush. They are very loud and scary.");
+            b3.playerMove = PlayerMove.StayPut; b3.playerAnchor = pWatch; b3.flashback = true;
+            On(b3.onBeatStart, props.plush.Hold);
+            b3.actorCues.Add(Cue(dad, CueAction.SnapTo, dFight)); b3.actorCues.Add(Cue(mom, CueAction.SnapTo, mFight));
+            b3.actorCues.Add(Cue(dad, CueAction.Show)); b3.actorCues.Add(Cue(mom, CueAction.Show));
+            b3.actorCues.Add(Cue(mom, CueAction.AnimTrigger, null, "Shout", 0.5f));
+            b3.actorCues.Add(Cue(dad, CueAction.AnimTrigger, null, "Shout", 3.5f));
+            b3.lines.Add(Line(Speaker.Mommy, "Walao, you can't even pick your son up from school... what kind of husband are you??", 0.6f));
+            b3.lines.Add(Line(Speaker.Daddy, "It was one bloody time, stop bringing it up leh!", 0.2f));
 
-            // 4 - same spot, no fade: Daddy pushes Mommy, she storms off past the child and slams the door.
-            var b4 = Beat(4, "Flashback - Daddy pushes, Mommy storms out", "Daddy shoves Mommy. She stomps down the hallway toward the door, angry, and slams the door shut.");
+            // 4 - Daddy pushes Mommy and storms out (same spot, no fade)
+            var b4 = Beat(4, "Daddy pushes Mommy and storms out", "Daddy shoves Mommy, then stomps off down the hallway and slams the front door.");
             b4.playerMove = PlayerMove.StayPut; b4.playerAnchor = pWatch; b4.flashback = true;
-            b4.actorCues.Add(Cue(dad, CueAction.SnapTo, dFight));
-            b4.actorCues.Add(Cue(mom, CueAction.SnapTo, mFight));
-            b4.actorCues.Add(Cue(dad, CueAction.AnimTrigger, null, "Push", 0.4f));
+            b4.actorCues.Add(Cue(dad, CueAction.SnapTo, dFight)); b4.actorCues.Add(Cue(mom, CueAction.SnapTo, mFight));
+            b4.actorCues.Add(Cue(dad, CueAction.AnimTrigger, null, "Push", 0.3f));
             b4.actorCues.Add(Cue(dad, CueAction.Shove, dLunge, null, 0, false, 0.25f));
             var shoved = Cue(mom, CueAction.Shove, mPushed, null, 0.12f, true, 0.35f);
-            UnityEventTools.AddVoidPersistentListener(shoved.onCueDone, story.PushRumble);
+            On(shoved.onCueDone, story.PushRumble);
             b4.actorCues.Add(shoved);
-            b4.actorCues.Add(Cue(mom, CueAction.WalkTo, mHall, "Stomp", 1.0f, true, 1.9f));
-            var reachDoor = Cue(mom, CueAction.WalkTo, mDoor, null, 0, true, 1.9f);
-            UnityEventTools.AddVoidPersistentListener(reachDoor.onCueDone, door.Open);
-            b4.actorCues.Add(reachDoor);
-            b4.actorCues.Add(Cue(mom, CueAction.WalkTo, mGone, null, 0.5f, true, 1.9f));
-            var gone = Cue(mom, CueAction.Hide);
-            UnityEventTools.AddVoidPersistentListener(gone.onCueDone, door.Slam);
-            b4.actorCues.Add(gone);
-            b4.lines.Add(Line(Speaker.Mommy, "I CAN'T STAND YOU!", 2.3f));
+            b4.actorCues.Add(Cue(dad, CueAction.WalkTo, dHall1, "Stomp", 1.0f, true, 1.9f));
+            b4.actorCues.Add(Cue(dad, CueAction.WalkTo, dHall2, null, 0, true, 1.9f));
+            var dadAtDoor = Cue(dad, CueAction.WalkTo, dDoor, null, 0, true, 1.9f);
+            On(dadAtDoor.onCueDone, door.Open);
+            b4.actorCues.Add(dadAtDoor);
+            b4.actorCues.Add(Cue(dad, CueAction.WalkTo, dGone, null, 0.4f, true, 1.9f));
+            var dadGone = Cue(dad, CueAction.Hide);
+            On(dadGone.onCueDone, door.Slam);
+            b4.actorCues.Add(dadGone);
 
-            // 5
-            var b5 = Beat(5, "Daddy grabs my arm", "Daddy grabs my arm tightly and pulls me toward the door to leave. He holds me too tight, it hurts.");
-            b5.playerAnchor = pGrab;
-            UnityEventTools.AddVoidPersistentListener(b5.onBeatStart, door.Close);
-            b5.actorCues.Add(Cue(mom, CueAction.Hide));
-            b5.actorCues.Add(Cue(dad, CueAction.SnapTo, dGrab));
-            b5.actorCues.Add(Cue(dad, CueAction.Show));
-            b5.actorCues.Add(Cue(dad, CueAction.AnimTrigger, null, "Grab", 0.8f));
-            b5.actorCues.Add(Cue(dad, CueAction.WalkTo, dDoor, null, 1.2f, true, 1.0f));
-            b5.lines.Add(Line(Speaker.Daddy, "COME. LET'S GO.", 0.5f));
-            b5.lines.Add(Line(Speaker.Child, "Ouch! Pain!", 0.2f, true));
-            b5.playerMove = PlayerMove.GlideAlongPath; b5.fadeToAnchorFirst = true;
+            // 5 - Mommy takes me; I drop my plush
+            var b5 = Beat(5, "Mommy - Let's go", "My plush falls at Mommy's feet. She grabs my arm and pulls me to the front door.");
+            b5.playerMove = PlayerMove.GlideAlongPath; b5.playerAnchor = pWatch;
             b5.glidePath.Add(pPull1); b5.glidePath.Add(pShoes);
-            b5.glideDelay = 1.4f; b5.glideSpeed = 0.9f;
-            b5.armTugRumble = true;
+            b5.glideDelay = 4.0f; b5.glideSpeed = 0.9f; b5.armTugRumble = true; b5.flashback = true;
+            On(b5.onBeatStart, props.plush.Drop);
+            b5.actorCues.Add(Cue(mom, CueAction.SnapTo, mPushed));
+            b5.actorCues.Add(Cue(mom, CueAction.FacePlayer, null, null, 1.0f));
+            b5.actorCues.Add(Cue(mom, CueAction.WalkTo, mAround, null, 0, true, 1.3f));
+            b5.actorCues.Add(Cue(mom, CueAction.WalkTo, mToKid, null, 0, true, 1.2f));
+            b5.actorCues.Add(Cue(mom, CueAction.AnimTrigger, null, "Grab"));
+            b5.actorCues.Add(Cue(mom, CueAction.WalkTo, mDoor, null, 1.0f, true, 1.0f));
+            b5.lines.Add(Line(Speaker.Mommy, "Let's go.", 2.2f, true));
 
-            // 6
-            var b6 = Beat(6, "Trying to tie my shoes", "I look down at my feet and my shoes, trying to tie the laces in a rush, and softly ask Daddy to help.");
-            b6.playerMove = PlayerMove.StayPut; b6.playerAnchor = pShoes;
-            b6.actorCues.Add(Cue(dad, CueAction.SnapTo, dDoor));
-            b6.actorCues.Add(Cue(dad, CueAction.FacePlayer));
+            // 6 - shoes at the front door
+            var b6 = Beat(6, "Shoes at the door", "I look down at my shoes and ask Mommy to tie them. She tells me to hurry.");
+            b6.playerMove = PlayerMove.StayPut; b6.playerAnchor = pShoes; b6.flashback = true;
+            b6.actorCues.Add(Cue(mom, CueAction.SnapTo, mDoor));
+            b6.actorCues.Add(Cue(mom, CueAction.FacePlayer));
             b6.advanceWhen = AdvanceWhen.PlayerLooksDown; b6.playerActionBeforeDialogue = true; b6.fallbackTimeout = 15f;
-            b6.lines.Add(Line(Speaker.Child, "Daddy, tie...", 0.3f));
+            b6.lines.Add(Line(Speaker.Child, "Mummy, tie.. (the shoes)", 0.3f));
+            b6.lines.Add(Line(Speaker.Mommy, "Faster...", 0.3f));
+            b6.lines.Add(Line(Speaker.Mommy, "HURRY UP!", 0.6f, true));
 
-            // 7
-            var b7 = Beat(7, "Daddy tugs me out - my shoe slips", "Daddy glares and tugs me along toward the door, rushing me, while my shoe slips and I try to hold onto it.");
-            b7.playerMove = PlayerMove.GlideAlongPath; b7.playerAnchor = pShoes; b7.glidePath.Add(pOut1); b7.glidePath.Add(pOut2); b7.glidePath.Add(pOut3);
-            b7.glideDelay = 1.6f; b7.glideSpeed = 1.2f; b7.armTugRumble = true; b7.tugStrength = 0.75f;
-            UnityEventTools.AddVoidPersistentListener(b7.onBeatStart, door.Open);
-            UnityEventTools.AddBoolPersistentListener(b7.onBeatStart, shoes.lostShoe.SetActive, true);
-            b7.actorCues.Add(Cue(dad, CueAction.SnapTo, dDoor));
-            b7.actorCues.Add(Cue(dad, CueAction.AnimTrigger, null, "Glare"));
-            b7.actorCues.Add(Cue(dad, CueAction.WalkTo, dOut, null, 1.4f, true, 1.25f));
-            b7.lines.Add(Line(Speaker.Daddy, "Eh faster leh!", 0.4f));
-            b7.lines.Add(Line(Speaker.Child, "My- my shoe....", 0.6f));
+            // 7 - dragged out to the lift, losing a shoe
+            var b7 = Beat(7, "Dragged to the lift", "Mommy drags me out by the wrist. My shoe slips off. I ask why they are fighting.");
+            b7.playerMove = PlayerMove.GlideAlongPath; b7.playerAnchor = pShoes; b7.flashback = true;
+            b7.glidePath.Add(pOut1); b7.glidePath.Add(pOut2); b7.glidePath.Add(pOut3); b7.glidePath.Add(pLiftFront);
+            b7.glideDelay = 0.8f; b7.glideSpeed = 1.2f; b7.armTugRumble = true; b7.tugStrength = 0.75f;
+            On(b7.onBeatStart, door.Open);
+            UnityEventTools.AddBoolPersistentListener(b7.onBeatStart, props.lostShoe.SetActive, true);
+            On(b7.onBeatEnd, lift.Open);
+            b7.actorCues.Add(Cue(mom, CueAction.SnapTo, mDoor));
+            b7.actorCues.Add(Cue(mom, CueAction.WalkTo, mOut, null, 0.6f, true, 1.25f));
+            b7.actorCues.Add(Cue(mom, CueAction.WalkTo, mLift, null, 0, true, 1.3f));
+            b7.lines.Add(Line(Speaker.Child, "my... my shoe..", 1.6f));
+            b7.lines.Add(Line(Speaker.Child, "Mummy, why are you and daddy fighting..", 2.5f));
 
-            // 8
-            var b8 = Beat(8, "Dragged down the corridor to the lift", "Daddy drags me down the corridor right up to the elevator doors, still mad and rushing me along.");
-            b8.playerMove = PlayerMove.GlideAlongPath; b8.playerAnchor = pOut3; b8.glidePath.Add(pLiftFront);
-            b8.glideDelay = 0.3f; b8.glideSpeed = 1.3f; b8.armTugRumble = true;
-            b8.actorCues.Add(Cue(dad, CueAction.SnapTo, dOut));
-            b8.actorCues.Add(Cue(dad, CueAction.WalkTo, dLift, null, 0.1f, true, 1.4f));
-            b8.lines.Add(Line(Speaker.Daddy, "HURRY UP HURRY UP!", 1.0f));
-            UnityEventTools.AddVoidPersistentListener(b8.onBeatEnd, lift.Open);
+            // 8 - in the lift
+            var b8 = Beat(8, "In the lift", "Mommy presses the buttons and vents. The light goes dark.");
+            b8.playerMove = PlayerMove.TeleportWithFade; b8.playerAnchor = pInLift; b8.flashback = true;
+            On(b8.onBeatStart, lift.Close);
+            b8.actorCues.Add(Cue(mom, CueAction.SnapTo, mInLift));
+            b8.actorCues.Add(Cue(mom, CueAction.AnimTrigger, null, "PressButton", 0.5f));
+            b8.lines.Add(Line(Speaker.Mommy, "WHO SAYS WE'RE FIGHTING", 0.8f));
+            b8.lines.Add(Line(Speaker.Mommy, "He's always arguing with me about so many pointless things..", 0.4f));
+            b8.lines.Add(Line(Speaker.Mommy, "and why can't he just accept that he's in the wrong for once?", 0.2f));
+            b8.lines.Add(Line(Speaker.Mommy, "and like somehow he doesn't even come home you know..", 0.2f));
+            b8.advanceWhen = AdvanceWhen.AfterSeconds; b8.seconds = 1.0f;
 
-            // 9
-            var b9 = Beat(9, "In the lift - why are you fighting?", "Inside the elevator, Daddy scrolls on his phone and starts venting his anger.");
-            b9.playerMove = PlayerMove.TeleportWithFade; b9.playerAnchor = pInLift;
-            b9.actorCues.Add(Cue(dad, CueAction.SnapTo, dInLift));
-            b9.actorCues.Add(Cue(dad, CueAction.AnimTrigger, null, "Phone"));
-            UnityEventTools.AddVoidPersistentListener(b9.onBeatStart, lift.Close);
-            b9.lines.Add(Line(Speaker.Daddy, "I don't understand why she is always so sensitive...", 2.0f));
-            b9.lines.Add(Line(Speaker.Child, "Daddy, why you and mummy fighting?", 1.5f));
-            b9.advanceWhen = AdvanceWhen.AfterSeconds; b9.seconds = 4f;
+            // 9 - back at the table
+            var b9 = Beat(9, "Back at the table", "Back at the packing table. I hold my old shoes over the box again.");
+            b9.playerMove = PlayerMove.TeleportWithFade; b9.playerAnchor = pTable; b9.fadeSecondsOverride = 3f;
+            On(b9.onBeatStart, props.shoesBox.ResetToStart); On(b9.onBeatStart, props.plush.ResetToStart);
+            On(b9.onBeatStart, door.Close); On(b9.onBeatStart, lift.Close);
+            UnityEventTools.AddBoolPersistentListener(b9.onBeatStart, props.lostShoe.SetActive, false);
+            b9.actorCues.Add(Cue(mom, CueAction.Hide)); b9.actorCues.Add(Cue(dad, CueAction.Hide));
+            b9.advanceWhen = AdvanceWhen.PlayerGrabs; b9.grabTarget = props.oldShoesOnTable; b9.fallbackTimeout = 20f;
+
+            // 10 - end cards
+            var b10 = Beat(10, "End cards", "Too little to explain, not too little to feel.");
+            b10.playerMove = PlayerMove.StayPut; b10.fadeSecondsOverride = 1.5f; b10.cardSeconds = 5f;
+            b10.cards = new[]
+            {
+                "TOO LITTLE TO EXPLAIN,\nNOT TOO LITTLE TO FEEL.",
+                "Don't let your problems affect your children.\nSeek help and guidance at MSF.gov.sg today.",
+            };
         }
 
         // =====================================================================
@@ -325,6 +347,11 @@ namespace ChildPOV.EditorTools
             rig.rigRoot = rigGo.transform;
             rig.cameraOffset = origin.CameraFloorOffsetObject.transform;
             rig.head = head;
+            foreach (var t in rigGo.GetComponentsInChildren<Transform>(true))
+            {
+                if (t.name == "Right Controller" || t.name == "Right Hand") { rig.rightHand = t; break; }
+                if (rig.rightHand == null && t.name.Contains("Right") && (t.name.Contains("Controller") || t.name.Contains("Hand"))) rig.rightHand = t;
+            }
             rigGo.transform.position = new Vector3(2.6f, 0, 1.75f);
             return rig;
         }
@@ -374,7 +401,22 @@ namespace ChildPOV.EditorTools
             fader.fadeImage = FullImage("Fade", fadeCanvas.transform);
 
             // Subtitles: a speech bubble low in the view.
+            // End cards: big text on black, drawn on top of the fade.
+            var cardCanvas = WorldCanvas("Card Canvas", head, new Vector3(0, 0, 1.5f), new Vector2(1400, 700), 0.0012f, cam);
+            cardCanvas.GetComponent<Canvas>().sortingOrder = 10;
+            var cardGo = new GameObject("Card Text", typeof(RectTransform));
+            cardGo.transform.SetParent(cardCanvas.transform, false);
+            var crt = (RectTransform)cardGo.transform;
+            crt.anchorMin = Vector2.zero; crt.anchorMax = Vector2.one; crt.offsetMin = crt.offsetMax = Vector2.zero;
+            var card = cardGo.AddComponent<Text>();
+            card.font = font; card.fontSize = 70; card.fontStyle = FontStyle.Bold; card.alignment = TextAnchor.MiddleCenter;
+            card.color = Color.white; card.horizontalOverflow = HorizontalWrapMode.Wrap; card.verticalOverflow = VerticalWrapMode.Overflow;
+            card.raycastTarget = false; card.enabled = false;
+            fader.cardText = card;
+
+            // Subtitles stay readable over the black screen (voices in the dark).
             var subCanvas = WorldCanvas("Subtitle Canvas", head, new Vector3(0, -0.22f, 0.8f), new Vector2(1000, 220), 0.0007f, cam);
+            subCanvas.GetComponent<Canvas>().sortingOrder = 5;
             subtitles = subCanvas.AddComponent<SubtitleDisplay>();
             var bg = FullImage("Bubble", subCanvas.transform);
             subtitles.background = bg;
@@ -622,7 +664,26 @@ namespace ChildPOV.EditorTools
             lost.AddComponent<Rigidbody>().mass = 0.2f;
             lost.SetActive(false);
 
-            return new ShoeProps { oldShoesOnTable = grab, lostShoe = lost };
+            // The yellow plush from the video: sits on the table, then is in my hand during the fight.
+            var plush = new GameObject("Yellow Plush");
+            plush.transform.SetParent(props);
+            plush.transform.SetPositionAndRotation(new Vector3(2.05f, 0.84f, 2.35f), Quaternion.Euler(0, 160, 0));
+            LocalBox("Body", plush.transform, Vector3.zero, new Vector3(0.13f, 0.14f, 0.1f), "Plush");
+            LocalBox("Head", plush.transform, new Vector3(0, 0.11f, 0.01f), new Vector3(0.12f, 0.1f, 0.1f), "Plush");
+            LocalBox("Ear L", plush.transform, new Vector3(-0.045f, 0.17f, 0.01f), new Vector3(0.035f, 0.035f, 0.03f), "Plush");
+            LocalBox("Ear R", plush.transform, new Vector3(0.045f, 0.17f, 0.01f), new Vector3(0.035f, 0.035f, 0.03f), "Plush");
+            LocalBox("Snout", plush.transform, new Vector3(0, 0.1f, 0.06f), new Vector3(0.05f, 0.035f, 0.03f), "CardboardLight");
+            LocalBox("Arm L", plush.transform, new Vector3(-0.08f, 0.02f, 0.02f), new Vector3(0.04f, 0.09f, 0.04f), "Plush");
+            LocalBox("Arm R", plush.transform, new Vector3(0.08f, 0.02f, 0.02f), new Vector3(0.04f, 0.09f, 0.04f), "Plush");
+            foreach (var c in plush.GetComponentsInChildren<Collider>()) Object.DestroyImmediate(c);
+            var pc = plush.AddComponent<BoxCollider>(); pc.center = new Vector3(0, 0.04f, 0); pc.size = new Vector3(0.16f, 0.25f, 0.12f);
+            plush.AddComponent<Rigidbody>().mass = 0.2f;
+
+            return new ShoeProps
+            {
+                oldShoesOnTable = grab, lostShoe = lost,
+                shoesBox = oldBox.AddComponent<StoryProp>(), plush = plush.AddComponent<StoryProp>(),
+            };
         }
 
         static SlidingDoors BuildCorridorAndLift(Transform g)
@@ -767,7 +828,7 @@ namespace ChildPOV.EditorTools
             { "White", Hex("#F4F4F2") }, { "Khaki", Hex("#A79F86") }, { "Orange", Hex("#E5892F") }, { "KitchenBlue", Hex("#8C9AB3") },
             { "Red", Hex("#B5373E") }, { "Beige", Hex("#D9CFA6") }, { "Cardboard", Hex("#A9805A") }, { "CardboardLight", Hex("#E6C98A") },
             { "Pink", Hex("#E9A6B0") }, { "Metal", Hex("#A7ABB0") }, { "Tiles", Hex("#C9C2B5") }, { "CorridorWall", Hex("#E8E2D0") },
-            { "Skin", Hex("#D8A988") },
+            { "Skin", Hex("#D8A988") }, { "Plush", Hex("#E8B84A") },
             { "DadShirt", Hex("#C9503F") }, { "DadPants", Hex("#2F6F86") }, { "DadHair", Hex("#1E1E22") },
             { "MomCardigan", Hex("#D98A3D") }, { "MomPants", Hex("#6E6340") }, { "MomHair", Hex("#2A2422") },
         };
