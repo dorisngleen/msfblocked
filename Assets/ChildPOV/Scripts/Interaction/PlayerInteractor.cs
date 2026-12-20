@@ -6,21 +6,30 @@ namespace ChildPOV
 {
     /// <summary>
     /// Finds the StoryInteractable the player is looking at (keyboard) or pointing the right controller at (VR),
-    /// shows "[E] Pick up ..." and uses it on E / left mouse / right trigger / right grip.
+    /// highlights it, shows "[E] Pick up ..." at the top middle of the view and uses it on E / left mouse / right trigger / right grip.
+    /// When a beat is waiting for the player and they haven't found the thing yet, the same spot shows a hint.
     /// </summary>
     public class PlayerInteractor : MonoBehaviour
     {
         public PlayerRig rig;
-        [Tooltip("Small text in the middle of the view.")]
+        [Tooltip("Text at the top middle of the view.")]
         public Text promptText;
+        [Tooltip("Dark box behind the prompt.")]
+        public Image promptBackground;
+        [Tooltip("Small dot in the middle of the screen (keyboard only), so you know what you're looking at.")]
+        public Graphic crosshair;
+        public Color promptColor = Color.white;
+        public Color hintColor = new Color(1f, 0.85f, 0.35f);
 
         InputAction _use;
         StoryInteractable _current;
+        string _hint;
 
         void Awake()
         {
             if (rig == null) rig = GetComponent<PlayerRig>();
             UIOnTop.Apply(promptText);
+            UIOnTop.Apply(crosshair);
             _use = new InputAction("Interact", InputActionType.Button);
             _use.AddBinding("<Keyboard>/e");
             _use.AddBinding("<Mouse>/leftButton");
@@ -31,7 +40,10 @@ namespace ChildPOV
         }
 
         void OnEnable() => _use.Enable();
-        void OnDisable() { _use.Disable(); Show(null); }
+        void OnDisable() { _use.Disable(); Target(null); Refresh(); }
+
+        /// <summary>Shown at the top of the view while nothing is targeted (null to clear). The story uses this.</summary>
+        public void SetHint(string hint) { _hint = hint; Refresh(); }
 
         void Update()
         {
@@ -57,18 +69,33 @@ namespace ChildPOV
                     if (it && it.CanUse) { found = it; break; }
                 }
 
-            Show(found);
-            if (found && _use.WasPressedThisFrame()) { found.Interact(); Show(null); }
+            if (found != _current) Target(found);
+            if (found && _use.WasPressedThisFrame()) { found.Interact(); Target(null); }
+            Refresh();
         }
 
-        void Show(StoryInteractable it)
+        void Target(StoryInteractable it)
         {
+            if (_current) _current.SetHighlighted(false);
             _current = it;
-            if (promptText == null) return;
-            if (it == null) { promptText.enabled = false; return; }
+            if (_current) _current.SetHighlighted(true);
+        }
+
+        void Refresh()
+        {
             bool vr = rig && rig.HeadsetActive;
-            promptText.text = (vr ? "Trigger: " : "[E] ") + it.prompt;
-            promptText.enabled = true;
+            string text = null; Color c = promptColor;
+            if (_current) text = (vr ? "Trigger:  " : "[E]  ") + _current.prompt;
+            else if (!string.IsNullOrEmpty(_hint)) { text = _hint; c = hintColor; }
+
+            if (promptText) { promptText.enabled = text != null; promptText.text = text ?? ""; promptText.color = c; }
+            if (promptBackground) promptBackground.enabled = text != null;
+            if (crosshair)
+            {
+                crosshair.enabled = !vr;
+                crosshair.color = _current ? hintColor : new Color(1, 1, 1, 0.6f);
+                crosshair.rectTransform.localScale = Vector3.one * (_current ? 1.6f : 1f);
+            }
         }
     }
 }

@@ -44,6 +44,8 @@ namespace ChildPOV
 
         bool _skip, _skipLine;
         PlayerMovement _movement;
+        PlayerInteractor _interactor;
+        StoryInteractable[] _interactables = new StoryInteractable[0];
         InputAction _nextLine;
         bool _black;
         float _defaultEye = -1f;
@@ -56,7 +58,8 @@ namespace ChildPOV
             GetComponentsInChildren(true, Beats);
             if (childVoice == null) { childVoice = gameObject.AddComponent<AudioSource>(); childVoice.spatialBlend = 0f; childVoice.playOnAwake = false; }
             if (sfx == null) { sfx = gameObject.AddComponent<AudioSource>(); sfx.spatialBlend = 0f; sfx.playOnAwake = false; }
-            if (player) _movement = player.GetComponent<PlayerMovement>();
+            if (player) { _movement = player.GetComponent<PlayerMovement>(); _interactor = player.GetComponent<PlayerInteractor>(); }
+            _interactables = FindObjectsByType<StoryInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             _nextLine = new InputAction("Next Line", InputActionType.Button);
             _nextLine.AddBinding("<Keyboard>/space");
             _nextLine.AddBinding("<Keyboard>/enter");
@@ -150,6 +153,8 @@ namespace ChildPOV
                 _movement.SetArea(centre, glide ? 0f : beat.roamRadius);
             }
             if (beat.interactTarget) beat.interactTarget.ResetUse();
+            foreach (var it in _interactables) if (it) it.Available = !it.onlyWhenStoryAsks || it == beat.interactTarget;
+            if (_interactor) _interactor.SetHint(null);
             beat.onBeatStart.Invoke();
             if (beat.beatSound && sfx) sfx.PlayOneShot(beat.beatSound);
 
@@ -295,7 +300,13 @@ namespace ChildPOV
                         Vector3 d = player.head.position - beat.reachPoint.position; d.y = 0;
                         if (d.magnitude <= beat.reachRadius) yield break; break;
                     case AdvanceWhen.PlayerInteracts:
-                        if (beat.interactTarget == null || beat.interactTarget.WasUsed || timeout()) yield break; break;
+                        if (beat.interactTarget == null || beat.interactTarget.WasUsed || timeout())
+                        {
+                            if (_interactor) _interactor.SetHint(null);
+                            yield break;
+                        }
+                        if (_interactor && t >= beat.hintAfterSeconds && !string.IsNullOrEmpty(beat.interactHint)) _interactor.SetHint(beat.interactHint);
+                        break;
                     case AdvanceWhen.ManualOnly: break;
                 }
                 yield return null;

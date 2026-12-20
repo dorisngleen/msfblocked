@@ -97,8 +97,8 @@ namespace ChildPOV
             foreach (var hit in Physics.SphereCastAll(origin, bodyRadius, step / dist, dist + 0.05f, ~0, QueryTriggerInteraction.Ignore))
             {
                 if (hit.collider.transform.IsChildOf(rig.rigRoot)) continue;     // own hands and held props
-                if (hit.collider.attachedRigidbody && !hit.collider.attachedRigidbody.isKinematic && hit.collider.bounds.size.y < 0.4f) continue; // small loose props
-                return false;
+                if (hit.distance <= 0f && hit.point == Vector3.zero) continue;    // already touching it: let the player step away
+                return false;   // walls, doors, furniture, boxes, Mommy and Daddy all block
             }
             return true;
         }

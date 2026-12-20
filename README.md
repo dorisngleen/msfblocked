@@ -43,6 +43,12 @@ The player can walk in every beat except while Daddy is pulling them along. In t
 
 **Mom and Dad animations:** they use `Assets/ChildPOV/Animation/Parent.controller` (the pack's Stand and Walk, switched by a float **Speed**). The beats fire the triggers *Shout, Push, Stomp, Grab, PressButton*. Until real clips are added, `ParentGestures` acts these out by bending the arms and spine in code. To use real clips, add them to the controller under those trigger names and untick **Code Gestures** on Mommy and Daddy.
 
+**Solid world:** walls, doors (while closed), furniture, boxes, Mommy and Daddy all block the player. The parents themselves follow their scripted paths.
+
+**Interactions:** things you can use have a bobbing yellow **!** above them and light up when you look or point at them. If a beat is waiting for you and you haven't found the thing after 6 seconds, a yellow hint appears at the top (each beat's **Interact Hint**). On a keyboard there is a small dot in the middle of the view so you can tell what you're aiming at.
+
+**Moving day:** the moving boxes, rolled carpets and the old shoes box are under **Moving Day (present day only)**. They show in the present-day beats and are hidden during the memory.
+
 **On screen:** the interaction prompt ("[E] Pick up the old shoes") is top middle, subtitles are bottom middle. Both follow your view in VR and on a monitor, and always draw on top of the scene so walls never hide them.
 
 **Likaelle's hooks:**

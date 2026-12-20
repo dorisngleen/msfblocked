@@ -107,6 +107,9 @@ namespace ChildPOV
         public XRBaseInteractable grabTarget;
         [Tooltip("For 'Player Interacts': the thing they must use (look at it and press E, or point and pull the trigger in VR).")]
         public StoryInteractable interactTarget;
+        [Tooltip("For 'Player Interacts': shown at the top of the view if they haven't found it after Hint After Seconds.")]
+        public string interactHint;
+        public float hintAfterSeconds = 6f;
         [Range(0.3f, 1f)] public float lookDownThreshold = 0.65f;
         public float lookDownHoldSeconds = 1.2f;
         public Transform reachPoint;
