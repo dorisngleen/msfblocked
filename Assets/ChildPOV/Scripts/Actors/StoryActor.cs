@@ -19,6 +19,9 @@ namespace ChildPOV
         public AudioSource voice;
         public float walkSpeed = 1.4f;
         public float turnSpeed = 360f;
+        [Tooltip("Play the built-in Shout / Push / Grab / PressButton / Stomp gestures (bones bent in code). Turn off once real animation clips are in the controller.")]
+        public bool codeGestures = true;
+        ParentGestures _gestures;
 
         static readonly int SpeedHash = Animator.StringToHash("Speed");
         bool _hasSpeed;
@@ -26,6 +29,8 @@ namespace ChildPOV
         void Awake()
         {
             if (animator == null) animator = GetComponentInChildren<Animator>();
+            _gestures = GetComponent<ParentGestures>();
+            if (_gestures == null) { _gestures = gameObject.AddComponent<ParentGestures>(); _gestures.animator = animator; }
             if (animator != null)
                 foreach (var p in animator.parameters)
                     if (p.nameHash == SpeedHash && p.type == AnimatorControllerParameterType.Float) _hasSpeed = true;
@@ -95,7 +100,9 @@ namespace ChildPOV
 
         public void Trigger(string trigger)
         {
-            if (animator == null || string.IsNullOrEmpty(trigger)) return;
+            if (string.IsNullOrEmpty(trigger)) return;
+            if (codeGestures && _gestures) _gestures.Play(trigger);
+            if (animator == null) return;
             foreach (var p in animator.parameters)
                 if (p.name == trigger && p.type == AnimatorControllerParameterType.Trigger) { animator.SetTrigger(trigger); return; }
         }

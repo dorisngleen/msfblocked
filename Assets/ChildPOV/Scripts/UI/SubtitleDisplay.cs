@@ -17,7 +17,7 @@ namespace ChildPOV
         public Color childColor = new Color(0.66f, 0.45f, 0.90f, 0.92f);
         public Color narratorColor = new Color(0.1f, 0.1f, 0.1f, 0.75f);
 
-        void Awake() { Hide(); }
+        void Awake() { UIOnTop.Apply(label); Hide(); }
 
         public void Show(Speaker who, string text)
         {

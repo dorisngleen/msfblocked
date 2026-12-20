@@ -18,6 +18,8 @@ namespace ChildPOV
         void Awake()
         {
             if (fadeImage) fadeImage.color = new Color(0, 0, 0, 0);
+            UIOnTop.Apply(fadeImage);
+            UIOnTop.Apply(cardText);
             HideCard();
         }
 

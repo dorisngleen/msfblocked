@@ -20,6 +20,7 @@ namespace ChildPOV
         void Awake()
         {
             if (rig == null) rig = GetComponent<PlayerRig>();
+            UIOnTop.Apply(promptText);
             _use = new InputAction("Interact", InputActionType.Button);
             _use.AddBinding("<Keyboard>/e");
             _use.AddBinding("<Mouse>/leftButton");

@@ -6425,7 +6425,7 @@ GameObject:
   - component: {fileID: 100820}
   - component: {fileID: 100838}
   m_Layer: 5
-  m_Name: Subtitle Canvas
+  m_Name: Subtitle Canvas (bottom middle)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6439,7 +6439,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100818}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.22, z: 0.8}
+  m_LocalPosition: {x: 0, y: -0.25, z: 0.8}
   m_LocalScale: {x: 0.0007, y: 0.0007, z: 0.0007}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6449,7 +6449,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -0.22}
+  m_AnchoredPosition: {x: 0, y: -0.25}
   m_SizeDelta: {x: 1000, y: 220}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &100821
@@ -6537,7 +6537,7 @@ GameObject:
   - component: {fileID: 100830}
   - component: {fileID: 100831}
   m_Layer: 5
-  m_Name: Prompt Canvas
+  m_Name: Prompt Canvas (top middle)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6551,7 +6551,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100829}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.06, z: 0.7}
+  m_LocalPosition: {x: 0, y: 0.2, z: 0.8}
   m_LocalScale: {x: 0.0006, y: 0.0006, z: 0.0006}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6560,7 +6560,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -0.06}
+  m_AnchoredPosition: {x: 0, y: 0.2}
   m_SizeDelta: {x: 900, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &100832
@@ -19597,12 +19597,12 @@ MonoBehaviour:
       m_Name: Head Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: f44602d6-1955-456a-b13f-744f20942bd7
+      m_Id: e27010fa-b207-4d54-abd1-88c50f3af689
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 42f089aa-29d0-4c68-8932-b5d6696184d3
+        m_Id: 26233446-f65d-4d4b-b75d-4cec912ac333
         m_Path: <XRHMD>/centerEyePosition
         m_Interactions: 
         m_Processors: 
@@ -19617,12 +19617,12 @@ MonoBehaviour:
       m_Name: Head Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: b5b5d22d-2875-45c1-8527-203b2f89a435
+      m_Id: 3540fb36-38e2-4568-8e76-f6eb447d1219
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: a745bcf5-312e-4452-98be-e6fb47affb1f
+        m_Id: 81ab986d-6c1c-47ab-b943-1c4d1e401369
         m_Path: <XRHMD>/centerEyeRotation
         m_Interactions: 
         m_Processors: 
@@ -19637,7 +19637,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: 57ea8d4b-a46a-4092-88bb-2523f1e22cf1
+      m_Id: 7b3b4088-ba02-48c3-9541-056b96be4e06
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -19647,7 +19647,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 58869c76-5ddd-4fb1-8d7e-e5ab915f780a
+    m_Id: be8c0526-23ce-43ce-ba29-e7212eff215b
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19656,7 +19656,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 93162f3b-ce7a-4b29-ab3d-d28cf2ee0903
+    m_Id: 87ef3e5d-4613-4fbd-a23d-9c52403d5660
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19682,12 +19682,12 @@ MonoBehaviour:
       m_Name: Left Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: 80a9458e-c90f-4038-a41a-4f1235105678
+      m_Id: 9a27e4e0-6644-4f6c-8ba6-bc7980de146f
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: e0792f37-d56b-445f-a302-3e4687501894
+        m_Id: 3bcecda5-c212-462f-a9bf-c010fd97fdec
         m_Path: <XRController>{LeftHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -19702,12 +19702,12 @@ MonoBehaviour:
       m_Name: Left Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 7f2a7000-b6a6-4344-975d-71bab4e22a8b
+      m_Id: 00371961-388d-441c-8e7b-c5ce93207423
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: e5101710-0d65-452d-a69b-09f278dc5dcd
+        m_Id: dfb24925-fec8-4a73-8744-511bfd5ef4c2
         m_Path: <XRController>{LeftHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -19722,7 +19722,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: 17bac657-720a-4128-ba25-ecdea204309d
+      m_Id: 47b9e854-6566-400d-b698-a363117cd963
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -19732,7 +19732,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 72c8ad0c-dd36-4c51-afc4-277106d8f42f
+    m_Id: 8805e8e3-e502-4792-b634-c9dc93e5c549
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19741,7 +19741,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 532c05e5-1669-492d-8f6d-5515c85f430f
+    m_Id: f50a897a-a279-44e1-9cab-20e0ed47c112
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19824,12 +19824,12 @@ MonoBehaviour:
       m_Name: Right Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: 465a4529-a7c4-4b69-87ad-306ffb87b57b
+      m_Id: 824bf330-35c1-4c7c-a5ef-12ac90df18e9
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 28e2607e-5280-4c36-ba3f-da84ee520ae1
+        m_Id: 5d2b9959-db66-4bc4-9b58-61b6af09c079
         m_Path: <XRController>{RightHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -19844,12 +19844,12 @@ MonoBehaviour:
       m_Name: Right Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 9ba92c7e-a487-410f-ac7e-4e91508c4a96
+      m_Id: 56d64ac2-a91b-48a7-afe3-b966d0202b8c
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: b2d1bb26-c1f4-4728-8f7b-83b968196f13
+        m_Id: 19c98fba-98bb-441f-a558-537433aaa6af
         m_Path: <XRController>{RightHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -19864,7 +19864,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: 2eee4492-0af2-466e-bc7b-b22f65afdc65
+      m_Id: 723dfe2c-8665-42c0-9ec1-4be95c967c68
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -19874,7 +19874,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 87ea0b45-ebbb-41cf-af8f-0ec992d19dc0
+    m_Id: 388cf7c7-771e-4138-a473-57129c86fe8f
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19883,7 +19883,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 61623fc5-23a9-41d4-99e7-cbacda7d4e78
+    m_Id: c08208b4-0fa6-4ba1-ac25-2a54d61ba1c7
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -20630,7 +20630,7 @@ PrefabInstance:
     - target: {fileID: 2041483497750148643, guid: 087c658005d534e9d820022711ea696d, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 9100000, guid: 100c1db2623e5f004d0ec66b36f04bc9, type: 2}
     - target: {fileID: 2041483497750148643, guid: 087c658005d534e9d820022711ea696d, type: 3}
       propertyPath: m_ApplyRootMotion
       value: 0
@@ -20773,7 +20773,7 @@ PrefabInstance:
     - target: {fileID: 5891605252934721829, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 9100000, guid: 100c1db2623e5f004d0ec66b36f04bc9, type: 2}
     - target: {fileID: 5891605252934721829, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
       propertyPath: m_ApplyRootMotion
       value: 0
@@ -20848,7 +20848,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 1
-    text: 
+    text: "Eh, faster leh! Movers are here liao.."
     clip: {fileID: 0}
     placeholderSeconds: 2.7
     delayBefore: 3
@@ -21061,42 +21061,42 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 2
-    text: 
+    text: "Where do you always go, why are you always out?"
     clip: {fileID: 0}
     placeholderSeconds: 3.8
     delayBefore: 0.8
     holdAfter: 0.5
     rumble: 0
   - speaker: 1
-    text: 
+    text: "I'm outside trying to put food on the table and caring for our bloody family lah!"
     clip: {fileID: 0}
     placeholderSeconds: 6.1
     delayBefore: 0.2
     holdAfter: 0.5
     rumble: 0
   - speaker: 2
-    text: 
+    text: "Walao, you can't even pick your son up from school... what kind of husband are you??"
     clip: {fileID: 0}
     placeholderSeconds: 6.1
     delayBefore: 0.2
     holdAfter: 0.5
     rumble: 0
   - speaker: 1
-    text: 
+    text: "It was one bloody time, stop bringing it up leh!"
     clip: {fileID: 0}
     placeholderSeconds: 3.8
     delayBefore: 0.2
     holdAfter: 0.5
     rumble: 0
   - speaker: 1
-    text: 
+    text: "STOP PRETENDING TO BE THE VICTIM! YOU NEVER ONCE OFFERED TO HELP!"
     clip: {fileID: 0}
     placeholderSeconds: 4.6
     delayBefore: 0.2
     holdAfter: 0.5
     rumble: 0
   - speaker: 2
-    text: 
+    text: "IT'S ALWAYS EVERYONE'S FAULT BUT YOURS! YOU NEVER ADMIT IT'S YOUR FAULT!"
     clip: {fileID: 0}
     placeholderSeconds: 4.6
     delayBefore: 0.2
@@ -21349,7 +21349,7 @@ MonoBehaviour:
           m_CallState: 2
   lines:
   - speaker: 2
-    text: 
+    text: "I CAN'T STAND YOU!"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 1.6
@@ -21460,7 +21460,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 1
-    text: 
+    text: "Let's go."
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 2.2
@@ -21549,21 +21549,21 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 0
-    text: 
+    text: "Daddy, tie.. (the shoes)"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.3
     holdAfter: 0.5
     rumble: 0
   - speaker: 1
-    text: 
+    text: "Faster..."
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.3
     holdAfter: 0.5
     rumble: 0
   - speaker: 1
-    text: 
+    text: "HURRY UP!"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.6
@@ -21654,14 +21654,14 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 0
-    text: 
+    text: "my... my shoe.."
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 1.6
     holdAfter: 0.5
     rumble: 0
   - speaker: 0
-    text: 
+    text: "Daddy, why are you and mummy fighting.."
     clip: {fileID: 0}
     placeholderSeconds: 2.7
     delayBefore: 2
@@ -21774,28 +21774,28 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 1
-    text: 
+    text: "WHO SAYS WE'RE FIGHTING"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.8
     holdAfter: 0.5
     rumble: 0
   - speaker: 1
-    text: 
+    text: "She's always arguing with me about so many pointless things.."
     clip: {fileID: 0}
     placeholderSeconds: 3.8
     delayBefore: 0.4
     holdAfter: 0.5
     rumble: 0
   - speaker: 1
-    text: 
+    text: "and why can't she just accept that she's in the wrong for once?"
     clip: {fileID: 0}
     placeholderSeconds: 4.9
     delayBefore: 0.2
     holdAfter: 0.5
     rumble: 0
   - speaker: 1
-    text: 
+    text: "and like somehow she doesn't even come home you know.."
     clip: {fileID: 0}
     placeholderSeconds: 3.8
     delayBefore: 0.2

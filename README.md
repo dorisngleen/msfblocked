@@ -36,16 +36,17 @@ The player can walk in every beat except while Daddy is pulling them along. In t
 
 | Person | Owns | Where it plugs in |
 |---|---|---|
-| **Doris** | Interactions and VR, walking and roam limits, story flow and beat timing, positioning (waypoints, where everyone stands) | `Story` beats, `Waypoints`, `XR Origin (child)`, `Scripts/` |
-| **Jade** | Subtitle text, voice recordings, the real home scene (after the 26th) | Each beat > **Lines**: type the **Text**, drop the recording in **Clip**. Home scene: see [SWAP_IN_GUIDE.md](SWAP_IN_GUIDE.md) |
+| **Doris** | Interactions and VR, walking and roam limits, story flow and beat timing, positioning (waypoints, where everyone stands), subtitle text | `Story` beats (each beat > **Lines** > **Text**), `Waypoints`, `XR Origin (child)`, `Scripts/` |
+| **Jade** | Voice recordings, the real home scene (after the 26th) | Each beat > **Lines** > **Clip**: drop the recording in and the subtitle lasts exactly as long as the clip. Home scene: see [SWAP_IN_GUIDE.md](SWAP_IN_GUIDE.md) |
 | **Edith** | End cards | Beat **09 End cards** > **Cards** (2 empty slots, 5 s each). The text shows on `Main Camera > Card Canvas > Card Text`, restyle it freely |
-| **Likaelle** | Post-processing, Mom and Dad animations, sound effects and background music | See below |
+| **Likaelle** | Post-processing, sound effects and background music | See below |
 
-Every line is already in place with its speaker, delay and rumble, but **empty**. Until it has text or a clip it just takes **Placeholder Seconds**, so the timing of each beat works now. A line with a clip lasts exactly as long as the clip.
+**Mom and Dad animations:** they use `Assets/ChildPOV/Animation/Parent.controller` (the pack's Stand and Walk, switched by a float **Speed**). The beats fire the triggers *Shout, Push, Stomp, Grab, PressButton*. Until real clips are added, `ParentGestures` acts these out by bending the arms and spine in code. To use real clips, add them to the controller under those trigger names and untick **Code Gestures** on Mommy and Daddy.
+
+**On screen:** the interaction prompt ("[E] Pick up the old shoes") is top middle, subtitles are bottom middle. Both follow your view in VR and on a monitor, and always draw on top of the scene so walls never hide them.
 
 **Likaelle's hooks:**
 - **Post-processing / flashback look:** `Story` > **On Flashback (Boolean)** is called with *true* when a memory beat starts and *false* when back in the present. Point it at a script or Volume that switches the look.
-- **Animations:** Mommy and Daddy (`Characters > Mommy/Daddy > Model (Minimal Poly)`) have an **Animator** with an empty **Controller** slot. Put your controller there. The story sets a float **Speed** (above 0 while walking) and fires these triggers if your controller has them: *Shout, Push, Stomp, Grab, PressButton*. Root motion is off, the story moves them.
 - **Sound effects:** each beat has **Beat Sound** (plays when the beat starts). The doors have **Open Sound** / **Slam Sound**, the lift has **Ding Sound**. Anything else can go on a beat's **On Beat Start / On Beat End**.
 - **Music:** add an AudioSource and start or switch it from a beat's **On Beat Start**.
 
