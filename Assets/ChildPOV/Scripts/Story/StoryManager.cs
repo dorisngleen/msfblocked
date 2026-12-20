@@ -1,0 +1,296 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.InputSystem;
+
+namespace ChildPOV
+{
+    /// <summary>
+    /// Plays the storyboard beat by beat. Beats are the StoryBeat children of this object, in hierarchy order.
+    /// Editor shortcuts while playing: N = skip to next beat, R = restart, 1-9 = jump to that beat.
+    /// </summary>
+    public class StoryManager : MonoBehaviour
+    {
+        public PlayerRig player;
+        public SubtitleDisplay subtitles;
+        public ScreenFader fader;
+        public List<StoryActor> actors = new List<StoryActor>();
+        [Tooltip("Plays the child's own lines (2D, 'inside your head').")]
+        public AudioSource childVoice;
+        [Tooltip("Plays each beat's Beat Sound.")]
+        public AudioSource sfx;
+
+        [Header("Flow")]
+        public bool playOnStart = true;
+        [Tooltip("Start from this beat (0 = first). Handy for testing one panel.")]
+        public int startBeat = 0;
+        public float fadeSeconds = 0.6f;
+        public float pauseBetweenBeats = 0.6f;
+        public bool enableDebugKeys = true;
+
+        [Header("Events")]
+        public UnityEvent onStoryFinished = new UnityEvent();
+
+        public List<StoryBeat> Beats { get; private set; } = new List<StoryBeat>();
+        public int CurrentIndex { get; private set; } = -1;
+        public StoryBeat Current => CurrentIndex >= 0 && CurrentIndex < Beats.Count ? Beats[CurrentIndex] : null;
+
+        bool _skip;
+        Coroutine _run;
+        readonly List<Coroutine> _beatRoutines = new List<Coroutine>();
+
+        void Awake()
+        {
+            Beats.Clear();
+            GetComponentsInChildren(true, Beats);
+            if (childVoice == null) { childVoice = gameObject.AddComponent<AudioSource>(); childVoice.spatialBlend = 0f; childVoice.playOnAwake = false; }
+            if (sfx == null) { sfx = gameObject.AddComponent<AudioSource>(); sfx.spatialBlend = 0f; sfx.playOnAwake = false; }
+        }
+
+        IEnumerator Start()
+        {
+            // Wait for the rig to finish shrinking the player to child height.
+            yield return new WaitForSeconds(0.6f);
+            if (playOnStart) Play(startBeat);
+        }
+
+        public void Play(int fromBeat)
+        {
+            if (_run != null) StopCoroutine(_run);
+            StopBeatRoutines();
+            _run = StartCoroutine(RunFrom(Mathf.Clamp(fromBeat, 0, Mathf.Max(0, Beats.Count - 1))));
+        }
+
+        /// <summary>Skip the rest of the current beat. Call from a button, a trigger or a UnityEvent.</summary>
+        public void Next() => _skip = true;
+
+        void Update()
+        {
+            if (!enableDebugKeys) return;
+            var kb = Keyboard.current;
+            if (kb == null) return;
+            if (kb.nKey.wasPressedThisFrame) Next();
+            if (kb.rKey.wasPressedThisFrame) Play(0);
+            for (int i = 0; i < 9; i++)
+                if (kb[Key.Digit1 + i].wasPressedThisFrame && i < Beats.Count) Play(i);
+        }
+
+        IEnumerator RunFrom(int index)
+        {
+            for (int i = index; i < Beats.Count; i++)
+            {
+                CurrentIndex = i;
+                yield return RunBeat(Beats[i], i == index);
+                if (pauseBetweenBeats > 0) yield return new WaitForSeconds(pauseBetweenBeats);
+            }
+            if (subtitles) subtitles.Hide();
+            if (fader) yield return fader.FadeOut(2f);
+            onStoryFinished.Invoke();
+            _run = null;
+        }
+
+        IEnumerator RunBeat(StoryBeat beat, bool first)
+        {
+            _skip = false;
+            Debug.Log($"[Story] {beat}");
+
+            // 1. Move the player.
+            bool glide = beat.playerMove == PlayerMove.GlideAlongPath;
+            bool teleport = beat.playerMove == PlayerMove.TeleportWithFade || beat.playerMove == PlayerMove.TeleportInstant
+                            || (glide && beat.fadeToAnchorFirst);
+            bool needsFade = first || beat.playerMove == PlayerMove.TeleportWithFade || (glide && beat.fadeToAnchorFirst);
+            if (needsFade && fader) yield return fader.FadeOut(first ? 0f : fadeSeconds);
+            if (teleport && beat.playerAnchor) player.TeleportTo(beat.playerAnchor);
+            else if (first)
+            {
+                // Jumping straight to this beat for testing: put the player where the beat starts.
+                if (beat.playerAnchor) player.TeleportTo(beat.playerAnchor);
+                else if (glide && beat.glidePath.Count > 0) player.TeleportTo(beat.glidePath[0]);
+            }
+            if (first) SnapActorsToFirstPositions(beat);
+
+            if (fader) StartCoroutine(fader.SetFlashback(beat.flashback, needsFade ? 0f : fadeSeconds));
+            beat.onBeatStart.Invoke();
+            if (beat.beatSound && sfx) sfx.PlayOneShot(beat.beatSound);
+            if (needsFade && fader) yield return fader.FadeIn(fadeSeconds);
+
+            // 2. Run characters, player movement and rumble side by side.
+            var running = new HashSet<string>();
+            Track(running, "cues", RunCues(beat));
+            if (beat.playerMove == PlayerMove.GlideAlongPath) Track(running, "glide", Glide(beat));
+            if (beat.armTugRumble) StartBeatRoutine(TugWhile(beat, running));
+
+            // 3. Dialogue and the player's action, in the order the beat asks for.
+            if (beat.playerActionBeforeDialogue)
+            {
+                yield return WaitForAdvance(beat);
+                if (!_skip) yield return RunDialogue(beat);
+            }
+            else
+            {
+                yield return RunDialogue(beat);
+                while (running.Count > 0 && !_skip) yield return null;
+                if (!_skip) yield return WaitForAdvance(beat);
+            }
+
+            while (running.Count > 0 && !_skip) yield return null;
+            if (_skip) { StopBeatRoutines(); FinishInstantly(beat); }
+            if (subtitles) subtitles.Hide();
+            beat.onBeatEnd.Invoke();
+        }
+
+        // ---------- pieces ----------
+
+        IEnumerator RunCues(StoryBeat beat)
+        {
+            foreach (var cue in beat.actorCues)
+            {
+                if (_skip) yield break;
+                if (cue.delay > 0) yield return new WaitForSeconds(cue.delay);
+                if (cue.actor == null) { cue.onCueDone.Invoke(); continue; }
+                IEnumerator work = CueRoutine(cue);
+                if (cue.waitUntilDone) yield return work;
+                else StartBeatRoutine(work);
+            }
+        }
+
+        IEnumerator CueRoutine(ActorCue cue)
+        {
+            var a = cue.actor;
+            switch (cue.action)
+            {
+                case CueAction.SnapTo: a.gameObject.SetActive(true); a.SnapTo(cue.target); break;
+                case CueAction.WalkTo:
+                    a.gameObject.SetActive(true);
+                    a.Trigger(cue.animTrigger);
+                    yield return a.WalkTo(cue.target, cue.speed);
+                    break;
+                case CueAction.FacePlayer: if (player && player.head) yield return a.FaceTowards(player.head.position); break;
+                case CueAction.AnimTrigger: a.Trigger(cue.animTrigger); break;
+                case CueAction.Show: a.gameObject.SetActive(true); break;
+                case CueAction.Hide: a.gameObject.SetActive(false); break;
+            }
+            cue.onCueDone.Invoke();
+        }
+
+        IEnumerator Glide(StoryBeat beat)
+        {
+            if (beat.glideDelay > 0) yield return new WaitForSeconds(beat.glideDelay);
+            yield return player.GlideAlong(beat.glidePath, beat.glideSpeed, true);
+        }
+
+        IEnumerator TugWhile(StoryBeat beat, HashSet<string> running)
+        {
+            yield return new WaitForSeconds(beat.glideDelay);
+            while (!_skip && (running.Contains("glide") || running.Contains("cues")))
+                yield return Haptics.Tugging(beat.tugHand, beat.tugStrength, 0.6f);
+        }
+
+        IEnumerator RunDialogue(StoryBeat beat)
+        {
+            foreach (var line in beat.lines)
+            {
+                if (_skip) yield break;
+                if (line.delayBefore > 0) yield return new WaitForSeconds(line.delayBefore);
+                if (subtitles) subtitles.Show(line.speaker, line.text);
+
+                float duration = EstimateSeconds(line.text);
+                if (line.clip)
+                {
+                    var src = VoiceFor(line.speaker);
+                    if (src) src.PlayOneShot(line.clip);
+                    duration = line.clip.length;
+                }
+                if (line.rumble) Haptics.Pulse(HandSide.Both, 0.9f, Mathf.Min(duration, 0.6f));
+
+                float t = 0, total = duration + line.holdAfter;
+                while (t < total && !_skip) { t += Time.deltaTime; yield return null; }
+                if (subtitles) subtitles.Hide();
+            }
+        }
+
+        IEnumerator WaitForAdvance(StoryBeat beat)
+        {
+            float t = 0, lookDown = 0;
+            bool timeout() => beat.fallbackTimeout > 0 && t >= beat.fallbackTimeout;
+            while (!_skip)
+            {
+                t += Time.deltaTime;
+                switch (beat.advanceWhen)
+                {
+                    case AdvanceWhen.AfterEverythingPlays: yield break;
+                    case AdvanceWhen.AfterSeconds: if (t >= beat.seconds) yield break; break;
+                    case AdvanceWhen.PlayerGrabs:
+                        if (beat.grabTarget == null || beat.grabTarget.isSelected || timeout()) yield break; break;
+                    case AdvanceWhen.PlayerLooksDown:
+                        lookDown = player.LookDownAmount >= beat.lookDownThreshold ? lookDown + Time.deltaTime : 0;
+                        if (lookDown >= beat.lookDownHoldSeconds || timeout()) yield break; break;
+                    case AdvanceWhen.PlayerReachesPoint:
+                        if (beat.reachPoint == null || timeout()) yield break;
+                        Vector3 d = player.head.position - beat.reachPoint.position; d.y = 0;
+                        if (d.magnitude <= beat.reachRadius) yield break; break;
+                    case AdvanceWhen.ManualOnly: break;
+                }
+                yield return null;
+            }
+        }
+
+        // ---------- helpers ----------
+
+        void SnapActorsToFirstPositions(StoryBeat beat)
+        {
+            // When jumping straight to a beat, put each actor where this beat expects them to start.
+            foreach (var cue in beat.actorCues)
+                if (cue.actor && cue.target && cue.action == CueAction.SnapTo) cue.actor.SnapTo(cue.target);
+        }
+
+        void FinishInstantly(StoryBeat beat)
+        {
+            foreach (var cue in beat.actorCues)
+            {
+                if (cue.actor == null) continue;
+                if ((cue.action == CueAction.WalkTo || cue.action == CueAction.SnapTo) && cue.target) { cue.actor.gameObject.SetActive(true); cue.actor.SnapTo(cue.target); }
+                if (cue.action == CueAction.Hide) cue.actor.gameObject.SetActive(false);
+                if (cue.action == CueAction.Show) cue.actor.gameObject.SetActive(true);
+            }
+            if (beat.playerMove == PlayerMove.GlideAlongPath && beat.glidePath.Count > 0)
+                player.TeleportTo(beat.glidePath[beat.glidePath.Count - 1]);
+        }
+
+        AudioSource VoiceFor(Speaker who)
+        {
+            if (who == Speaker.Child || who == Speaker.Narrator) return childVoice;
+            foreach (var a in actors) if (a && a.who == who) return a.voice;
+            return childVoice;
+        }
+
+        static float EstimateSeconds(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return 1f;
+            int words = text.Split(' ').Length;
+            return Mathf.Max(1.6f, words * 0.38f);
+        }
+
+        void Track(HashSet<string> running, string key, IEnumerator routine)
+        {
+            running.Add(key);
+            StartBeatRoutine(Wrap(routine, () => running.Remove(key)));
+        }
+
+        static IEnumerator Wrap(IEnumerator routine, System.Action done)
+        {
+            yield return routine;
+            done();
+        }
+
+        void StartBeatRoutine(IEnumerator r) => _beatRoutines.Add(StartCoroutine(r));
+
+        void StopBeatRoutines()
+        {
+            foreach (var c in _beatRoutines) if (c != null) StopCoroutine(c);
+            _beatRoutines.Clear();
+            // Actors run nested coroutines on the manager, so stopping here stops them too.
+        }
+    }
+}

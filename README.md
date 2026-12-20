@@ -1,0 +1,70 @@
+# Child's POV VR (Unity starter)
+
+A VR experience from a child's point of view on moving day, while their parents fight. It follows the 9-panel storyboard.
+
+This repo is a **working greybox**. The rooms, Mom and Dad are simple blocks for now. The story system, child-height camera, dialogue, doors, lift and controller rumble are all real, so the whole experience can be built and tested before the final home scene and character models arrive. Then you swap them in (see [SWAP_IN_GUIDE.md](SWAP_IN_GUIDE.md)).
+
+## Quick start
+
+1. Install **Unity 6 (6000.0 LTS)** with **Android Build Support** (for Quest) from Unity Hub.
+2. Unity Hub > **Add** > **Add project from disk** > pick this folder. The first open takes a few minutes while packages install.
+3. **Window > Package Manager > XR Interaction Toolkit > Samples > Starter Assets > Import.** This gives you the proper VR rig with hands and grabbing. (If Unity asks to fix Input System or interaction layers, click **Fix / Yes**.)
+4. Top menu **Child POV > Build Greybox Scene**. This creates `Assets/ChildPOV/Scenes/ChildPOV_Greybox.unity` with everything wired up.
+5. Press **Play**.
+   - No headset: hold **right mouse** to look around. **N** skips to the next beat, **1-9** jumps to a beat, **R** restarts.
+   - Quest Link / Air Link: just put the headset on.
+
+### Building to Meta Quest
+
+1. **Edit > Project Settings > XR Plug-in Management**: on the **Android** tab tick **OpenXR**, and under OpenXR add the **Meta Quest Touch Pro / Oculus Touch Controller Profile** and enable **Meta Quest Support**. On the **Windows** tab tick **OpenXR** too (for Quest Link testing).
+2. **File > Build Profiles** > Android > Switch Platform, then Build And Run with the Quest plugged in.
+
+## How the story works
+
+Select the **Story** object in the scene. Its children are the beats, one per storyboard panel, and they run top to bottom:
+
+| # | Beat | What the player does |
+|---|------|----------------------|
+| 1 | Old shoes on the table | Pick up the "Old shoes" box (moves on by itself after 25 s) |
+| 2 | Daddy peeks in: "Eh faster leh! The movers are here already!" | Watch |
+| 3 | Flashback: the fight in the living room (sepia tint) | Watch |
+| 4 | Flashback: Mommy storms down the hallway, "I CAN'T STAND YOU!", door slams | Watch |
+| 5 | Daddy grabs your arm: "COME. LET'S GO." / "Ouch! Pain!" | Pulled along, controller rumbles |
+| 6 | Shoes by the door | Look down at your feet, then "Daddy, tie..." |
+| 7 | Daddy tugs you out, a shoe slips off: "Eh faster leh!" / "My- my shoe...." | Pulled along |
+| 8 | Dragged down the corridor: "HURRY UP HURRY UP!" | Pulled along, lift doors open |
+| 9 | In the lift: "I don't understand why she is always so sensitive..." / "Daddy, why you and mummy fighting?" | Watch, fade out |
+
+Each beat is edited in the Inspector, with no code needed:
+
+- **Player**: teleport (with fade), stay put, or be pulled along a path of waypoints.
+- **Characters**: a list of cues such as *SnapTo*, *WalkTo*, *FacePlayer*, *AnimTrigger*, *Show* and *Hide*. Each cue can fire an event when it finishes (for example, Mommy reaching the door opens it).
+- **Dialogue**: speaker, subtitle text and an optional **voiceover clip**. With a clip, the subtitle lasts as long as the clip.
+- **Moving on**: after everything plays, after N seconds, when the player grabs something, looks down, or reaches a point. A fallback timeout means nobody gets stuck.
+- **Hooks**: `On Beat Start` / `On Beat End` events for doors, sounds and props.
+
+Waypoints live under **Waypoints** in the scene. Move them to re-block the scene.
+
+## Folder layout
+
+```
+Assets/ChildPOV/
+  Scripts/Story     StoryManager, StoryBeat (the beat-by-beat system)
+  Scripts/Player    PlayerRig (child height, teleport, glide, desktop look), Haptics
+  Scripts/Actors    StoryActor (Mom/Dad: walk, face, animator triggers, voice)
+  Scripts/Props     SwingDoor (front door + slam), SlidingDoors (lift)
+  Scripts/UI        SubtitleDisplay (speech bubbles), ScreenFader (fades + flashback tint)
+  Editor            GreyboxSceneBuilder (menu: Child POV > Build Greybox Scene)
+  Audio, Models     put voiceover, SFX and models here
+```
+
+All of the project's own work is inside `Assets/ChildPOV`. You can copy that folder into your friend's project as-is.
+
+## Plan until 2 Jan
+
+| When | What |
+|------|------|
+| 20 to 25 Dec (before your friend is back) | Play the greybox through. Tune timing and waypoints. Record the **voiceover** and drop the clips into the beats. Pick **sound effects** (footsteps, door slam, lift ding, crying) and **animations** from the Asset Store. Test on the headset. |
+| 26 to 28 Dec | Friend's home scene + Mom/Dad models go in (see [SWAP_IN_GUIDE.md](SWAP_IN_GUIDE.md)). Move the waypoints onto the real layout. Hook up animator triggers. |
+| 29 Dec to 1 Jan | Polish (lighting, comfort, audio mix), playtests, final build. |
+| 2 Jan | Submit. |
