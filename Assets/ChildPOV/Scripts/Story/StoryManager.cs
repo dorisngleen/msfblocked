@@ -6,6 +6,8 @@ using UnityEngine.InputSystem;
 
 namespace ChildPOV
 {
+    [System.Serializable] public class BoolEvent : UnityEvent<bool> { }
+
     /// <summary>
     /// Plays the storyboard beat by beat. Beats are the StoryBeat children of this object, in hierarchy order.
     /// Keys while playing: Space / Enter (or A on the right VR controller) = next subtitle line.
@@ -32,6 +34,9 @@ namespace ChildPOV
 
         [Header("Events")]
         public UnityEvent onStoryFinished = new UnityEvent();
+        [Tooltip("Called with true when a memory (flashback) beat starts and false when back in the present. Hook post-processing / colour grading here.")]
+        public BoolEvent onFlashback = new BoolEvent();
+        bool? _flashbackState;
 
         public List<StoryBeat> Beats { get; private set; } = new List<StoryBeat>();
         public int CurrentIndex { get; private set; } = -1;
@@ -137,7 +142,7 @@ namespace ChildPOV
             if (_defaultEye < 0 && player) _defaultEye = player.childEyeHeight;
             if (player) player.SetEyeHeight(beat.eyeHeight > 0 ? beat.eyeHeight : _defaultEye);
 
-            if (fader) StartCoroutine(fader.SetFlashback(beat.flashback, _black ? 0f : fadeSeconds));
+            if (_flashbackState != beat.flashback) { _flashbackState = beat.flashback; onFlashback.Invoke(beat.flashback); }
             if (_movement)
             {
                 _movement.canWalk = beat.allowWalking && !glide;
@@ -247,11 +252,12 @@ namespace ChildPOV
             {
                 if (_skip) yield break;
                 if (line.delayBefore > 0) yield return new WaitForSeconds(line.delayBefore);
-                if (subtitles) subtitles.Show(line.speaker, line.text);
+                bool hasText = !string.IsNullOrEmpty(line.text);
+                if (subtitles && hasText) subtitles.Show(line.speaker, line.text);
                 _skipLine = false;
                 AudioSource src = null;
 
-                float duration = EstimateSeconds(line.text);
+                float duration = hasText ? EstimateSeconds(line.text) : line.placeholderSeconds;
                 if (line.clip)
                 {
                     src = VoiceFor(line.speaker);

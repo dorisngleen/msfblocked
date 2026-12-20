@@ -32,12 +32,24 @@ The player can walk in every beat except while Daddy is pulling them along. In t
 1. **Edit > Project Settings > XR Plug-in Management**: on the **Android** tab tick **OpenXR**, and under OpenXR add the **Meta Quest Touch Pro / Oculus Touch Controller Profile** and enable **Meta Quest Support**. On the **Windows** tab tick **OpenXR** too (for Quest Link testing).
 2. **File > Build Profiles** > Android > Switch Platform, then Build And Run with the Quest plugged in.
 
-## Characters
+## Who does what
 
-- Mommy and Daddy are the Minimal Poly woman and man (prefab instances under **Characters**), scaled to 1.62 m and 1.75 m, with the pack's Stand and Walk animations hooked up through `Assets/ChildPOV/Animation/Parent.controller`. The controller also has the triggers *Shout, Push, Stomp, Grab, PressButton*. Drop more animations onto those to bring the fight to life.
-- Daddy has two hairstyles under his `head_end` bone: **Hair (dark, memory)** and **Hair (grey, present day)**. Beats 1 and 8 switch on the grey one, beat 2 switches back to dark (see each beat's *On Beat Start*).
+| Person | Owns | Where it plugs in |
+|---|---|---|
+| **Doris** | Interactions and VR, walking and roam limits, story flow and beat timing, positioning (waypoints, where everyone stands) | `Story` beats, `Waypoints`, `XR Origin (child)`, `Scripts/` |
+| **Jade** | Subtitle text, voice recordings, the real home scene (after the 26th) | Each beat > **Lines**: type the **Text**, drop the recording in **Clip**. Home scene: see [SWAP_IN_GUIDE.md](SWAP_IN_GUIDE.md) |
+| **Edith** | End cards | Beat **09 End cards** > **Cards** (2 empty slots, 5 s each). The text shows on `Main Camera > Card Canvas > Card Text`, restyle it freely |
+| **Likaelle** | Post-processing, Mom and Dad animations, sound effects and background music | See below |
 
-Both packs were made for URP, but this project uses Unity's built-in renderer, which is why they were pink. Their materials have been switched to the built-in Standard shader. If you import another URP pack and it turns pink, switch its materials' shader to **Standard**.
+Every line is already in place with its speaker, delay and rumble, but **empty**. Until it has text or a clip it just takes **Placeholder Seconds**, so the timing of each beat works now. A line with a clip lasts exactly as long as the clip.
+
+**Likaelle's hooks:**
+- **Post-processing / flashback look:** `Story` > **On Flashback (Boolean)** is called with *true* when a memory beat starts and *false* when back in the present. Point it at a script or Volume that switches the look.
+- **Animations:** Mommy and Daddy (`Characters > Mommy/Daddy > Model (Minimal Poly)`) have an **Animator** with an empty **Controller** slot. Put your controller there. The story sets a float **Speed** (above 0 while walking) and fires these triggers if your controller has them: *Shout, Push, Stomp, Grab, PressButton*. Root motion is off, the story moves them.
+- **Sound effects:** each beat has **Beat Sound** (plays when the beat starts). The doors have **Open Sound** / **Slam Sound**, the lift has **Ding Sound**. Anything else can go on a beat's **On Beat Start / On Beat End**.
+- **Music:** add an AudioSource and start or switch it from a beat's **On Beat Start**.
+
+Daddy has two hairstyles under his `head_end` bone: **Hair (dark, memory)** and **Hair (grey, present day)**. Beats 1 and 8 switch on the grey one, beat 2 switches back to dark.
 
 ## How the story works
 
@@ -45,15 +57,15 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 
 | # | Beat | What the player does |
 |---|------|----------------------|
-| 1 | Present day, as a teenager (eyes at 1.5 m): packing at the far side of the table, facing the kitchen. To your right, older grey-haired Daddy at the main door: "Eh, faster leh! Movers are here liao.." | Pick up the old shoes (**E** / trigger) |
-| 2 | Memory (warm tint, child height): the fight in the living room between the TV and the sofa, Daddy on the door side and Mommy on the window side, watched from behind the sofa holding the yellow plush. Ends with "STOP PRETENDING TO BE THE VICTIM!..." / "IT'S ALWAYS EVERYONE'S FAULT BUT YOURS!..." | Watch |
-| 3 | Same spot, no fade: Daddy shoves Mommy, she storms past him, "I CAN'T STAND YOU!", and slams the side door | Watch, controllers jolt at the push |
-| 4 | The plush drops. Daddy: "Let's go." He grabs your arm and pulls you to the main door | Pulled along, rumble |
-| 5 | Shoes at the main door: "Daddy, tie.. (the shoes)" / "Faster..." / "HURRY UP!" | Use your shoes (**E** / trigger) to ask Daddy to tie them |
-| 6 | Dragged down the corridor, a shoe slips off: "my... my shoe.." / "Daddy, why are you and mummy fighting.." | Pulled along |
-| 7 | In the lift, Daddy vents: "WHO SAYS WE'RE FIGHTING..." | Listen |
+| 1 | Present day, as a teenager (eyes at 1.5 m): packing at the far side of the table, facing the kitchen. To your right, older grey-haired Daddy at the main door tells you to hurry | Pick up the old shoes (**E** / trigger) |
+| 2 | Memory (child height): the fight in the living room between the TV and the sofa, Daddy on the door side and Mommy on the window side, watched from behind the sofa holding the yellow plush | Watch, walk a little |
+| 3 | Same spot, no fade: Daddy shoves Mommy, she storms past him and slams the side door | Watch, controllers jolt at the push |
+| 4 | The plush drops. Daddy grabs your arm and pulls you to the main door | Pulled along, rumble |
+| 5 | Shoes at the main door, you ask Daddy to tie them, he tells you to hurry | Use your shoes (**E** / trigger) |
+| 6 | Dragged down the corridor, a shoe slips off, you ask why they are fighting | Pulled along |
+| 7 | In the lift, Daddy vents | Listen |
 | 8 | Back at the packing table, a teenager again | Pick up the old shoes again (**E** / trigger) |
-| 9 | End cards: "TOO LITTLE TO EXPLAIN, NOT TOO LITTLE TO FEEL." / MSF.gov.sg | Read |
+| 9 | End cards | Read |
 
 **Layout:** the main door (to the corridor and lift) is on the west wall between the living room and the kitchen. The side door on the east end of the hallway is the one Mommy storms out of.
 
@@ -61,8 +73,8 @@ Each beat is edited in the Inspector, with no code needed:
 
 - **Player**: teleport (with fade), stay put, or be pulled along a path of waypoints.
 - **Characters**: a list of cues such as *SnapTo*, *WalkTo*, *FacePlayer*, *AnimTrigger*, *Show* and *Hide*. Each cue can fire an event when it finishes (for example, Mommy reaching the door opens it).
-- **Dialogue**: speaker, subtitle text and an optional **voiceover clip**. With a clip, the subtitle lasts as long as the clip.
-- **Moving on**: after everything plays, after N seconds, when the player grabs something, looks down, or reaches a point. A fallback timeout means nobody gets stuck.
+- **Dialogue**: speaker, subtitle text, **voiceover clip** and **placeholder seconds** (used while the line is still empty).
+- **Moving on**: after everything plays, after N seconds, when the player uses something (E / trigger), grabs something, looks down, or reaches a point. A fallback timeout means nobody gets stuck.
 - **Hooks**: `On Beat Start` / `On Beat End` events for doors, sounds and props.
 
 Waypoints live under **Waypoints** in the scene. Move them to re-block the scene.
@@ -76,9 +88,9 @@ Assets/ChildPOV/
   Scripts/Interaction  StoryInteractable (things you can use), PlayerInteractor (E / trigger, on-screen prompt)
   Scripts/Actors    StoryActor (Mom/Dad: walk, face, animator triggers, voice)
   Scripts/Props     SwingDoor (doors + slam), SlidingDoors (lift), StoryProp (shoe box, plush)
-  Scripts/UI        SubtitleDisplay (speech bubbles), ScreenFader (fades + flashback tint)
+  Scripts/UI        SubtitleDisplay (speech bubbles), ScreenFader (fades, end-card text)
   Scenes            ChildPOV_Greybox.unity (the whole experience)
-  Materials, Animation  greybox colours, Mom/Dad animator
+  Materials         greybox colours
   Audio, Models     put voiceover, SFX and models here
 ```
 

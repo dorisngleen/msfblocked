@@ -10,9 +10,12 @@ namespace ChildPOV
     public class DialogueLine
     {
         public Speaker speaker = Speaker.Daddy;
+        [Tooltip("Subtitle text. Leave empty until it's written: the line still takes Placeholder Seconds, so beat timing works.")]
         [TextArea(1, 3)] public string text;
-        [Tooltip("Optional voiceover clip. If empty, the subtitle stays up for a time based on its length.")]
+        [Tooltip("Voice recording. When set, the line lasts exactly as long as the clip.")]
         public AudioClip clip;
+        [Tooltip("How long the line lasts while it has no clip and no text yet.")]
+        public float placeholderSeconds = 3f;
         [Tooltip("Seconds to wait before this line.")]
         public float delayBefore = 0f;
         [Tooltip("Extra seconds the subtitle stays up after the line ends.")]
@@ -81,7 +84,7 @@ namespace ChildPOV
         [Tooltip("Full-screen text cards shown on black, one after another (end cards).")]
         [TextArea(2, 4)] public string[] cards = new string[0];
         public float cardSeconds = 5f;
-        [Tooltip("Warm sepia tint, for the flashback panel.")]
+        [Tooltip("This beat is a memory. StoryManager > On Flashback tells post-processing when this changes.")]
         public bool flashback = false;
         [Tooltip("Daddy gripping the child's arm: uneven controller rumble while the beat runs.")]
         public bool armTugRumble = false;
