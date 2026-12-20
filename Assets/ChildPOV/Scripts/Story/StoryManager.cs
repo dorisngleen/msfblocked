@@ -62,6 +62,9 @@ namespace ChildPOV
             _run = StartCoroutine(RunFrom(Mathf.Clamp(fromBeat, 0, Mathf.Max(0, Beats.Count - 1))));
         }
 
+        /// <summary>A hard jolt in both controllers, for the push.</summary>
+        public void PushRumble() => Haptics.Pulse(HandSide.Both, 0.8f, 0.25f);
+
         /// <summary>Skip the rest of the current beat. Call from a button, a trigger or a UnityEvent.</summary>
         public void Next() => _skip = true;
 
@@ -170,6 +173,7 @@ namespace ChildPOV
                 case CueAction.AnimTrigger: a.Trigger(cue.animTrigger); break;
                 case CueAction.Show: a.gameObject.SetActive(true); break;
                 case CueAction.Hide: a.gameObject.SetActive(false); break;
+                case CueAction.Shove: yield return a.ShoveTo(cue.target, cue.speed > 0 ? cue.speed : 0.3f); break;
             }
             cue.onCueDone.Invoke();
         }
@@ -250,7 +254,7 @@ namespace ChildPOV
             foreach (var cue in beat.actorCues)
             {
                 if (cue.actor == null) continue;
-                if ((cue.action == CueAction.WalkTo || cue.action == CueAction.SnapTo) && cue.target) { cue.actor.gameObject.SetActive(true); cue.actor.SnapTo(cue.target); }
+                if ((cue.action == CueAction.WalkTo || cue.action == CueAction.SnapTo || cue.action == CueAction.Shove) && cue.target) { cue.actor.gameObject.SetActive(true); cue.actor.SnapTo(cue.target); }
                 if (cue.action == CueAction.Hide) cue.actor.gameObject.SetActive(false);
                 if (cue.action == CueAction.Show) cue.actor.gameObject.SetActive(true);
             }

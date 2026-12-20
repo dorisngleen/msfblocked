@@ -59,6 +59,23 @@ namespace ChildPOV
             while (t < 0.4f) { transform.rotation = Quaternion.RotateTowards(transform.rotation, end, turnSpeed * Time.deltaTime); t += Time.deltaTime; yield return null; }
         }
 
+        /// <summary>A sudden, hard move without walking or turning: being pushed, or lunging to push.</summary>
+        public IEnumerator ShoveTo(Transform target, float seconds)
+        {
+            if (target == null) yield break;
+            Vector3 start = transform.position;
+            Vector3 end = new Vector3(target.position.x, start.y, target.position.z);
+            float t = 0;
+            while (t < seconds)
+            {
+                t += Time.deltaTime;
+                float k = 1f - Mathf.Pow(1f - Mathf.Clamp01(t / seconds), 3f); // fast start, sudden stop
+                transform.position = Vector3.LerpUnclamped(start, end, k);
+                yield return null;
+            }
+            transform.position = end;
+        }
+
         public void SnapTo(Transform target)
         {
             if (target == null) return;

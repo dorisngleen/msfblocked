@@ -38,6 +38,7 @@ namespace ChildPOV.EditorTools
         const string ScenePath = Root + "/Scenes/ChildPOV_Greybox.unity";
         const string MatFolder = Root + "/Materials";
         const float H = 2.7f;      // ceiling height
+        const bool UseFurniturePack = false;
         const float T = 0.12f;     // wall thickness
 
         static Dictionary<string, Material> _mats;
@@ -82,7 +83,8 @@ namespace ChildPOV.EditorTools
             var liftDoors = BuildCorridorAndLift(outside);
 
             // ---------- real furniture (Furniture Mega Pack), if it's in the project ----------
-            var placed = RealAssets.Dress(env);
+            // Off: Doris prefers the low-poly greybox furniture. Set UseFurniturePack = true to bring the pack back.
+            var placed = UseFurniturePack ? RealAssets.Dress(env) : new Dictionary<string, Bounds>();
             if (placed.TryGetValue("Dining table", out var table))
             {
                 float top = table.max.y;
@@ -140,8 +142,7 @@ namespace ChildPOV.EditorTools
             // Waypoints
             var pTable = W("Child - at dining table", 2.6f, 1.75f, 0);
             var pHallView = W("Child - looking down hallway", 4.4f, 4.4f, 90);
-            var pFlash = W("Child - living room corner (flashback)", 0.9f, 6.1f, 40);
-            var pBedDoor = W("Child - by bedroom door", 6.1f, 5.0f, 110);
+            var pWatch = W("Child - by bedroom door, watching the fight", 6.1f, 5.0f, -95);
             var pGrab = W("Child - hallway, Daddy grabs arm", 6.6f, 4.4f, 90);
             var pPull1 = W("Child - pulled 1", 7.8f, 4.35f, 90);
             var pShoes = W("Child - at front door, shoes", 9.75f, 4.25f, 90);
@@ -153,16 +154,17 @@ namespace ChildPOV.EditorTools
 
             var dOutside = W("Daddy - outside front door", 11.9f, 4.1f, -90);
             var dPeek = W("Daddy - peeking in doorway", 10.75f, 4.1f, -90);
-            var dFight = W("Daddy - fight spot", 1.9f, 8.0f, 90);
+            var dFight = W("Daddy - fight spot", 3.7f, 4.7f, 90);
+            var dLunge = W("Daddy - after pushing", 4.0f, 4.72f, 90);
             var dGrab = W("Daddy - grabs child", 7.2f, 4.35f, -90);
             var dDoor = W("Daddy - at front door", 10.5f, 3.85f, -90);
             var dOut = W("Daddy - corridor", 14.4f, 4.0f, 90);
             var dLift = W("Daddy - at lift", 18.4f, 3.8f, 90);
             var dInLift = W("Daddy - inside lift (phone)", 20.6f, 3.6f, -60);
 
-            var mFight = W("Mommy - fight spot", 3.7f, 8.1f, -90);
-            var mLiving = W("Mommy - leaving living room", 4.3f, 5.0f, 150);
-            var mHall = W("Mommy - hallway", 6.0f, 4.2f, 90);
+            var mFight = W("Mommy - fight spot", 4.7f, 4.8f, -90);
+            var mPushed = W("Mommy - pushed back", 5.2f, 4.75f, -90);
+            var mHall = W("Mommy - hallway", 5.8f, 4.3f, 90);
             var mDoor = W("Mommy - front door", 10.5f, 4.1f, 90);
             var mGone = W("Mommy - outside", 12.2f, 4.1f, 90);
 
@@ -198,23 +200,28 @@ namespace ChildPOV.EditorTools
             b2.lines.Add(Line(Speaker.Daddy, "Eh faster leh! The movers are here already!", 2.2f));
 
             // 3
-            var b3 = Beat(3, "Flashback - the fight", "Flashback: across the living room, Daddy and Mommy shout at each other. They are very loud and scary.");
-            b3.playerMove = PlayerMove.TeleportWithFade; b3.playerAnchor = pFlash; b3.flashback = true;
+            var b3 = Beat(3, "Flashback - the fight", "Flashback: from the hallway I watch Daddy and Mommy shout at each other. They are very loud and scary.");
+            b3.playerMove = PlayerMove.TeleportWithFade; b3.playerAnchor = pWatch; b3.flashback = true;
             UnityEventTools.AddVoidPersistentListener(b3.onBeatStart, door.Close);
             b3.actorCues.Add(Cue(dad, CueAction.SnapTo, dFight));
             b3.actorCues.Add(Cue(mom, CueAction.SnapTo, mFight));
+            b3.actorCues.Add(Cue(dad, CueAction.Show));
             b3.actorCues.Add(Cue(mom, CueAction.Show));
             b3.actorCues.Add(Cue(dad, CueAction.AnimTrigger, null, "Shout"));
             b3.lines.Add(Line(Speaker.Daddy, "STOP PRETENDING TO BE THE VICTIM! YOU NEVER ONCE OFFERED TO HELP!", 0.8f));
             b3.lines.Add(Line(Speaker.Mommy, "IT'S ALWAYS EVERYONE'S FAULT BUT YOURS! YOU NEVER ADMIT IT'S YOUR FAULT!", 0.2f));
 
-            // 4
-            var b4 = Beat(4, "Flashback - Mommy storms out", "I watch Mommy stomp down the hallway toward the door, angry, and slam the door shut.");
-            b4.playerMove = PlayerMove.TeleportWithFade; b4.playerAnchor = pBedDoor; b4.flashback = true;
-            b4.actorCues.Add(Cue(dad, CueAction.Hide));
+            // 4 - same spot, no fade: Daddy pushes Mommy, she storms off past the child and slams the door.
+            var b4 = Beat(4, "Flashback - Daddy pushes, Mommy storms out", "Daddy shoves Mommy. She stomps down the hallway toward the door, angry, and slams the door shut.");
+            b4.playerMove = PlayerMove.StayPut; b4.playerAnchor = pWatch; b4.flashback = true;
+            b4.actorCues.Add(Cue(dad, CueAction.SnapTo, dFight));
             b4.actorCues.Add(Cue(mom, CueAction.SnapTo, mFight));
-            b4.actorCues.Add(Cue(mom, CueAction.WalkTo, mLiving, "Stomp", 0.3f, true, 1.9f));
-            b4.actorCues.Add(Cue(mom, CueAction.WalkTo, mHall, null, 0, true, 1.9f));
+            b4.actorCues.Add(Cue(dad, CueAction.AnimTrigger, null, "Push", 0.4f));
+            b4.actorCues.Add(Cue(dad, CueAction.Shove, dLunge, null, 0, false, 0.25f));
+            var shoved = Cue(mom, CueAction.Shove, mPushed, null, 0.12f, true, 0.35f);
+            UnityEventTools.AddVoidPersistentListener(shoved.onCueDone, story.PushRumble);
+            b4.actorCues.Add(shoved);
+            b4.actorCues.Add(Cue(mom, CueAction.WalkTo, mHall, "Stomp", 1.0f, true, 1.9f));
             var reachDoor = Cue(mom, CueAction.WalkTo, mDoor, null, 0, true, 1.9f);
             UnityEventTools.AddVoidPersistentListener(reachDoor.onCueDone, door.Open);
             b4.actorCues.Add(reachDoor);
@@ -222,7 +229,7 @@ namespace ChildPOV.EditorTools
             var gone = Cue(mom, CueAction.Hide);
             UnityEventTools.AddVoidPersistentListener(gone.onCueDone, door.Slam);
             b4.actorCues.Add(gone);
-            b4.lines.Add(Line(Speaker.Mommy, "I CAN'T STAND YOU!", 2.5f));
+            b4.lines.Add(Line(Speaker.Mommy, "I CAN'T STAND YOU!", 2.3f));
 
             // 5
             var b5 = Beat(5, "Daddy grabs my arm", "Daddy grabs my arm tightly and pulls me toward the door to leave. He holds me too tight, it hurts.");
@@ -543,7 +550,7 @@ namespace ChildPOV.EditorTools
             var spots = new (float x, float z, float y, float s, float rot)[]
             {
                 (0.8f, 4.2f, 0, 0.55f, 10), (0.8f, 4.2f, 0.55f, 0.45f, 35), (1.6f, 4.8f, 0, 0.5f, -15),
-                (3.1f, 4.4f, 0, 0.6f, 20), (3.7f, 4.9f, 0, 0.45f, -5), (4.4f, 1.6f, 0, 0.5f, 40),
+                (1.5f, 3.9f, 0, 0.6f, 20), (2.35f, 4.95f, 0, 0.45f, -5), (4.4f, 1.6f, 0, 0.5f, 40),
                 (0.7f, 1.4f, 0, 0.45f, 0), (2.3f, 2.8f, 0.755f, 0.3f, 15), (2.9f, 2.75f, 0.755f, 0.3f, -20),
             };
             foreach (var b in spots)

@@ -23,7 +23,7 @@ This repo is a **working greybox**. The rooms, Mom and Dad are simple blocks for
 
 If **Furniture Mega Pack** and **Minimal Poly Free** are in `Assets`, **Child POV > Build Greybox Scene** uses them automatically:
 
-- Furniture is placed to match the original screenshots, and the matching grey blocks are switched off. To swap a piece (for example a different sofa), move it or resize it, edit `Assets/ChildPOV/FurnitureLayout.asset` and build again. Each entry has the prefab, position, which way its front faces, the space it must fit in, and an *Extra Turn* in case a model ends up backwards.
+- **Currently switched off** (the low-poly greybox furniture is used instead). To turn it back on, set `UseFurniturePack = true` in `GreyboxSceneBuilder.cs`. When on, furniture is placed to match the original screenshots, and the matching grey blocks are switched off. To swap a piece (for example a different sofa), move it or resize it, edit `Assets/ChildPOV/FurnitureLayout.asset` and build again. Each entry has the prefab, position, which way its front faces, the space it must fit in, and an *Extra Turn* in case a model ends up backwards.
 - Mommy and Daddy become the Minimal Poly woman and man, scaled to 1.62 m and 1.75 m, with the pack's Stand and Walk animations hooked up (`Assets/ChildPOV/Animation/Parent.controller`). The controller also has the triggers *Shout, Stomp, Grab, Glare, Phone*. Drop more animations onto those to bring the fight to life.
 
 Both packs were made for URP, but this project uses Unity's built-in renderer, which is why they were pink. Their materials have been switched to the built-in Standard shader. If you ever import another URP pack, run **Child POV > Fix Pink Materials**.
@@ -36,8 +36,8 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 |---|------|----------------------|
 | 1 | Old shoes on the table | Pick up the "Old shoes" box (moves on by itself after 25 s) |
 | 2 | Daddy peeks in: "Eh faster leh! The movers are here already!" | Watch |
-| 3 | Flashback: the fight in the living room (sepia tint) | Watch |
-| 4 | Flashback: Mommy storms down the hallway, "I CAN'T STAND YOU!", door slams | Watch |
+| 3 | Flashback: the fight, watched from the hallway by the bedroom door (sepia tint) | Watch |
+| 4 | Same spot, no fade: Daddy pushes Mommy, she storms past you, "I CAN'T STAND YOU!", door slams | Watch, controllers jolt at the push |
 | 5 | Daddy grabs your arm: "COME. LET'S GO." / "Ouch! Pain!" | Pulled along, controller rumbles |
 | 6 | Shoes by the door | Look down at your feet, then "Daddy, tie..." |
 | 7 | Daddy tugs you out, a shoe slips off: "Eh faster leh!" / "My- my shoe...." | Pulled along |

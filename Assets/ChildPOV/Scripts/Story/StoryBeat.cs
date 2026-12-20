@@ -21,7 +21,7 @@ namespace ChildPOV
         public bool rumble = false;
     }
 
-    public enum CueAction { SnapTo, WalkTo, FacePlayer, AnimTrigger, Show, Hide }
+    public enum CueAction { SnapTo, WalkTo, FacePlayer, AnimTrigger, Show, Hide, Shove }
 
     [Serializable]
     public class ActorCue
@@ -33,7 +33,7 @@ namespace ChildPOV
         [Tooltip("Animator trigger for AnimTrigger (e.g. 'Shout', 'Phone'). Also fired at the start of a WalkTo if set.")]
         public string animTrigger;
         public float delay = 0f;
-        [Tooltip("Walk speed override. 0 = actor's default.")]
+        [Tooltip("WalkTo: walk speed override (0 = actor's default). Shove: how many seconds the shove takes.")]
         public float speed = 0f;
         [Tooltip("Wait for this cue to finish before running the next cue in the list.")]
         public bool waitUntilDone = true;
