@@ -21,7 +21,7 @@ This repo is a **working greybox**. The rooms are simple low-poly blocks, and Mo
 | Next subtitle line | **Space** or **Enter** | **A** button |
 | Testing only | **N** skip beat, **1-9** jump to a beat, **R** restart | |
 
-D is part of WASD walking, so "next" is on Space instead.
+D is part of WASD walking, so "next" is on Space instead. The number keys jump to beats in order, so with beat 5b added: **6** = 5b (laces), **7** = dragged to the lift, **8** = lift, **9** = back in the present.
 
 During the fight, Mommy storming out, being pulled along and the last scene the player can't walk, only look around. At the shoes and in the lift they can move a little inside a small circle around their spot. Each beat's **Allow Walking** and **Roam Radius** set this (0 = walk anywhere).
 
@@ -51,6 +51,12 @@ During the fight, Mommy storming out, being pulled along and the last scene the 
 
 **Hands and being pulled:** the child has visible hands (on the controllers in VR, low in the view on a keyboard). In beats 4 and 6 Daddy reaches back with his left arm and takes the child's right hand: your hand sits inside his, his fingers wrapped round it, your arm stretched out towards him, and you're dragged along behind him (each beat's **Pulled By**, started by `StoryManager.StartPull`). On a keyboard the camera smoothly follows Daddy; in VR your view is never turned for you, to avoid motion sickness.
 
+**Memory lighting:** the home's lights dim during the memory. Select **Apartment** and change **Flashback Lighting > Flashback Brightness** (1 = no change, 0.5 = half).
+
+**Arriving in a beat:** while the screen is black, everyone is put in place and doors snap open or shut, so nobody is seen sliding into position. A beat's **Face On Arrive** turns the player to face something (beat 1 faces Daddy at the door). The **Interact Hint** and the **!** only appear after that beat's dialogue, unless **Player Action Before Dialogue** is ticked.
+
+**Shoes and laces:** the child's shoes have laces. **Child Shoes (main door)** has a **Shoe Fumble** component: **Seconds** is how long the fumbling lasts. The tangle pieces are under **Tangled Laces**.
+
 **Moving day:** the present day is an emptied flat. The moving boxes, rolled carpets, the packing box and the old shoes box are under **Moving Day (present day only)**, and all the furniture (plus the pink shoes by the door) is under **Furniture (memory only)**. Beats 1 and 8 show the boxes and hide the furniture; beat 2 swaps back.
 
 **On screen:** the interaction prompt ("Pull the trigger to pick up the old shoes", worded for the headset; E still works on a keyboard) is top middle, subtitles are bottom middle. Both follow your view in VR and on a monitor, and always draw on top of the scene so walls and people never hide them (shader `ChildPOV/UI Always On Top`, material `Resources/UIOnTop`).
@@ -74,7 +80,8 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 | 2 | Memory (child height): the fight in the living room between the TV and the sofa, Daddy on the door side and Mommy on the window side, watched from the hallway holding the yellow plush | Watch (can look but not walk) |
 | 3 | Same spot, no fade: Daddy shoves Mommy, she stomps past him into the room through the open side door and slams it | Watch, controllers jolt at the push |
 | 4 | The plush drops. Daddy grabs your arm and pulls you to the main door | Pulled along, rumble |
-| 5 | Shoes at the main door, you ask Daddy to tie them, he tells you to hurry | Use your shoes (**E** / trigger) |
+| 5 | Shoes at the main door, you ask Daddy to tie them | Use your shoes (**E** / trigger) |
+| 5b | Daddy steps outside and looks back in. You kneel and fumble at the laces with both hands and only tangle them. He tells you to hurry. Plays by itself | Watch |
 | 6 | Dragged down the corridor, a shoe slips off, you ask why they are fighting | Pulled along |
 | 7 | In the lift, Daddy says two lines | Listen |
 | 8 | Back in the emptied flat, a teenager again, holding the old shoes. You sigh and put them down. Plays by itself | Nothing, just watch |

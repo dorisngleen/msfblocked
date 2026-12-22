@@ -158,9 +158,11 @@ namespace ChildPOV
                 if (beat.playerAnchor) player.TeleportTo(beat.playerAnchor);
                 else if (glide && beat.glidePath.Count > 0) player.TeleportTo(beat.glidePath[0]);
             }
-            if (first) SnapActorsToFirstPositions(beat);
+            // While the screen is black, put everyone in place so nobody is seen sliding into position.
+            if (first || _black) SnapActorsToFirstPositions(beat);
+            if (beat.faceOnArrive && player && (teleport || first)) player.FaceNow(beat.faceOnArrive.position);
             if (_defaultEye < 0 && player) _defaultEye = player.childEyeHeight;
-            if (player) player.SetEyeHeight(beat.eyeHeight > 0 ? beat.eyeHeight : _defaultEye);
+            if (player) player.SetEyeHeight(beat.eyeHeight > 0 ? beat.eyeHeight : _defaultEye, _black ? 0f : 0.9f);   // kneel / stand up smoothly
 
             if (_flashbackState != beat.flashback) { _flashbackState = beat.flashback; onFlashback.Invoke(beat.flashback); }
             if (_movement)
@@ -170,8 +172,10 @@ namespace ChildPOV
                 _movement.SetArea(centre, glide ? 0f : beat.roamRadius);
             }
             if (beat.interactTarget) beat.interactTarget.ResetUse();
-            foreach (var it in _interactables) if (it) it.Available = !it.onlyWhenStoryAsks || it == beat.interactTarget;
-            if (_interactor) _interactor.SetHint(beat.advanceWhen == AdvanceWhen.PlayerInteracts && beat.hintAfterSeconds <= 0f && !string.IsNullOrEmpty(beat.interactHint) ? beat.interactHint : null);
+            // The thing to use is offered once the dialogue is over (or straight away if the action comes first).
+            bool offerNow = beat.playerActionBeforeDialogue || beat.lines.Count == 0;
+            foreach (var it in _interactables) if (it) it.Available = !it.onlyWhenStoryAsks || (it == beat.interactTarget && offerNow);
+            if (_interactor) _interactor.SetHint(null);
             beat.onBeatStart.Invoke();
             _lookBeat = beat;
             if (beat.desktopLookAt) StartBeatRoutine(LookAtWhileBeat(beat, beat.desktopLookAt));
@@ -234,18 +238,23 @@ namespace ChildPOV
 
         IEnumerator RunCues(StoryBeat beat)
         {
-            foreach (var cue in beat.actorCues)
+            for (int i = 0; i < beat.actorCues.Count; i++)
             {
+                var cue = beat.actorCues[i];
                 if (_skip) yield break;
                 if (cue.delay > 0) yield return new WaitForSeconds(cue.delay);
                 if (cue.actor == null) { cue.onCueDone.Invoke(); continue; }
-                IEnumerator work = CueRoutine(cue);
+                // A walk straight into another walk (same person, no delay) carries on without stopping.
+                var next = i + 1 < beat.actorCues.Count ? beat.actorCues[i + 1] : null;
+                bool keepGoing = cue.action == CueAction.WalkTo && cue.waitUntilDone && next != null && next.actor == cue.actor
+                                 && next.action == CueAction.WalkTo && next.delay <= 0f;
+                IEnumerator work = CueRoutine(cue, keepGoing);
                 if (cue.waitUntilDone) yield return work;
                 else StartBeatRoutine(work);
             }
         }
 
-        IEnumerator CueRoutine(ActorCue cue)
+        IEnumerator CueRoutine(ActorCue cue, bool keepGoing = false)
         {
             var a = cue.actor;
             switch (cue.action)
@@ -254,7 +263,7 @@ namespace ChildPOV
                 case CueAction.WalkTo:
                     a.gameObject.SetActive(true);
                     a.Trigger(cue.animTrigger);
-                    yield return a.WalkTo(cue.target, cue.speed);
+                    yield return a.WalkTo(cue.target, cue.speed, !keepGoing);
                     break;
                 case CueAction.FacePlayer: if (player && player.head) yield return a.FaceTowards(player.head.position); break;
                 case CueAction.AnimTrigger: a.Trigger(cue.animTrigger); break;
@@ -342,6 +351,11 @@ namespace ChildPOV
         IEnumerator WaitForAdvance(StoryBeat beat)
         {
             float t = 0, lookDown = 0;
+            if (beat.advanceWhen == AdvanceWhen.PlayerInteracts && beat.interactTarget)
+            {
+                beat.interactTarget.Available = true;
+                if (_interactor && beat.hintAfterSeconds <= 0f && !string.IsNullOrEmpty(beat.interactHint)) _interactor.SetHint(beat.interactHint);
+            }
             bool timeout() => beat.fallbackTimeout > 0 && t >= beat.fallbackTimeout;
             while (!_skip)
             {
@@ -378,8 +392,15 @@ namespace ChildPOV
         void SnapActorsToFirstPositions(StoryBeat beat)
         {
             // When jumping straight to a beat, put each actor where this beat expects them to start.
+            bool leading = true;
             foreach (var cue in beat.actorCues)
+            {
                 if (cue.actor && cue.target && cue.action == CueAction.SnapTo) cue.actor.SnapTo(cue.target);
+                // Show / Hide right at the start of the beat happen while it's still black too.
+                if (cue.delay > 0f || cue.action == CueAction.WalkTo || cue.action == CueAction.Shove || cue.action == CueAction.FacePlayer) leading = false;
+                if (leading && cue.actor && cue.action == CueAction.Show) cue.actor.gameObject.SetActive(true);
+                if (leading && cue.actor && cue.action == CueAction.Hide) cue.actor.gameObject.SetActive(false);
+            }
         }
 
         void FinishInstantly(StoryBeat beat)

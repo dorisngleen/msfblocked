@@ -57,7 +57,7 @@ namespace ChildPOV
             }
         }
 
-        public IEnumerator WalkTo(Transform target, float speed = -1f)
+        public IEnumerator WalkTo(Transform target, float speed = -1f, bool stopAtEnd = true)
         {
             if (target == null) yield break;
             if (speed <= 0) speed = walkSpeed;
@@ -71,6 +71,7 @@ namespace ChildPOV
                 TurnTowards(to);
                 yield return null;
             }
+            if (!stopAtEnd) yield break;   // another walk follows straight away: keep going, no pause
             SetSpeed(0);
             // Finish facing the way the waypoint faces.
             float t = 0;

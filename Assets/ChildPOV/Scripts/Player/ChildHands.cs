@@ -29,6 +29,17 @@ namespace ChildPOV
         StoryActor _puller;
 
         public bool IsPulled => _puller != null;
+        public bool IsFumbling => _fumbleAt != null && Time.time < _fumbleUntil;
+
+        Transform _fumbleAt; float _fumbleUntil, _fumbleStart;
+
+        /// <summary>Both hands go down to a shoe and fumble frantically at the laces for a while.</summary>
+        public void Fumble(Transform at, float seconds)
+        {
+            _fumbleAt = at; _fumbleStart = Time.time; _fumbleUntil = Time.time + seconds;
+        }
+
+        public void StopFumbling() { _fumbleAt = null; }
 
         void Awake()
         {
@@ -75,6 +86,8 @@ namespace ChildPOV
             Vector3 flatFwd = head.forward; flatFwd.y = 0; flatFwd = flatFwd.sqrMagnitude < 1e-4f ? transform.forward : flatFwd.normalized;
             Vector3 flatRight = Vector3.Cross(Vector3.up, flatFwd);
 
+            if (IsFumbling) { FumbleHands(); return; }
+
             // left hand: controller in VR, resting low in view otherwise
             Place(_left, vr ? Tracked("Left Hand") : null, head, desktopLeft);
 
@@ -108,6 +121,31 @@ namespace ChildPOV
             _arm.position = (shoulder + wrist) * 0.5f;
             _arm.rotation = Quaternion.LookRotation(dir, Vector3.up);
             _arm.localScale = new Vector3(0.055f, 0.055f, Mathf.Max(0.01f, Vector3.Distance(shoulder, wrist)));
+        }
+
+        void FumbleHands()
+        {
+            float t = Time.time - _fumbleStart;
+            float reach = Mathf.Clamp01(t / 0.5f);                 // hands go down in half a second
+            Vector3 c = _fumbleAt.position + Vector3.up * 0.07f;
+            Vector3 toHead = rig.head.position - c; toHead.y = 0;
+            Vector3 back = toHead.sqrMagnitude > 1e-4f ? toHead.normalized : -transform.forward;
+            Vector3 side = Vector3.Cross(Vector3.up, back);
+            for (int i = 0; i < 2; i++)
+            {
+                var h = i == 0 ? _left : _right;
+                float s = i == 0 ? -1f : 1f, ph = t * (i == 0 ? 13f : 15.5f) + i * 1.7f;
+                // quick, messy tugging: in and out, up and down, side to side, never settling
+                Vector3 p = c + side * s * (0.06f + 0.035f * Mathf.Sin(ph * 0.7f))
+                              + back * (0.06f + 0.03f * Mathf.Sin(ph))
+                              + Vector3.up * (0.03f * Mathf.Abs(Mathf.Sin(ph * 1.3f)) + 0.02f * Mathf.PerlinNoise(t * 6f, i * 3.1f));
+                Vector3 rest = rig.head.TransformPoint(i == 0 ? desktopLeft : desktopRight);
+                h.SetParent(transform, true);
+                h.position = Vector3.Lerp(rest, p, reach);
+                Vector3 fwd = (c - h.position) + Vector3.down * 0.05f;
+                if (fwd.sqrMagnitude < 1e-4f) fwd = -back;
+                h.rotation = Quaternion.LookRotation(fwd.normalized, back) * Quaternion.Euler(0, 0, s * (20f + 25f * Mathf.Sin(ph * 1.1f)));
+            }
         }
 
         Transform Tracked(string name)

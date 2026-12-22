@@ -20,7 +20,7 @@ namespace ChildPOV
                 if (_mat == null)
                 {
                     var asset = Resources.Load<Material>("UIOnTop");
-                    if (asset) _mat = asset;
+                    if (asset && asset.shader && asset.shader.isSupported) _mat = new Material(asset) { name = "UI (always on top)" };
                     else
                     {
                         var sh = Shader.Find("ChildPOV/UI Always On Top");

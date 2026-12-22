@@ -53,8 +53,31 @@ namespace ChildPOV
         /// <summary>Change how tall the player is (child in the memory, teenager in the present).</summary>
         public void SetEyeHeight(float metres)
         {
+            if (_eyeMove != null) { StopCoroutine(_eyeMove); _eyeMove = null; }
             childEyeHeight = metres;
             CalibrateHeight();
+        }
+
+        /// <summary>Smoothly change eye height (kneeling down, standing back up).</summary>
+        public void SetEyeHeight(float metres, float seconds)
+        {
+            if (seconds <= 0f || Mathf.Abs(metres - childEyeHeight) < 0.01f) { SetEyeHeight(metres); return; }
+            if (_eyeMove != null) StopCoroutine(_eyeMove);
+            _eyeMove = StartCoroutine(MoveEye(metres, seconds));
+        }
+
+        Coroutine _eyeMove;
+        IEnumerator MoveEye(float to, float seconds)
+        {
+            float from = childEyeHeight, t = 0;
+            while (t < 1f)
+            {
+                t = Mathf.Min(1f, t + Time.deltaTime / seconds);
+                childEyeHeight = Mathf.Lerp(from, to, t * t * (3f - 2f * t));
+                CalibrateHeight();
+                yield return null;
+            }
+            _eyeMove = null;
         }
 
         /// <summary>Shifts the Camera Offset so the player's eyes sit at childEyeHeight, whatever their real height.</summary>
@@ -96,6 +119,21 @@ namespace ChildPOV
             Vector3 headOffset = head.position - rigRoot.position;
             headOffset.y = 0f;
             rigRoot.position = new Vector3(anchor.position.x, anchor.position.y, anchor.position.z) - headOffset;
+
+            // Keyboard view: look straight ahead (level) after a teleport, never at the ceiling or floor.
+            if (!HeadsetActive) { _pitch = 0f; head.localRotation = Quaternion.Euler(_pitch, _yaw, 0f); }
+        }
+
+        /// <summary>Instantly turn the player to face a point, looking level (used when a beat starts).</summary>
+        public void FaceNow(Vector3 worldPoint)
+        {
+            if (head == null || rigRoot == null) return;
+            Vector3 d = worldPoint - head.position; d.y = 0;
+            if (d.sqrMagnitude < 1e-4f) return;
+            float headYaw = Vector3.SignedAngle(Vector3.forward, Flat(head.forward), Vector3.up);
+            float targetYaw = Vector3.SignedAngle(Vector3.forward, d, Vector3.up);
+            rigRoot.RotateAround(head.position, Vector3.up, Mathf.DeltaAngle(headYaw, targetYaw));
+            if (!HeadsetActive) { _pitch = 0f; head.localRotation = Quaternion.Euler(_pitch, _yaw, 0f); }
         }
 
         /// <summary>Moves the player through the points at a fixed speed (used when Daddy drags the child along).</summary>

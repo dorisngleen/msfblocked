@@ -24,6 +24,10 @@ namespace ChildPOV
 
         public void Open() { StopAllCoroutines(); StartCoroutine(RotateTo(_closed * Quaternion.Euler(0, openAngle, 0), openSeconds, openSound)); }
         public void Close() { StopAllCoroutines(); StartCoroutine(RotateTo(_closed, openSeconds, null)); }
+        /// <summary>Open / shut with no animation (while the screen is black).</summary>
+        public void SnapOpen() { StopAllCoroutines(); transform.localRotation = _closed * Quaternion.Euler(0, openAngle, 0); }
+        public void SnapClosed() { StopAllCoroutines(); transform.localRotation = _closed; }
+
         public void Slam()
         {
             StopAllCoroutines();

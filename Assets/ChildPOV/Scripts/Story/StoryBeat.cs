@@ -104,6 +104,8 @@ namespace ChildPOV
         [Header("Dialogue")]
         public List<DialogueLine> lines = new List<DialogueLine>();
 
+        [Tooltip("When the beat starts, the player is turned to face this (e.g. Daddy at the door).")]
+        public Transform faceOnArrive;
         [Tooltip("Keyboard view only: the camera turns to look at this during the beat (e.g. the box being put down). Headset players look where they like.")]
         public Transform desktopLookAt;
 
