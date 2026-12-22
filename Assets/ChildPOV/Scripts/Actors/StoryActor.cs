@@ -24,17 +24,16 @@ namespace ChildPOV
         ParentGestures _gestures;
         public ParentGestures Gestures => _gestures;
 
-        /// <summary>Where this character's right hand is (the hand bone if the model has one).</summary>
-        public Vector3 RightHandPosition
+        /// <summary>The hand this character holds the child with (left), or null if the model has no hand bone.</summary>
+        public Transform HoldingHand => animator && animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.LeftHand) : null;
+
+        /// <summary>Where the holding hand is.</summary>
+        public Vector3 HoldingHandPosition
         {
             get
             {
-                if (animator && animator.isHuman)
-                {
-                    var h = animator.GetBoneTransform(HumanBodyBones.RightHand);
-                    if (h) return h.position;
-                }
-                return transform.position + transform.up * 0.9f + transform.right * 0.25f;
+                var h = HoldingHand;
+                return h ? h.position : transform.position + transform.up * 0.9f - transform.right * 0.25f;
             }
         }
 

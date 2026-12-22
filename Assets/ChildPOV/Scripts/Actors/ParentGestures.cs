@@ -5,8 +5,9 @@ namespace ChildPOV
     /// <summary>
     /// Body language for Mommy and Daddy on top of the Stand / Walk animation, done by bending the bones in code,
     /// so it works on any humanoid model without extra animation clips:
-    ///  - Angry (until Calm or hidden): tense stance, arms flung out every few seconds, head shaking.
-    ///  - Talking: the mouth opens and closes, and the arms wave around (bigger when shouting).
+    ///  - Angry (until Calm or hidden): tense stance. While an angry character speaks, their arms wave around:
+    ///    sometimes one hand, sometimes the other, sometimes both. So they take turns, moving when it's their line.
+    ///  - Talking: the mouth opens and closes (Mouth Open sets how wide).
     ///  - Shout, Push, Grab, PressButton: one-off moves.
     ///  - Stomp: heavy, fast, arm-pumping stomping walk with the head down.
     ///  - Hold Target: the right arm reaches for something (Daddy holding the child's hand).
@@ -15,10 +16,12 @@ namespace ChildPOV
     public class ParentGestures : MonoBehaviour
     {
         public Animator animator;
-        [Tooltip("While set, the right arm reaches for this (Daddy holding the child's hand while pulling them along).")]
+        [Tooltip("While set, the left arm reaches for this (Daddy holding the child's hand while pulling them along).")]
         public Transform holdTarget;
-        [Tooltip("How wide the mouth opens when talking.")]
-        public float mouthOpen = 1.6f;
+        [Tooltip("How wide the mouth opens when talking. 0 = doesn't move, 1 = twice as tall.")]
+        [Range(0f, 2f)] public float mouthOpen = 0.55f;
+        [Tooltip("How big the arm movements are while speaking angrily.")]
+        [Range(0f, 1.5f)] public float armMovement = 1f;
 
         string _gesture;
         float _t, _length;
@@ -26,7 +29,7 @@ namespace ChildPOV
         float _holdWeight, _angryWeight, _talkWeight, _stompWeight;
         bool _angry;
         float _talkUntil; bool _shouting;
-        float _burstAt, _burstT = 99f; int _burstArm;
+        float _switchAt; int _arms;   // 0 = right hand, 1 = left hand, 2 = both
         float _seed;
 
         Transform _mouth; Vector3 _mouthPos, _mouthScale, _mouthCentre; float _mouthAmount;
@@ -55,7 +58,7 @@ namespace ChildPOV
         {
             switch (gesture)
             {
-                case "Angry": _angry = true; _burstAt = Time.time + 0.5f; return true;
+                case "Angry": _angry = true; return true;
                 case "Calm": _angry = false; return true;
                 case "Stomp": _stompUntil = Time.time + 6f; return true;
                 case "Shout": _length = 1.4f; break;
@@ -73,6 +76,7 @@ namespace ChildPOV
         {
             _talkUntil = Time.time + seconds;
             _shouting = shouting;
+            _switchAt = 0;
         }
 
         public void StopTalking() => _talkUntil = 0;
@@ -116,55 +120,52 @@ namespace ChildPOV
             }
             else
             {
-                // ---- angry stance: tense arms, occasional flinging of an arm, head shaking ----
+                // ---- angry stance while listening: tense, arms held stiff, small fidgets ----
                 if (_angryWeight > 0f)
                 {
-                    float w = _angryWeight * (1f - _talkWeight * 0.7f);
-                    Bend(HumanBodyBones.Spine, right, 6f * w);
-                    Bend(HumanBodyBones.Head, up, 9f * w * Mathf.Sin(now * 5.3f) * Mathf.Max(0, Mathf.Sin(now * 0.9f)));
-                    Aim(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, (-up + right * 0.45f + fwd * 0.15f).normalized, w * 0.8f);
-                    Aim(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, (-up - right * 0.45f + fwd * 0.15f).normalized, w * 0.8f);
-                    Aim(HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, (fwd - right * 0.4f).normalized, w * 0.7f);
-                    Aim(HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, (fwd + right * 0.4f).normalized, w * 0.7f);
-
-                    // every few seconds, throw an arm out in frustration
-                    if (Time.time >= _burstAt) { _burstT = 0; _burstArm = Random.Range(0, 3); _burstAt = Time.time + Random.Range(1.8f, 3.5f); }
-                    if (_burstT < 1.1f)
-                    {
-                        _burstT += dt;
-                        float b = Mathf.Sin(Mathf.Clamp01(_burstT / 1.1f) * Mathf.PI) * _angryWeight;
-                        Vector3 sweep = (fwd * 0.6f + up * 0.45f).normalized;
-                        if (_burstArm != 1) Aim(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, (sweep + right * 0.7f).normalized, b);
-                        if (_burstArm != 0) Aim(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, (sweep - right * 0.7f).normalized, b);
-                    }
+                    float w = _angryWeight * (1f - _talkWeight) * 0.6f;
+                    Bend(HumanBodyBones.Spine, right, 4f * w);
+                    Aim(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, (-up + right * 0.35f + fwd * 0.1f).normalized, w);
+                    Aim(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, (-up - right * 0.35f + fwd * 0.1f).normalized, w);
+                    Aim(HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, (fwd - right * 0.5f - up * 0.2f).normalized, w);
+                    Aim(HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, (fwd + right * 0.5f - up * 0.2f).normalized, w);
                 }
 
-                // ---- talking / shouting: arms waving around, head jabbing ----
+                // ---- speaking angrily: one hand, the other, or both, switching every second or so ----
                 if (_talkWeight > 0f)
                 {
-                    float w = _talkWeight * (_shouting ? 1f : 0.65f);
+                    if (Time.time >= _switchAt)
+                    {
+                        int next = Random.Range(0, 3);
+                        _arms = next == _arms ? (next + 1) % 3 : next;
+                        _switchAt = Time.time + Random.Range(0.8f, 1.6f);
+                    }
+                    float w = _talkWeight * armMovement * (_shouting ? 1f : 0.65f);
                     float a = now * (_shouting ? 4.6f : 3.2f);
                     Vector3 r = (fwd * 0.75f + right * (0.25f + 0.55f * Mathf.Sin(a)) + up * (0.15f + 0.45f * Mathf.Abs(Mathf.Sin(a * 0.7f + 1f)))).normalized;
                     Vector3 l = (fwd * 0.75f - right * (0.25f + 0.55f * Mathf.Sin(a * 0.83f + 2f)) + up * (0.05f + 0.4f * Mathf.Abs(Mathf.Sin(a * 0.6f)))).normalized;
-                    Aim(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, (r - up * 0.5f).normalized, w);
-                    Aim(HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, r, w);
-                    Aim(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, (l - up * 0.6f).normalized, w * 0.85f);
-                    Aim(HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, l, w * 0.85f);
+                    float wr = _arms != 1 ? w : w * 0.15f;
+                    float wl = _arms != 0 ? w : w * 0.15f;
+                    Aim(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, (r - up * 0.5f).normalized, wr);
+                    Aim(HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, r, wr);
+                    Aim(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, (l - up * 0.5f).normalized, wl);
+                    Aim(HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, l, wl);
                     Bend(HumanBodyBones.Spine, right, (5f + 5f * Mathf.Abs(Mathf.Sin(a * 1.3f))) * w);
                     Bend(HumanBodyBones.Spine, up, 7f * w * Mathf.Sin(a * 0.5f));
                     Bend(HumanBodyBones.Head, right, -6f * w * Mathf.Abs(Mathf.Sin(a * 2.1f)));
+                    Bend(HumanBodyBones.Head, up, 6f * w * Mathf.Sin(a * 1.7f));
                 }
             }
 
             // ---- holding the child's hand ----
             if (_holdWeight > 0f && holdTarget)
             {
-                var shoulder = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
+                var shoulder = animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);
                 if (shoulder)
                 {
                     Vector3 to = (holdTarget.position - shoulder.position).normalized;
-                    Aim(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, to, _holdWeight);
-                    Aim(HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, to, _holdWeight);
+                    Aim(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, to, _holdWeight);
+                    Aim(HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, to, _holdWeight);
                 }
             }
 
@@ -190,8 +191,8 @@ namespace ChildPOV
                     break;
                 case "Grab":
                     Bend(HumanBodyBones.Spine, right, 18f * gw);
-                    Aim(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, (fwd - up * 0.35f).normalized, gw);
-                    Aim(HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, (fwd - up * 0.2f).normalized, gw);
+                    Aim(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, (fwd - up * 0.35f).normalized, gw);
+                    Aim(HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, (fwd - up * 0.2f).normalized, gw);
                     break;
                 case "PressButton":
                     Aim(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, (fwd - up * 0.1f).normalized, gw);

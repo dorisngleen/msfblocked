@@ -4,9 +4,11 @@ namespace ChildPOV
 {
     /// <summary>
     /// The child's own hands. In VR they follow the controllers. Without a headset they rest low in the view.
-    /// When Daddy pulls the child along, the right hand and arm reach out and the hand sits in Daddy's grip
-    /// (Daddy's arm is turned back towards the child by ParentGestures).
+    /// When Daddy pulls the child along, his left arm reaches back (ParentGestures) and the child's right hand
+    /// sits inside his hand, with the arm stretched out from the shoulder and Daddy's fingers wrapped round it.
+    /// Runs after ParentGestures so the hand lands where Daddy's hand ends up this frame.
     /// </summary>
+    [DefaultExecutionOrder(100)]
     public class ChildHands : MonoBehaviour
     {
         public PlayerRig rig;
@@ -18,7 +20,12 @@ namespace ChildPOV
         public Vector3 desktopRight = new Vector3(0.15f, -0.27f, 0.33f);
         public Vector3 desktopLeft = new Vector3(-0.15f, -0.27f, 0.33f);
 
-        Transform _right, _left, _arm;
+        [Tooltip("Colour of Daddy's fingers wrapped round the child's hand.")]
+        public Material grownUpSkin;
+        [Tooltip("How far the child's arm can stretch towards Daddy's hand (m).")]
+        public float maxReach = 0.75f;
+
+        Transform _right, _left, _arm, _grip, _reachFor;
         StoryActor _puller;
 
         public bool IsPulled => _puller != null;
@@ -31,6 +38,15 @@ namespace ChildPOV
             _arm = Part("Child Arm (when pulled)", null, Vector3.zero, Vector3.one, sleeve).transform;
             _arm.SetParent(transform, false);
             _arm.gameObject.SetActive(false);
+            _grip = new GameObject("Daddy's Grip").transform;
+            _grip.SetParent(transform, false);
+            var gm = grownUpSkin ? grownUpSkin : skin;
+            Part("Fingers", _grip, new Vector3(0, 0.012f, 0.0f), new Vector3(0.085f, 0.03f, 0.075f), gm);
+            Part("Palm", _grip, new Vector3(0, -0.02f, 0.0f), new Vector3(0.08f, 0.028f, 0.085f), gm);
+            Part("Thumb", _grip, new Vector3(0.045f, 0, 0.01f), new Vector3(0.022f, 0.05f, 0.05f), gm);
+            _grip.gameObject.SetActive(false);
+            _reachFor = new GameObject("Child Hand Target (Daddy reaches here)").transform;
+            _reachFor.SetParent(transform, false);
         }
 
         /// <summary>Daddy takes the child's right hand.</summary>
@@ -38,8 +54,9 @@ namespace ChildPOV
         {
             _puller = by;
             _arm.gameObject.SetActive(true);
+            _grip.gameObject.SetActive(true);
             var g = by ? by.Gestures : null;
-            if (g) g.holdTarget = _right;
+            if (g) g.holdTarget = _reachFor;
         }
 
         public void Release()
@@ -47,6 +64,7 @@ namespace ChildPOV
             if (_puller && _puller.Gestures) _puller.Gestures.holdTarget = null;
             _puller = null;
             _arm.gameObject.SetActive(false);
+            _grip.gameObject.SetActive(false);
         }
 
         void LateUpdate()
@@ -66,21 +84,30 @@ namespace ChildPOV
                 return;
             }
 
-            // Pulled: arm from the shoulder towards Daddy's hand.
+            // Pulled. Daddy's left arm aims at a point just in front of the child's shoulder (ParentGestures).
             Vector3 shoulder = head.position - Vector3.up * 0.22f + flatRight * 0.13f;
-            Vector3 grip = _puller.RightHandPosition;
+            Vector3 dadSide = _puller.transform.position + Vector3.up * 0.85f;
+            Vector3 toDad = dadSide - shoulder;
+            _reachFor.position = shoulder + (toDad.sqrMagnitude > 1e-4f ? toDad.normalized : flatFwd) * 0.35f;
+
+            // The child's hand goes where Daddy's hand actually is (as far as the arm can stretch).
+            Vector3 grip = _puller.HoldingHandPosition;
             Vector3 toGrip = grip - shoulder;
-            float reach = Mathf.Min(toGrip.magnitude, 0.45f);   // a child's arm can't stretch further
             Vector3 dir = toGrip.sqrMagnitude > 1e-4f ? toGrip.normalized : flatFwd;
-            Vector3 wrist = shoulder + dir * reach;
+            float reach = Mathf.Min(toGrip.magnitude, maxReach);
+            Vector3 hand = shoulder + dir * reach;
+            Vector3 wrist = hand - dir * 0.06f * handScale;
 
             _right.SetParent(transform, true);
-            _right.position = wrist;
-            _right.rotation = Quaternion.LookRotation(dir, Vector3.up);
+            _right.rotation = Quaternion.LookRotation(dir, Vector3.up) * Quaternion.Euler(0, 0, 90f);   // palm sideways, like holding hands
+            _right.position = hand - _right.rotation * new Vector3(0, 0, 0.05f * handScale);
+
+            _grip.position = hand;
+            _grip.rotation = _right.rotation;
 
             _arm.position = (shoulder + wrist) * 0.5f;
             _arm.rotation = Quaternion.LookRotation(dir, Vector3.up);
-            _arm.localScale = new Vector3(0.055f, 0.055f, reach);
+            _arm.localScale = new Vector3(0.055f, 0.055f, Mathf.Max(0.01f, Vector3.Distance(shoulder, wrist)));
         }
 
         Transform Tracked(string name)

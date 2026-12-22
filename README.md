@@ -23,7 +23,7 @@ This repo is a **working greybox**. The rooms are simple low-poly blocks, and Mo
 
 D is part of WASD walking, so "next" is on Space instead.
 
-The player can walk in every beat except while Daddy is pulling them along. In the crucial beats (the fight, Mommy storming out, the shoes, the lift) they can move and look around but are kept inside a small circle around their spot. Each beat's **Allow Walking** and **Roam Radius** set this (0 = walk anywhere).
+During the fight, Mommy storming out, being pulled along and the last scene the player can't walk, only look around. At the shoes and in the lift they can move a little inside a small circle around their spot. Each beat's **Allow Walking** and **Roam Radius** set this (0 = walk anywhere).
 
 **Voice acting:** every subtitle line has a **Clip** slot (Story > a beat > Lines). Drop the recording in and the subtitle stays up exactly as long as the clip. Mommy's and Daddy's lines play from their bodies, the child's lines play "inside your head".
 
@@ -43,15 +43,19 @@ The player can walk in every beat except while Daddy is pulling them along. In t
 
 **Mom and Dad animations:** they use `Assets/ChildPOV/Animation/Parent.controller` (the pack's Stand and Walk, switched by a float **Speed**). The beats fire the triggers *Shout, Push, Stomp, Grab, PressButton*. Until real clips are added, `ParentGestures` acts these out by bending the arms and spine in code. To use real clips, add them to the controller under those trigger names and untick **Code Gestures** on Mommy and Daddy.
 
+**Angry hands and mouths:** during the fight each parent's arms only move while it's their line, so they take turns. Every second or so it switches between the right hand, the left hand, or both (bigger when the line is shouted). Their mouths open and close while they speak. Each parent's **Parent Gestures** component has **Mouth Open** (how wide the mouth opens, 0 to 2) and **Arm Movement** (how big the arm waving is). Change them in the Inspector and save the scene.
+
 **Solid world:** walls, doors (while closed), furniture, boxes, Mommy and Daddy all block the player. The parents themselves follow their scripted paths.
 
-**Interactions:** things you can use have a bobbing yellow **!** above them and light up when you look or point at them. If a beat is waiting for you and you haven't found the thing after 6 seconds, a yellow hint appears at the top (each beat's **Interact Hint**). On a keyboard there is a small dot in the middle of the view so you can tell what you're aiming at.
+**Interactions:** things you can use have a bobbing yellow **!** above them and light up when you look or point at them. If a beat is waiting for you, a yellow hint appears at the top straight away (each beat's **Interact Hint**; **Hint After Seconds** can delay it). On a keyboard there is a small dot in the middle of the view so you can tell what you're aiming at.
 
-**Hands and being pulled:** the child has visible hands (on the controllers in VR, low in the view on a keyboard). In beats 4 and 6 Daddy takes the child's right hand: the arm reaches out into his grip, his arm turns back towards you, and you're dragged along behind him (each beat's **Pulled By**, started by `StoryManager.StartPull`). On a keyboard the camera smoothly follows Daddy; in VR your view is never turned for you, to avoid motion sickness.
+**Hands and being pulled:** the child has visible hands (on the controllers in VR, low in the view on a keyboard). In beats 4 and 6 Daddy reaches back with his left arm and takes the child's right hand: your hand sits inside his, his fingers wrapped round it, your arm stretched out towards him, and you're dragged along behind him (each beat's **Pulled By**, started by `StoryManager.StartPull`). On a keyboard the camera smoothly follows Daddy; in VR your view is never turned for you, to avoid motion sickness.
 
-**Moving day:** the moving boxes, rolled carpets and the old shoes box are under **Moving Day (present day only)**. They show in the present-day beats and are hidden during the memory.
+**Moving day:** the present day is an emptied flat. The moving boxes, rolled carpets, the packing box and the old shoes box are under **Moving Day (present day only)**, and all the furniture (plus the pink shoes by the door) is under **Furniture (memory only)**. Beats 1 and 8 show the boxes and hide the furniture; beat 2 swaps back.
 
-**On screen:** the interaction prompt ("Pull the trigger to pick up the old shoes", worded for the headset; E still works on a keyboard) is top middle, subtitles are bottom middle. Both follow your view in VR and on a monitor, and always draw on top of the scene so walls never hide them.
+**On screen:** the interaction prompt ("Pull the trigger to pick up the old shoes", worded for the headset; E still works on a keyboard) is top middle, subtitles are bottom middle. Both follow your view in VR and on a monitor, and always draw on top of the scene so walls and people never hide them (shader `ChildPOV/UI Always On Top`, material `Resources/UIOnTop`).
+
+**Moving the prompt or subtitles:** select `Main Camera > Prompt Canvas (top middle)` or `Subtitle Canvas (bottom middle)` and change **Pos Y** in the Rect Transform (bigger = higher). **Pos Z** is how far in front of your eyes it floats, and **Scale** makes it bigger or smaller. Save the scene.
 
 **Likaelle's hooks:**
 - **Post-processing / flashback look:** `Story` > **On Flashback (Boolean)** is called with *true* when a memory beat starts and *false* when back in the present. Point it at a script or Volume that switches the look.
@@ -66,14 +70,14 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 
 | # | Beat | What the player does |
 |---|------|----------------------|
-| 1 | Present day, as a teenager (eyes at 1.5 m): packing at the far side of the table, facing the kitchen. To your right, older grey-haired Daddy at the main door tells you to hurry | Pick up the old shoes (**E** / trigger) |
-| 2 | Memory (child height): the fight in the living room between the TV and the sofa, Daddy on the door side and Mommy on the window side, watched from the hallway holding the yellow plush | Watch, walk a little |
-| 3 | Same spot, no fade: Daddy shoves Mommy, she storms past him and slams the side door | Watch, controllers jolt at the push |
+| 1 | Present day, as a teenager (eyes at 1.5 m): packing in the emptied flat, the old shoes on a packing box, facing the kitchen. To your right, older grey-haired Daddy at the main door tells you to hurry | Pick up the old shoes (**E** / trigger) |
+| 2 | Memory (child height): the fight in the living room between the TV and the sofa, Daddy on the door side and Mommy on the window side, watched from the hallway holding the yellow plush | Watch (can look but not walk) |
+| 3 | Same spot, no fade: Daddy shoves Mommy, she stomps past him into the room through the open side door and slams it | Watch, controllers jolt at the push |
 | 4 | The plush drops. Daddy grabs your arm and pulls you to the main door | Pulled along, rumble |
 | 5 | Shoes at the main door, you ask Daddy to tie them, he tells you to hurry | Use your shoes (**E** / trigger) |
 | 6 | Dragged down the corridor, a shoe slips off, you ask why they are fighting | Pulled along |
-| 7 | In the lift, Daddy vents | Listen |
-| 8 | Back at the packing table, a teenager again | Pick up the old shoes again (**E** / trigger) |
+| 7 | In the lift, Daddy says two lines | Listen |
+| 8 | Back in the emptied flat, a teenager again, holding the old shoes. You sigh and put them down. Plays by itself | Nothing, just watch |
 | 9 | End cards | Read |
 
 **Layout:** the main door (to the corridor and lift) is on the west wall between the living room and the kitchen. The side door on the east end of the hallway is the one Mommy storms out of.
@@ -93,12 +97,13 @@ Waypoints live under **Waypoints** in the scene. Move them to re-block the scene
 ```
 Assets/ChildPOV/
   Scripts/Story     StoryManager, StoryBeat (the beat-by-beat system)
-  Scripts/Player    PlayerRig (child height, teleport, glide, desktop look), PlayerMovement (walking, roam limits), Haptics
+  Scripts/Player    PlayerRig (child height, teleport, glide, desktop look), PlayerMovement (walking, roam limits), ChildHands, Haptics
   Scripts/Interaction  StoryInteractable (things you can use), PlayerInteractor (E / trigger, on-screen prompt)
-  Scripts/Actors    StoryActor (Mom/Dad: walk, face, animator triggers, voice)
+  Scripts/Actors    StoryActor (Mom/Dad: walk, face, animator triggers, voice), ParentGestures (angry arms, stomp, mouth)
   Scripts/Props     SwingDoor (doors + slam), SlidingDoors (lift), StoryProp (shoe box, plush)
   Scripts/UI        SubtitleDisplay (speech bubbles), ScreenFader (fades, end-card text)
   Scenes            ChildPOV_Greybox.unity (the whole experience)
+  Shaders, Resources  UI Always On Top (keeps subtitles and prompts above everything)
   Materials         greybox colours
   Audio, Models     put voiceover, SFX and models here
 ```

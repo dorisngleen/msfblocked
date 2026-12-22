@@ -171,8 +171,10 @@ namespace ChildPOV
             }
             if (beat.interactTarget) beat.interactTarget.ResetUse();
             foreach (var it in _interactables) if (it) it.Available = !it.onlyWhenStoryAsks || it == beat.interactTarget;
-            if (_interactor) _interactor.SetHint(null);
+            if (_interactor) _interactor.SetHint(beat.advanceWhen == AdvanceWhen.PlayerInteracts && beat.hintAfterSeconds <= 0f && !string.IsNullOrEmpty(beat.interactHint) ? beat.interactHint : null);
             beat.onBeatStart.Invoke();
+            _lookBeat = beat;
+            if (beat.desktopLookAt) StartBeatRoutine(LookAtWhileBeat(beat, beat.desktopLookAt));
             if (beat.beatSound && sfx) sfx.PlayOneShot(beat.beatSound);
 
             if (beat.cards != null && beat.cards.Length > 0)
@@ -217,11 +219,18 @@ namespace ChildPOV
             while (running.Count > 0 && !_skip) yield return null;
             if (_skip) { StopBeatRoutines(); FinishInstantly(beat); }
             StopPull();
+            _lookBeat = null;
             if (subtitles) subtitles.Hide();
             beat.onBeatEnd.Invoke();
         }
 
         // ---------- pieces ----------
+
+        StoryBeat _lookBeat;
+        IEnumerator LookAtWhileBeat(StoryBeat beat, Transform target)
+        {
+            while (target && player && _lookBeat == beat) { player.LookTowards(target.position, 1.5f); yield return null; }
+        }
 
         IEnumerator RunCues(StoryBeat beat)
         {

@@ -104,6 +104,9 @@ namespace ChildPOV
         [Header("Dialogue")]
         public List<DialogueLine> lines = new List<DialogueLine>();
 
+        [Tooltip("Keyboard view only: the camera turns to look at this during the beat (e.g. the box being put down). Headset players look where they like.")]
+        public Transform desktopLookAt;
+
         [Header("Moving on")]
         public AdvanceWhen advanceWhen = AdvanceWhen.AfterEverythingPlays;
         [Tooltip("If on, the player has to do the action first, then the dialogue plays (e.g. look down, then 'Daddy, tie...').")]
@@ -112,9 +115,10 @@ namespace ChildPOV
         public XRBaseInteractable grabTarget;
         [Tooltip("For 'Player Interacts': the thing they must use (look at it and press E, or point and pull the trigger in VR).")]
         public StoryInteractable interactTarget;
-        [Tooltip("For 'Player Interacts': shown at the top of the view if they haven't found it after Hint After Seconds.")]
+        [Tooltip("For 'Player Interacts': shown at the top of the view until they find it (after Hint After Seconds).")]
         public string interactHint;
-        public float hintAfterSeconds = 6f;
+        [Tooltip("0 = the hint shows straight away.")]
+        public float hintAfterSeconds = 0f;
         [Range(0.3f, 1f)] public float lookDownThreshold = 0.65f;
         public float lookDownHoldSeconds = 1.2f;
         public Transform reachPoint;
