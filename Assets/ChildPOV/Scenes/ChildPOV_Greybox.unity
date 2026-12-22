@@ -19675,12 +19675,12 @@ MonoBehaviour:
       m_Name: Head Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: c5c79e92-3d84-4b06-ad6a-5b869cc11a6c
+      m_Id: 9a71e6af-fd47-4ef5-afd4-25bab8e56018
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: aa396300-61af-4f6e-bd4f-182083ae0c08
+        m_Id: f0dfc998-aa9c-4743-806c-d0b1ddcba56d
         m_Path: <XRHMD>/centerEyePosition
         m_Interactions: 
         m_Processors: 
@@ -19695,12 +19695,12 @@ MonoBehaviour:
       m_Name: Head Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: f9d7cc1b-2344-4ee3-b1ee-4b51b305d5c6
+      m_Id: 8a8b4d3c-c746-4099-9b8d-dd14718d367d
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: cb1599d9-788d-448e-ba3b-ad5ffc45ed62
+        m_Id: 2a9a7cc2-d27b-4c28-b514-bf06cec37303
         m_Path: <XRHMD>/centerEyeRotation
         m_Interactions: 
         m_Processors: 
@@ -19715,7 +19715,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: 81be7b72-b8dd-405f-a062-35098bffcda5
+      m_Id: 0b5e55d6-50c0-4f9c-9657-90f6db94de49
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -19725,7 +19725,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 6bf3c87c-8caa-4a5b-83a6-53410015c27a
+    m_Id: 1b05174c-2985-4ccf-bb96-c46b4563d228
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19734,7 +19734,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 53b62cc4-dcfc-41a8-b682-929021f0f3b7
+    m_Id: 6f9086c6-1240-4bcb-8300-3dee00e31540
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19760,12 +19760,12 @@ MonoBehaviour:
       m_Name: Left Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: c1dc1180-8c0f-4ca2-8359-46103c7f5625
+      m_Id: f0c9ce4f-a14b-45a6-8153-18d335eff282
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: b2bf9eb5-f581-4fea-a377-6046f05d5c3c
+        m_Id: a02a66c3-1829-4dfa-b4bf-f4d07c1bab1c
         m_Path: <XRController>{LeftHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -19780,12 +19780,12 @@ MonoBehaviour:
       m_Name: Left Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 189d9fb7-ca83-4fd8-809c-aa3080961bff
+      m_Id: e27ba561-debb-42cb-89e7-a91417b8fde8
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 23d6b05c-2659-492e-8b37-876a877b35cc
+        m_Id: fed85693-ad24-47b4-b395-6992c28c1f9b
         m_Path: <XRController>{LeftHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -19800,7 +19800,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: 27fdfd52-1fda-49db-be81-2f8600eda1e7
+      m_Id: e8de6b69-1b88-431a-8c5a-950e042b1807
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -19810,7 +19810,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 9d1ca392-abfb-42e8-bba5-ea0d56d5f8bb
+    m_Id: 6bdfc8d7-2762-467a-9fe6-df7216c36251
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19819,7 +19819,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 01b1c88b-ee95-4dbc-9dd8-bebae8692a98
+    m_Id: 4c15cad8-a9c9-447d-b0c0-ba3b9de08195
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19845,12 +19845,12 @@ MonoBehaviour:
       m_Name: Right Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: b096124e-e840-4e99-9f95-1bb66eb63e93
+      m_Id: 92abfb10-3510-413b-86a5-e106deb8ecf2
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 6ea4d8b5-9a52-4457-b648-db7af5412f9c
+        m_Id: 9955374c-c37a-4f78-90ef-f76bf676c536
         m_Path: <XRController>{RightHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -19865,12 +19865,12 @@ MonoBehaviour:
       m_Name: Right Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 7b8171ee-260c-44b6-9ce4-7a4613b581e1
+      m_Id: 5180ebbe-1355-44cb-91b0-76bb29bee7fb
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 536d9df6-e2dd-4622-8a0c-abb57b561579
+        m_Id: b5cee27d-a8af-4547-a733-832172db701d
         m_Path: <XRController>{RightHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -19885,7 +19885,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: 82214a88-6710-431a-a0d5-7996befbddf7
+      m_Id: 085c512f-5cf1-464c-a565-0c9d7a350431
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -19895,7 +19895,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: fd4de22e-a9eb-4927-9244-113275086d94
+    m_Id: 84e9cd06-5387-4760-bd6a-1feada1e60bd
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19904,7 +19904,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 2889dd43-7d3e-406c-8740-81ef01d2bf82
+    m_Id: 894fb606-6c93-4f53-b2bc-5423461f7c6d
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -20740,6 +20740,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Hair (dark, memory)
       objectReference: {fileID: 0}
+    - target: {fileID: 3980115917439720076, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: 
@@ -21166,6 +21170,26 @@ MonoBehaviour:
     onCueDone:
       m_PersistentCalls:
         m_Calls: []
+  - actor: {fileID: 100851}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: Angry
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100857}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: Angry
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
   - actor: {fileID: 100857}
     action: 3
     target: {fileID: 0}
@@ -21267,6 +21291,18 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 100526}
+        m_TargetAssemblyTypeName: ChildPOV.SwingDoor, ChildPOV.Runtime
+        m_MethodName: Open
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 100618}
         m_TargetAssemblyTypeName: ChildPOV.SwingDoor, ChildPOV.Runtime
@@ -21389,6 +21425,26 @@ MonoBehaviour:
   - actor: {fileID: 100851}
     action: 3
     target: {fileID: 0}
+    animTrigger: Angry
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100857}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: Angry
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100851}
+    action: 3
+    target: {fileID: 0}
     animTrigger: Push
     delay: 0.3
     speed: 0
@@ -21432,8 +21488,8 @@ MonoBehaviour:
     action: 1
     target: {fileID: 100903}
     animTrigger: Stomp
-    delay: 0.9
-    speed: 1.9
+    delay: 0.7
+    speed: 2.4
     waitUntilDone: 1
     onCueDone:
       m_PersistentCalls:
@@ -21443,7 +21499,7 @@ MonoBehaviour:
     target: {fileID: 100905}
     animTrigger: 
     delay: 0
-    speed: 1.9
+    speed: 2.4
     waitUntilDone: 1
     onCueDone:
       m_PersistentCalls:
@@ -21453,39 +21509,17 @@ MonoBehaviour:
     target: {fileID: 100907}
     animTrigger: 
     delay: 0
-    speed: 1.9
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 100526}
-          m_TargetAssemblyTypeName: ChildPOV.SwingDoor, ChildPOV.Runtime
-          m_MethodName: Open
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-  - actor: {fileID: 100857}
-    action: 1
-    target: {fileID: 100909}
-    animTrigger: 
-    delay: 0.4
-    speed: 1.9
+    speed: 2.4
     waitUntilDone: 1
     onCueDone:
       m_PersistentCalls:
         m_Calls: []
   - actor: {fileID: 100857}
-    action: 5
-    target: {fileID: 0}
+    action: 1
+    target: {fileID: 100909}
     animTrigger: 
     delay: 0
-    speed: 0
+    speed: 2.2
     waitUntilDone: 1
     onCueDone:
       m_PersistentCalls:
@@ -21502,6 +21536,16 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+  - actor: {fileID: 100857}
+    action: 5
+    target: {fileID: 0}
+    animTrigger: 
+    delay: 0.6
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
   lines:
   - speaker: 2
     text: "I CAN'T STAND YOU!"
@@ -21524,7 +21568,19 @@ MonoBehaviour:
   fallbackTimeout: 30
   onBeatStart:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 100526}
+        m_TargetAssemblyTypeName: ChildPOV.SwingDoor, ChildPOV.Runtime
+        m_MethodName: Open
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []

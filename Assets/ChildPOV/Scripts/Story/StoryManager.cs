@@ -318,10 +318,13 @@ namespace ChildPOV
                     duration = line.clip.length;
                 }
                 if (line.rumble) Haptics.Pulse(HandSide.Both, 0.9f, Mathf.Min(duration, 0.6f));
+                var speaker = ActorFor(line.speaker);
+                if (speaker) speaker.Speak(duration, IsShouting(line.text));
 
                 float t = 0, total = duration + line.holdAfter;
                 while (t < total && !_skip && !_skipLine) { t += Time.deltaTime; yield return null; }
                 if (_skipLine && src) src.Stop();
+                if (speaker) speaker.StopSpeaking();
                 _skipLine = false;
                 if (subtitles) subtitles.Hide();
             }
@@ -381,6 +384,23 @@ namespace ChildPOV
             }
             if (beat.playerMove == PlayerMove.GlideAlongPath && beat.glidePath.Count > 0)
                 player.TeleportTo(beat.glidePath[beat.glidePath.Count - 1]);
+        }
+
+        StoryActor ActorFor(Speaker who)
+        {
+            if (who != Speaker.Daddy && who != Speaker.Mommy) return null;
+            foreach (var a in actors) if (a && a.who == who && a.isActiveAndEnabled) return a;
+            return null;
+        }
+
+        /// <summary>Shouting = an exclamation mark, or mostly capital letters.</summary>
+        static bool IsShouting(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return false;
+            if (text.Contains("!")) return true;
+            int upper = 0, letters = 0;
+            foreach (char c in text) if (char.IsLetter(c)) { letters++; if (char.IsUpper(c)) upper++; }
+            return letters > 0 && upper > letters * 0.6f;
         }
 
         AudioSource VoiceFor(Speaker who)

@@ -113,6 +113,14 @@ namespace ChildPOV
             }
         }
 
+        /// <summary>Mouth (and, when angry or shouting, arms) move for this long.</summary>
+        public void Speak(float seconds, bool shouting)
+        {
+            if (codeGestures && _gestures) _gestures.Talk(seconds, shouting);
+        }
+
+        public void StopSpeaking() { if (_gestures) _gestures.StopTalking(); }
+
         public void Trigger(string trigger)
         {
             if (string.IsNullOrEmpty(trigger)) return;

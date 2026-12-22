@@ -7,7 +7,7 @@ namespace ChildPOV
     /// <summary>
     /// Something the player can use: look at it (keyboard) or point at it (VR) and press E / the trigger.
     /// Needs a collider. A beat set to "Player Interacts" waits until this has been used.
-    /// While it can be used, a small bobbing "!" marker floats above it; when targeted it lights up.
+    /// While it can be used it glows softly (brighter when looked at) and a small bobbing "!" marker floats above it.
     /// </summary>
     public class StoryInteractable : MonoBehaviour
     {
@@ -24,6 +24,8 @@ namespace ChildPOV
         public bool showMarker = true;
         public float markerHeight = 0.3f;
         public Color highlightColor = new Color(1f, 0.85f, 0.35f);
+        [Tooltip("Soft glow around the object while it can be used (stronger when looked at).")]
+        public Color glowColor = new Color(1f, 0.93f, 0.6f);
         public UnityEvent onInteract = new UnityEvent();
 
         public bool WasUsed { get; private set; }
@@ -41,6 +43,7 @@ namespace ChildPOV
         {
             _renderers = GetComponentsInChildren<Renderer>();
             _mpb = new MaterialPropertyBlock();
+            BuildGlow();
             if (showMarker) BuildMarker();
         }
 
@@ -56,24 +59,60 @@ namespace ChildPOV
             onInteract.Invoke();
         }
 
-        public void SetHighlighted(bool on)
+        public void SetHighlighted(bool on) => _highlighted = on;
+
+        // ---------- glow: soft see-through shells around each part, pulsing ----------
+        static Material _glowMat;
+        readonly System.Collections.Generic.List<Renderer> _glow = new System.Collections.Generic.List<Renderer>();
+
+        void BuildGlow()
         {
-            _highlighted = on;
+            if (_glowMat == null)
+            {
+                _glowMat = new Material(Graphic.defaultGraphicMaterial) { name = "Interact Glow" };
+                _glowMat.renderQueue = 3100;
+            }
             foreach (var r in _renderers)
             {
-                if (r == null || (_marker && r.transform.IsChildOf(_marker))) continue;
-                if (!on) { r.SetPropertyBlock(null); continue; }
-                var baseCol = r.sharedMaterial && r.sharedMaterial.HasProperty("_Color") ? r.sharedMaterial.color : Color.white;
-                r.GetPropertyBlock(_mpb);
-                _mpb.SetColor("_Color", Color.Lerp(baseCol, highlightColor, 0.45f) * 1.15f);
-                r.SetPropertyBlock(_mpb);
+                if (r == null || !r.TryGetComponent<MeshFilter>(out var mf) || mf.sharedMesh == null) continue;
+                foreach (float pad in new[] { 0.012f, 0.03f })
+                {
+                    var shell = new GameObject("Glow", typeof(MeshFilter), typeof(MeshRenderer));
+                    shell.transform.SetParent(r.transform, false);
+                    Vector3 ls = r.transform.lossyScale;
+                    shell.transform.localScale = new Vector3(1 + pad * 2 / Mathf.Max(ls.x, 1e-3f), 1 + pad * 2 / Mathf.Max(ls.y, 1e-3f), 1 + pad * 2 / Mathf.Max(ls.z, 1e-3f));
+                    shell.GetComponent<MeshFilter>().sharedMesh = mf.sharedMesh;
+                    var gr = shell.GetComponent<MeshRenderer>();
+                    gr.sharedMaterial = _glowMat;
+                    gr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    gr.receiveShadows = false;
+                    _glow.Add(gr);
+                }
+            }
+        }
+
+        void UpdateGlow(bool show)
+        {
+            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * 4f);
+            float a = show ? (_highlighted ? 0.28f + 0.12f * pulse : 0.1f + 0.1f * pulse) : 0f;
+            for (int i = 0; i < _glow.Count; i++)
+            {
+                var gr = _glow[i];
+                if (gr == null) continue;
+                gr.enabled = a > 0.001f;
+                if (!gr.enabled) continue;
+                gr.GetPropertyBlock(_mpb);
+                _mpb.SetColor("_Color", new Color(glowColor.r, glowColor.g, glowColor.b, a * (i % 2 == 0 ? 1f : 0.55f)));
+                gr.SetPropertyBlock(_mpb);
             }
         }
 
         void LateUpdate()
         {
-            if (_marker == null) return;
+            if (_cam == null) _cam = Camera.main;
             bool show = CanUse && !IsHeld();
+            UpdateGlow(show);
+            if (_marker == null) return;
             if (_marker.gameObject.activeSelf != show) _marker.gameObject.SetActive(show);
             if (!show) return;
             if (_cam == null) _cam = Camera.main;

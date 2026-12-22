@@ -19,6 +19,7 @@ namespace ChildPOV
             {
                 _mat = new Material(Graphic.defaultGraphicMaterial) { name = "UI (always on top)" };
                 _mat.SetInt("unity_GUIZTestMode", (int)CompareFunction.Always);
+                _mat.renderQueue = 4000;   // after everything else in the scene, including the characters
             }
             var canvas = root.GetComponentInParent<Canvas>();
             var scope = canvas ? canvas.transform : root.transform;
