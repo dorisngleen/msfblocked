@@ -73,7 +73,7 @@ namespace ChildPOV
             bool any = false; var b = new Bounds();
             foreach (var r in _renderers)
             {
-                if (r == null || r is ParticleSystemRenderer) continue;
+                if (r == null) continue;
                 if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
             }
             if (!any) return;

@@ -108,7 +108,7 @@ namespace ChildPOV
             // ---- the headset was taken off ----
             bool present = true;
             var hmd = InputDevices.GetDeviceAtXRNode(XRNode.Head);
-            if (hmd.isValid && hmd.TryGetFeatureValue(CommonUsages.userPresence, out bool p)) present = p;
+            if (hmd.isValid && hmd.TryGetFeatureValue(UnityEngine.XR.CommonUsages.userPresence, out bool p)) present = p;
             _off = present ? 0f : _off + Time.deltaTime;
 
             // ---- nobody is moving it at all ----
