@@ -31,7 +31,7 @@ namespace ChildPOV
         public float maxReach = 0.75f;
 
         // Where Daddy's wrist is in the grip mesh's space (the grip mesh is modelled round the child's fist).
-        static readonly Vector3 GripWrist = new Vector3(-0.099f, -0.06f, 0.026f);
+        static readonly Vector3 GripWrist = new Vector3(0f, -0.0172f, 0.0774f);   // his wrist carries on past the child's knuckles, towards his arm
 
         Hand _r, _l;
         Transform _armR, _armL, _grip, _reachFor;
@@ -115,13 +115,9 @@ namespace ChildPOV
 
             var dadHand = _puller.HoldingHand;
             Vector3 wrist = dadHand ? dadHand.position : _puller.HoldingHandPosition;
-            Vector3 palm0 = _puller.HoldingPalmPosition;
-            Vector3 d = palm0 - shoulder; d = d.sqrMagnitude > 1e-4f ? d.normalized : flatFwd;
-            Quaternion r0 = Quaternion.LookRotation(d, Vector3.up);
-            // turn the joined hands round the arm so the grip's wrist meets Daddy's wrist
-            Vector3 w = Vector3.ProjectOnPlane(r0 * (GripWrist * handScale), d);
-            Vector3 t = Vector3.ProjectOnPlane(wrist - palm0, d);
-            Quaternion rot = (w.sqrMagnitude > 1e-6f && t.sqrMagnitude > 1e-6f ? Quaternion.AngleAxis(Vector3.SignedAngle(w, t, d), d) : Quaternion.identity) * r0;
+            // The child's arm points at Daddy's wrist, palm turned in (thumb up). His hand comes back the other way and closes round it.
+            Vector3 d = wrist - shoulder; d = d.sqrMagnitude > 1e-4f ? d.normalized : flatFwd;
+            Quaternion rot = Quaternion.LookRotation(d, flatRight);
             Vector3 handPos = wrist - rot * (GripWrist * handScale);
 
             _r.Pose("hold");
