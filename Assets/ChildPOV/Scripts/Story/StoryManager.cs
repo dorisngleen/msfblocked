@@ -292,7 +292,8 @@ namespace ChildPOV
             while (running.Contains("cues") && !_skip)
             {
                 Vector3 head = player.head.position; head.y = 0;
-                Vector3 to = who.position - head; to.y = 0;
+                Vector3 side = who.position - who.right * 0.4f;   // walk at Daddy's left side, a little behind
+                Vector3 to = side - head; to.y = 0;
                 float slack = to.magnitude - beat.pullDistance;
                 if (slack > 0.01f)
                 {

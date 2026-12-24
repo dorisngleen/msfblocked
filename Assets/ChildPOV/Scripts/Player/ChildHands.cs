@@ -30,7 +30,7 @@ namespace ChildPOV
         [Tooltip("Not used any more. Kept so older scenes still load.")]
         public float maxReach = 0.75f;
 
-        // Where Daddy's wrist is in the grip mesh's space (the grip mesh is modelled round the child's fist).
+        // Not used any more (Daddy's own hand now closes round the child's).
         static readonly Vector3 GripWrist = new Vector3(0f, -0.0172f, 0.0774f);   // his wrist carries on past the child's knuckles, towards his arm
 
         Hand _r, _l;
@@ -73,9 +73,8 @@ namespace ChildPOV
         public void Pull(StoryActor by)
         {
             _puller = by;
-            _grip.gameObject.SetActive(true);
             var g = by ? by.Gestures : null;
-            if (g) { g.holdTarget = _reachFor; g.hideHoldingHand = true; }
+            if (g) { g.holdTarget = _reachFor; g.hideHoldingHand = false; }   // his own hand closes round the child's
         }
 
         public void Release()
@@ -107,25 +106,19 @@ namespace ChildPOV
                 return;
             }
 
-            // ---- held by Daddy ----
+            // ---- held by Daddy: the child walks at his left side, his arm hangs back, hands joined by his hip ----
             Vector3 shoulder = head.position - Vector3.up * 0.25f + flatRight * 0.2f;
-            Vector3 dadSide = _puller.transform.position + Vector3.up * 0.85f;
-            Vector3 toDad = dadSide - shoulder;
-            _reachFor.position = shoulder + (toDad.sqrMagnitude > 1e-4f ? toDad.normalized : flatFwd) * 0.38f;   // Daddy's arm reaches here
-
-            var dadHand = _puller.HoldingHand;
-            Vector3 wrist = dadHand ? dadHand.position : _puller.HoldingHandPosition;
-            // The child's arm points at Daddy's wrist, palm turned in (thumb up). His hand comes back the other way and closes round it.
-            Vector3 d = wrist - shoulder; d = d.sqrMagnitude > 1e-4f ? d.normalized : flatFwd;
-            Quaternion rot = Quaternion.LookRotation(d, flatRight);
-            Vector3 handPos = wrist - rot * (GripWrist * handScale);
+            var dad = _puller.transform;
+            _reachFor.position = dad.position + Vector3.up * 0.78f - dad.right * 0.27f - dad.forward * 0.2f;   // Daddy's arm reaches here
+            Vector3 palm = _puller.HoldingPalmPosition;
+            Vector3 d = palm - shoulder; d = d.sqrMagnitude > 1e-4f ? d.normalized : flatFwd;
+            Quaternion rot = Quaternion.LookRotation(d, flatRight);   // palm turned in, thumb up
+            Vector3 handPos = palm - rot * (new Vector3(0f, -0.01f, 0.035f) * handScale);
 
             _r.Pose("hold");
             _r.root.SetParent(transform, true);
             _r.root.SetPositionAndRotation(handPos, rot);
             _r.root.localScale = Vector3.one * handScale;
-            _grip.SetPositionAndRotation(handPos, rot);
-            _grip.localScale = Vector3.one * handScale;
             Stretch(_armR, shoulder, handPos - rot * new Vector3(0, 0, 0.03f * handScale));
         }
 

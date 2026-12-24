@@ -179,7 +179,7 @@ namespace ChildPOV
                 }
             }
 
-            // ---- holding the child's hand ----
+            // ---- holding the child's hand: arm hangs back towards the child, his own hand closes round theirs ----
             UpdateHiddenHand(hideHoldingHand && holdTarget && _holdWeight > 0.3f);
             if (_holdWeight > 0f && holdTarget)
             {
@@ -189,6 +189,8 @@ namespace ChildPOV
                     Vector3 to = (holdTarget.position - shoulder.position).normalized;
                     Aim(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, to, _holdWeight);
                     Aim(HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, to, _holdWeight);
+                    Aim(HumanBodyBones.LeftHand, HumanBodyBones.LeftMiddleProximal, to, _holdWeight);
+                    CloseHand(_holdWeight);
                 }
             }
 
@@ -250,6 +252,43 @@ namespace ChildPOV
             _hasSpeed = 0;
             foreach (var p in animator.parameters) if (p.name == "Speed") _hasSpeed = 1;
             return _hasSpeed == 1;
+        }
+
+        [Tooltip("How far the fingers close round the child's hand while holding it (degrees).")]
+        public float holdCurl = 70f;
+
+        static readonly HumanBodyBones[] LeftFingers =
+        {
+            HumanBodyBones.LeftIndexProximal, HumanBodyBones.LeftIndexIntermediate, HumanBodyBones.LeftIndexDistal,
+            HumanBodyBones.LeftMiddleProximal, HumanBodyBones.LeftMiddleIntermediate, HumanBodyBones.LeftMiddleDistal,
+            HumanBodyBones.LeftRingProximal, HumanBodyBones.LeftRingIntermediate, HumanBodyBones.LeftRingDistal,
+            HumanBodyBones.LeftLittleProximal, HumanBodyBones.LeftLittleIntermediate, HumanBodyBones.LeftLittleDistal,
+        };
+
+        /// <summary>Turns the left hand thumb-up and curls its fingers into a loose fist (round the child's hand).</summary>
+        void CloseHand(float w)
+        {
+            var hand = animator.GetBoneTransform(HumanBodyBones.LeftHand);
+            var mid = animator.GetBoneTransform(HumanBodyBones.LeftMiddleProximal);
+            var index = animator.GetBoneTransform(HumanBodyBones.LeftIndexProximal);
+            var little = animator.GetBoneTransform(HumanBodyBones.LeftLittleProximal);
+            if (hand == null || mid == null || index == null || little == null) return;
+            Vector3 along = (mid.position - hand.position).normalized;
+            Vector3 across = Vector3.ProjectOnPlane(index.position - little.position, along);
+            Vector3 want = Vector3.ProjectOnPlane(Vector3.up, along);
+            if (across.sqrMagnitude > 1e-8f && want.sqrMagnitude > 1e-8f)
+                hand.rotation = Quaternion.AngleAxis(Vector3.SignedAngle(across, want, along) * w, along) * hand.rotation;
+            Vector3 axis = (index.position - little.position).normalized;
+            for (int i = 0; i < LeftFingers.Length; i++)
+            {
+                var b = animator.GetBoneTransform(LeftFingers[i]);
+                if (b) b.rotation = Quaternion.AngleAxis(-holdCurl * w * (i % 3 == 0 ? 0.8f : 1f), axis) * b.rotation;
+            }
+            foreach (var tb in new[] { HumanBodyBones.LeftThumbIntermediate, HumanBodyBones.LeftThumbDistal })
+            {
+                var b = animator.GetBoneTransform(tb);
+                if (b) b.rotation = Quaternion.AngleAxis(-30f * w, along) * b.rotation;
+            }
         }
 
         void Bend(HumanBodyBones bone, Vector3 axis, float degrees)

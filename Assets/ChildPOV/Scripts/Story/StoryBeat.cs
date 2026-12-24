@@ -22,6 +22,21 @@ namespace ChildPOV
         public float holdAfter = 0.5f;
         [Tooltip("Controller rumble while this line plays (e.g. 'Ouch! Pain!').")]
         public bool rumble = false;
+        [Tooltip("A thought inside the child's head: shown in italics with no panel, not said out loud.")]
+        public bool thought = false;
+        [Tooltip("How much this line hurts the child's heart (0 = not at all, 0.1 = a crack's worth, 1 = breaks it).")]
+        [Range(0f, 1f)] public float hurt = 0f;
+    }
+
+    [Serializable]
+    public class ChoiceOption
+    {
+        [Tooltip("Written on the card, e.g. 'Keep watching'.")]
+        public string label;
+        [Tooltip("Remembered as the answer, e.g. 'watch'. Beats with Only If Choice = 'fight=watch' then play.")]
+        public string value;
+        [Tooltip("How much picking this hurts the heart.")]
+        [Range(0f, 1f)] public float hurt = 0f;
     }
 
     public enum CueAction { SnapTo, WalkTo, FacePlayer, AnimTrigger, Show, Hide, Shove }
@@ -97,6 +112,32 @@ namespace ChildPOV
         [Range(0, 1)] public float tugStrength = 0.6f;
         [Tooltip("Optional ambience / sound effect started with this beat.")]
         public AudioClip beatSound;
+
+        [Tooltip("Fade through white instead of black when this beat starts (going into or out of the memory). Sound fades too.")]
+        public bool whiteFlash = false;
+        [Tooltip("Text shown on the white screen, e.g. '2013, I was little'. Only with White Flash.")]
+        public string flashCard;
+        [Tooltip("Darken the view (0 = normal, 0.6 = a dark room).")]
+        [Range(0f, 1f)] public float darkness = 0f;
+        [Tooltip("Mommy and Daddy's voices sound muffled, as if through a wall. Subtitles say so too.")]
+        public bool muffleVoices = false;
+        [Tooltip("Show the child's heart in the corner of the view during this beat.")]
+        public bool showHeart = false;
+        [Tooltip("Set the heart to this at the start of the beat (0 = whole). -1 = keep it as it is.")]
+        public float heartAtStart = -1f;
+
+        [Header("Branches")]
+        [Tooltip("Only play this beat if an earlier choice was this, e.g. 'fight=hide'. Empty = always plays.")]
+        public string onlyIfChoice;
+        [Tooltip("Name of the choice asked at the end of this beat, e.g. 'fight'. Empty = no choice.")]
+        public string choiceKey;
+        public List<ChoiceOption> choices = new List<ChoiceOption>();
+        [Tooltip("If the player doesn't pick within this many seconds, the first option is picked for them (the child freezes).")]
+        public float choiceSeconds = 8f;
+
+        [Header("Empathy guide")]
+        [Tooltip("When this beat ends, a bell appears and the story waits until the player taps it and reads this. Empty = no guide.")]
+        [TextArea(3, 6)] public string empathyGuide;
 
         [Header("Characters")]
         public List<ActorCue> actorCues = new List<ActorCue>();
