@@ -23,6 +23,10 @@ namespace ChildPOV
         public AudioSource childVoice;
         [Tooltip("Plays each beat's Beat Sound.")]
         public AudioSource sfx;
+        [Tooltip("The memory look and dark rooms (on the camera). Found by itself if empty.")]
+        public ViewEffects view;
+        [Tooltip("The child's crayon heart (on the camera). Found by itself if empty.")]
+        public HeartMeter heart;
 
         [Header("Flow")]
         public bool playOnStart = true;
@@ -43,6 +47,24 @@ namespace ChildPOV
         public StoryBeat Current => CurrentIndex >= 0 && CurrentIndex < Beats.Count ? Beats[CurrentIndex] : null;
 
         bool _skip, _skipLine;
+        readonly Dictionary<string, string> _choices = new Dictionary<string, string>();
+        ChoiceCards _choiceCards;
+        EmpathyBell _bell;
+
+        /// <summary>What the player chose for a choice key (e.g. "fight"), or null.</summary>
+        public string Choice(string key) => key != null && _choices.TryGetValue(key, out var v) ? v : null;
+
+        bool Allowed(StoryBeat beat)
+        {
+            if (string.IsNullOrEmpty(beat.onlyIfChoice)) return true;
+            int eq = beat.onlyIfChoice.IndexOf('=');
+            if (eq < 0) return true;
+            string key = beat.onlyIfChoice.Substring(0, eq).Trim(), want = beat.onlyIfChoice.Substring(eq + 1).Trim();
+            string got = Choice(key);
+            // nothing chosen yet (e.g. jumping straight here to test): follow the first option of whichever beat asks
+            if (got == null) foreach (var b in Beats) if (b.choiceKey == key && b.choices.Count > 0) { got = b.choices[0].value; break; }
+            return got == want;
+        }
         PlayerMovement _movement;
         PlayerInteractor _interactor;
         ChildHands _hands;
@@ -60,6 +82,13 @@ namespace ChildPOV
             GetComponentsInChildren(true, Beats);
             if (childVoice == null) { childVoice = gameObject.AddComponent<AudioSource>(); childVoice.spatialBlend = 0f; childVoice.playOnAwake = false; }
             if (sfx == null) { sfx = gameObject.AddComponent<AudioSource>(); sfx.spatialBlend = 0f; sfx.playOnAwake = false; }
+            _choiceCards = GetComponent<ChoiceCards>() ?? gameObject.AddComponent<ChoiceCards>();
+            _bell = GetComponent<EmpathyBell>() ?? gameObject.AddComponent<EmpathyBell>();
+            if (player && player.head)
+            {
+                if (view == null) view = player.head.GetComponent<ViewEffects>() ?? player.head.gameObject.AddComponent<ViewEffects>();
+                if (heart == null) heart = player.head.GetComponent<HeartMeter>() ?? player.head.gameObject.AddComponent<HeartMeter>();
+            }
             if (player) { _movement = player.GetComponent<PlayerMovement>(); _interactor = player.GetComponent<PlayerInteractor>(); _hands = player.GetComponent<ChildHands>(); }
             _interactables = FindObjectsByType<StoryInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             _nextLine = new InputAction("Next Line", InputActionType.Button);
@@ -87,6 +116,8 @@ namespace ChildPOV
             if (_run != null) StopCoroutine(_run);
             StopBeatRoutines();
             if (fader) fader.HideCard();
+            if (fromBeat <= 0) _choices.Clear();
+            AudioListener.volume = 1f;
             _run = StartCoroutine(RunFrom(Mathf.Clamp(fromBeat, 0, Mathf.Max(0, Beats.Count - 1))));
         }
 
@@ -127,6 +158,7 @@ namespace ChildPOV
         {
             for (int i = index; i < Beats.Count; i++)
             {
+                if (i != index && !Allowed(Beats[i])) continue;   // a branch the player didn't choose
                 CurrentIndex = i;
                 yield return RunBeat(Beats[i], i == index);
                 if (pauseBetweenBeats > 0) yield return new WaitForSeconds(pauseBetweenBeats);
@@ -148,8 +180,27 @@ namespace ChildPOV
             bool teleport = beat.playerMove == PlayerMove.TeleportWithFade || beat.playerMove == PlayerMove.TeleportInstant
                             || (glide && beat.fadeToAnchorFirst);
             bool needsFade = first || beat.playerMove == PlayerMove.TeleportWithFade || (glide && beat.fadeToAnchorFirst);
+            // Coming from a branch somewhere else (e.g. hiding in the bedroom): fade and move to where this beat starts.
+            if (!first && !teleport && beat.playerAnchor && player && player.head)
+            {
+                Vector3 off = player.head.position - beat.playerAnchor.position; off.y = 0;
+                if (off.magnitude > 1.5f) { teleport = true; needsFade = true; }
+            }
             float fs = beat.fadeSecondsOverride > 0 ? beat.fadeSecondsOverride : fadeSeconds;
-            if (needsFade && fader && !_black) yield return fader.FadeOut(first ? 0f : fs);
+            bool white = beat.whiteFlash && needsFade && !first;
+            if (white && fader && !_black)
+            {
+                StartCoroutine(SoundDip(0.15f, fs));
+                yield return fader.FadeTo(Color.white, fs);
+                if (!string.IsNullOrEmpty(beat.flashCard))
+                {
+                    fader.ShowMemoryCard(beat.flashCard);
+                    float ct = 0; while (ct < 2.8f && !_skip) { ct += Time.deltaTime; yield return null; }
+                    fader.HideCard();
+                    yield return new WaitForSeconds(0.3f);
+                }
+            }
+            else if (needsFade && fader && !_black) yield return fader.FadeOut(first ? 0f : fs);
             if (needsFade) _black = true;
             if (teleport && beat.playerAnchor) player.TeleportTo(beat.playerAnchor);
             else if (first)
@@ -164,7 +215,18 @@ namespace ChildPOV
             if (_defaultEye < 0 && player) _defaultEye = player.childEyeHeight;
             if (player) player.SetEyeHeight(beat.eyeHeight > 0 ? beat.eyeHeight : _defaultEye, _black ? 0f : 0.9f);   // kneel / stand up smoothly
 
-            if (_flashbackState != beat.flashback) { _flashbackState = beat.flashback; onFlashback.Invoke(beat.flashback); }
+            if (_flashbackState != beat.flashback)
+            {
+                _flashbackState = beat.flashback; onFlashback.Invoke(beat.flashback);
+                if (view) view.SetMemory(beat.flashback, _black);
+            }
+            if (view) view.SetDarkness(beat.darkness, _black);
+            if (heart)
+            {
+                if (beat.heartAtStart >= 0f) heart.ResetHeart(beat.heartAtStart);
+                heart.Show(beat.showHeart);
+            }
+            SetMuffled(beat.muffleVoices);
             if (_movement)
             {
                 _movement.canWalk = beat.allowWalking && !glide;
@@ -197,9 +259,11 @@ namespace ChildPOV
             }
             else if (_black && !beat.stayBlack && fader)
             {
-                yield return fader.FadeIn(fadeSeconds);
+                if (white) StartCoroutine(SoundDip(1f, fadeSeconds * 2f));
+                yield return fader.FadeIn(white ? fadeSeconds * 2f : fadeSeconds);
                 _black = false;
             }
+            if (!white && AudioListener.volume < 1f) AudioListener.volume = 1f;
 
             // 2. Run characters, player movement and rumble side by side.
             var running = new HashSet<string>();
@@ -221,6 +285,26 @@ namespace ChildPOV
             }
 
             while (running.Count > 0 && !_skip) yield return null;
+
+            // 4. A choice at the end of the beat (cards in front of the player).
+            if (beat.choices.Count > 0 && !string.IsNullOrEmpty(beat.choiceKey))
+            {
+                if (subtitles) subtitles.Hide();
+                int picked = 0;
+                if (!_skip) yield return _choiceCards.Ask(player, beat.choices, beat.choiceSeconds, i => picked = i, () => _skip);
+                var opt = beat.choices[Mathf.Clamp(picked, 0, beat.choices.Count - 1)];
+                _choices[beat.choiceKey] = opt.value;
+                if (heart) heart.Hurt(opt.hurt);
+                Debug.Log($"[Story] chose {beat.choiceKey}={opt.value}");
+            }
+
+            // 5. The empathy guide: a bell the player must tap before the story goes on.
+            if (!string.IsNullOrEmpty(beat.empathyGuide) && !_skip)
+            {
+                if (subtitles) subtitles.Hide();
+                yield return _bell.Run(player, _interactor, beat.empathyGuide, () => _skip);
+            }
+
             if (_skip) { StopBeatRoutines(); FinishInstantly(beat); }
             StopPull();
             _lookBeat = null;
@@ -325,7 +409,10 @@ namespace ChildPOV
                 if (_skip) yield break;
                 if (line.delayBefore > 0) yield return new WaitForSeconds(line.delayBefore);
                 bool hasText = !string.IsNullOrEmpty(line.text);
-                if (subtitles && hasText) subtitles.Show(line.speaker, line.text);
+                bool parent = line.speaker == Speaker.Daddy || line.speaker == Speaker.Mommy;
+                var who = line.thought ? null : ActorFor(line.speaker);
+                if (subtitles && hasText) subtitles.Show(line.speaker, line.text, who ? who.transform : null, line.thought, beat.muffleVoices && parent);
+                if (heart && line.hurt > 0f) heart.Hurt(line.hurt);
                 _skipLine = false;
                 AudioSource src = null;
 
@@ -337,7 +424,7 @@ namespace ChildPOV
                     duration = line.clip.length;
                 }
                 if (line.rumble) Haptics.Pulse(HandSide.Both, 0.9f, Mathf.Min(duration, 0.6f));
-                var speaker = ActorFor(line.speaker);
+                var speaker = line.thought ? null : ActorFor(line.speaker);
                 if (speaker) speaker.Speak(duration, IsShouting(line.text));
 
                 float t = 0, total = duration + line.holdAfter;
@@ -389,6 +476,26 @@ namespace ChildPOV
         }
 
         // ---------- helpers ----------
+
+        IEnumerator SoundDip(float to, float seconds)
+        {
+            float from = AudioListener.volume;
+            for (float t = 0; t < seconds; t += Time.deltaTime) { AudioListener.volume = Mathf.Lerp(from, to, t / seconds); yield return null; }
+            AudioListener.volume = to;
+        }
+
+        /// <summary>Mommy and Daddy's voices as if through a wall.</summary>
+        void SetMuffled(bool on)
+        {
+            foreach (var a in actors)
+            {
+                if (a == null || a.voice == null) continue;
+                var lp = a.voice.GetComponent<AudioLowPassFilter>();
+                if (lp == null) { if (!on) continue; lp = a.voice.gameObject.AddComponent<AudioLowPassFilter>(); }
+                lp.cutoffFrequency = 650f;
+                lp.enabled = on;
+            }
+        }
 
         void SnapActorsToFirstPositions(StoryBeat beat)
         {

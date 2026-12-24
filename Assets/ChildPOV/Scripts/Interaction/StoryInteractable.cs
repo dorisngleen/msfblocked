@@ -60,6 +60,8 @@ namespace ChildPOV
         }
 
         public void SetHighlighted(bool on) => _highlighted = on;
+        /// <summary>True while the player is pointing at it.</summary>
+        public bool Highlighted => _highlighted;
 
         // ---------- glow: soft see-through shells around each part, pulsing ----------
         static Material _glowMat;

@@ -21,7 +21,7 @@ This repo is a **working greybox**. The rooms are simple low-poly blocks, and Mo
 | Next subtitle line | **Space** or **Enter** | **A** button |
 | Testing only | **N** skip beat, **1-9** jump to a beat, **R** restart | |
 
-D is part of WASD walking, so "next" is on Space instead. The number keys jump to beats in order, so with beat 5b added: **6** = 5b (laces), **7** = dragged to the lift, **8** = lift, **9** = back in the present.
+D is part of WASD walking, so "next" is on Space instead. The number keys jump to the first nine beats in hierarchy order: **1** = present day, **2** = fight, **3** = 2b, **4** = 3 (push), **5** = 3b (hiding), **6** = 3c, **7** = 3d, **8** = 4 (pulled), **9** = 5 (shoes). For later beats, set **Start Beat** on the Story Manager (counting from 0).
 
 During the fight, Mommy storming out, being pulled along and the last scene the player can't walk, only look around. At the shoes and in the lift they can move a little inside a small circle around their spot. Each beat's **Allow Walking** and **Roam Radius** set this (0 = walk anywhere).
 
@@ -77,15 +77,33 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 | # | Beat | What the player does |
 |---|------|----------------------|
 | 1 | Present day, as a teenager (eyes at 1.5 m): packing in the emptied flat, the old shoes on a packing box, facing the kitchen. To your right, older grey-haired Daddy at the main door tells you to hurry | Pick up the old shoes (**E** / trigger) |
-| 2 | Memory (child height): the fight in the living room between the TV and the sofa, Daddy on the door side and Mommy on the window side, watched from the hallway holding the yellow plush | Watch (can look but not walk) |
-| 3 | Same spot, no fade: Daddy shoves Mommy, she stomps past him into the room through the open side door and slams it | Watch, controllers jolt at the push |
-| 4 | The plush drops. Daddy grabs your arm and pulls you to the main door | Pulled along, rumble |
-| 5 | Shoes at the main door, you ask Daddy to tie them | Use your shoes (**E** / trigger) |
-| 5b | Daddy steps outside and looks back in. You kneel and fumble at the laces with both hands and only tangle them. He tells you to hurry. Plays by itself | Watch |
-| 6 | Dragged down the corridor, a shoe slips off, you ask why they are fighting | Pulled along |
-| 7 | In the lift, Daddy says two lines | Listen |
-| 8 | Back in the emptied flat, a teenager again, holding the old shoes. You sigh and put them down. Plays by itself | Nothing, just watch |
+| 2 | The screen goes white: "2013, I was little". Memory (child height): the fight starts, watched from the hallway holding the yellow plush. Then two cards: **Keep watching** or **Hide in my room** | Pick a card (8 s, then you freeze and keep watching) |
+| 2b | *Keep watching:* the fight gets louder, they mention you | Watch |
+| 3 | *Keep watching:* Daddy shoves Mommy, she stomps out and slams the side door. Then the empathy bell | Watch, then tap the bell |
+| 3b | *Hide:* in your dark bedroom with the door shut, hugging the plush. The shouting comes through the wall, muffled. The door slams. Then the empathy bell | Listen, then tap the bell |
+| 3c | *Keep watching:* Daddy crouches with his head in his hands, sees you, wipes his face and stands | Watch |
+| 3d | *Hide:* you peek out of your door and see the same. Then the empathy bell (hiding) | Watch, then tap the bell |
+| 4 | The plush drops. Daddy takes your hand and pulls you to the main door (you walk at his left side) | Pulled along, rumble |
+| 5 | Shoes at the main door: "Daddy... help me tie?" | Use your shoes (**E** / trigger) |
+| 5b | Daddy steps outside. You kneel and fumble at the laces and only tangle them. He shouts at you to hurry. Then the empathy bell | Watch, then tap the bell |
+| 6 | Dragged down the corridor, a shoe slips off: "Daddy... you and Mummy angry at me?" | Pulled along |
+| 7 | In the lift, Daddy vents about Mommy. Then the empathy bell | Listen, then tap the bell |
+| 8 | Everything goes white, then you're back in the emptied flat as a teenager, holding the old shoes. You sigh and put them down | Nothing, just watch |
 | 9 | End cards | Read |
+
+**Branches:** a beat with **Only If Choice** (e.g. `fight=hide`) only plays if that was picked. A beat with a **Choice Key** and **Choices** shows the handwritten cards at its end; each choice has a label, a value and how much it hurts the heart. Jumping straight to a branch beat to test follows the first choice.
+
+**The child's heart:** the crayon heart low on the left (camera > **Heart Meter**) cracks as the fight goes on: each line has a **Hurt** amount (0.1 is about one crack), each choice too. It never heals by itself. It beats, faster the more it hurts, with a heartbeat sound and a pulse in the controllers. Beats with **Show Heart** show it; **Heart At Start** resets it (beat 2 sets it to whole).
+
+**Thoughts:** lines with **Thought** ticked are inside the child's head: yellow italics, no panel.
+
+**Subtitles:** a soft dark rounded panel with the speaker's name in their colour on top (Mummy coral, Daddy blue, Me yellow). If the speaker is out of view, a small arrow next to the name points to them. Names, colours and text size are on `Subtitle Canvas` > **Subtitle Display**. Fonts are Atkinson Hyperlegible (clear) and Patrick Hand (handwriting), both free (OFL), in `Resources/Fonts`.
+
+**Flashback look:** going into the memory, the sound fades and the screen goes white with a beat's **Flash Card** text (handwritten), then the memory is warm and faded with soft hazy edges and a slight echo (camera > **View Effects**; tune Memory Tint, Memory Edges, Memory Haze). Coming back (beat 8) also goes through white. **Darkness** on a beat darkens the view (the bedroom), **Muffle Voices** makes Mommy and Daddy sound like they're through a wall.
+
+**Empathy guide:** a beat's **Empathy Guide** text makes a golden bell appear near the middle of the view when the beat ends. The story waits until it's tapped (point and pull the trigger, or look and press E); after 5 seconds a prompt says to tap it. The card shows the words, and **Continue** appears after 3 seconds. Bell settings are on the **Story** object > **Empathy Bell** (added when you press Play).
+
+**Daddy crouching:** the cues **Despair** (crouch, head in his hands, shoulders shaking), **Stand** and **WipeFace** are animator triggers that the code poses by itself, like Angry and Shout.
 
 **Layout:** the main door (to the corridor and lift) is on the west wall between the living room and the kitchen. The side door on the east end of the hallway is the one Mommy storms out of.
 

@@ -30,6 +30,7 @@ namespace ChildPOV
         float _stompUntil;
         float _holdWeight, _angryWeight, _talkWeight, _stompWeight;
         bool _angry;
+        bool _despair; float _despairWeight;
         float _talkUntil; bool _shouting;
         float _switchAt; int _arms;   // 0 = right hand, 1 = left hand, 2 = both
         float _seed;
@@ -70,7 +71,7 @@ namespace ChildPOV
         void OnDisable()
         {
             UpdateHiddenHand(false);
-            _angry = false; _gesture = null; _talkUntil = 0; _stompUntil = 0;
+            _angry = false; _gesture = null; _talkUntil = 0; _stompUntil = 0; _despair = false; _despairWeight = 0;
             _angryWeight = _talkWeight = _stompWeight = 0;
             if (animator) animator.speed = 1f;
         }
@@ -81,6 +82,9 @@ namespace ChildPOV
             switch (gesture)
             {
                 case "Angry": _angry = true; return true;
+                case "Despair": _despair = true; _angry = false; return true;
+                case "Stand": _despair = false; return true;
+                case "WipeFace": _length = 1.8f; break;
                 case "Calm": _angry = false; return true;
                 case "Stomp": _stompUntil = Time.time + 6f; return true;
                 case "Shout": _length = 1.4f; break;
@@ -179,6 +183,10 @@ namespace ChildPOV
                 }
             }
 
+            // ---- crouched down, head in his hands (after Mommy storms out) ----
+            _despairWeight = Mathf.MoveTowards(_despairWeight, _despair ? 1f : 0f, dt * 1.1f);
+            if (_despairWeight > 0f) Crouch(Mathf.SmoothStep(0f, 1f, _despairWeight), now, fwd, right, up);
+
             // ---- holding the child's hand: arm hangs back towards the child, his own hand closes round theirs ----
             UpdateHiddenHand(hideHoldingHand && holdTarget && _holdWeight > 0.3f);
             if (_holdWeight > 0f && holdTarget)
@@ -219,6 +227,19 @@ namespace ChildPOV
                     Aim(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, (fwd - up * 0.35f).normalized, gw);
                     Aim(HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, (fwd - up * 0.2f).normalized, gw);
                     break;
+                case "WipeFace":
+                {
+                    var headB = animator.GetBoneTransform(HumanBodyBones.Head);
+                    if (headB)
+                    {
+                        float s = BodyScale();
+                        Vector3 face = headB.position + fwd * 0.11f * s + up * 0.02f * s + right * (0.035f * s * Mathf.Sin(k * Mathf.PI * 4f));
+                        TwoBone(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, face, (-up - fwd * 0.3f + right * 0.6f), gw);
+                        Aim(HumanBodyBones.RightHand, HumanBodyBones.RightMiddleProximal, (up - right * 0.4f).normalized, gw * 0.8f);
+                        Bend(HumanBodyBones.Head, right, 8f * gw);
+                    }
+                    break;
+                }
                 case "PressButton":
                     Aim(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, (fwd - up * 0.1f).normalized, gw);
                     Aim(HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, fwd, gw);
@@ -289,6 +310,60 @@ namespace ChildPOV
                 var b = animator.GetBoneTransform(tb);
                 if (b) b.rotation = Quaternion.AngleAxis(-30f * w, along) * b.rotation;
             }
+        }
+
+        float BodyScale()
+        {
+            var headB = animator.GetBoneTransform(HumanBodyBones.Head);
+            return headB ? Mathf.Max(0.5f, (headB.position.y - transform.position.y) / 1.55f) : 1f;
+        }
+
+        /// <summary>Squats down on his heels, leans over and holds his head in both hands, shoulders shaking a little.</summary>
+        void Crouch(float w, float now, Vector3 fwd, Vector3 right, Vector3 up)
+        {
+            var hips = animator.GetBoneTransform(HumanBodyBones.Hips);
+            var footL = animator.GetBoneTransform(HumanBodyBones.LeftFoot);
+            var footR = animator.GetBoneTransform(HumanBodyBones.RightFoot);
+            if (hips == null || footL == null || footR == null) return;
+            float s = BodyScale();
+            Vector3 fl = footL.position, fr = footR.position;   // feet stay planted
+            hips.position += (-up * 0.48f * s - fwd * 0.06f * s) * w;
+            TwoBone(HumanBodyBones.LeftUpperLeg, HumanBodyBones.LeftLowerLeg, HumanBodyBones.LeftFoot, fl, fwd - right * 0.25f, 1f);
+            TwoBone(HumanBodyBones.RightUpperLeg, HumanBodyBones.RightLowerLeg, HumanBodyBones.RightFoot, fr, fwd + right * 0.25f, 1f);
+            float sob = Mathf.Sin(now * 5.5f) * 0.5f + Mathf.Sin(now * 9f) * 0.25f;
+            Bend(HumanBodyBones.Spine, right, (36f + 2.5f * sob) * w);
+            Bend(HumanBodyBones.Chest, right, 14f * w);
+            Bend(HumanBodyBones.Head, right, 22f * w);
+            var headB = animator.GetBoneTransform(HumanBodyBones.Head);
+            if (headB == null) return;
+            Vector3 face = headB.position + fwd * 0.08f * s + up * 0.03f * s;
+            TwoBone(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, face - right * 0.065f * s, -up + fwd * 0.2f - right * 0.7f, w);
+            TwoBone(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, face + right * 0.065f * s, -up + fwd * 0.2f + right * 0.7f, w);
+            Aim(HumanBodyBones.LeftHand, HumanBodyBones.LeftMiddleProximal, (up + right * 0.25f + fwd * 0.1f).normalized, w * 0.8f);
+            Aim(HumanBodyBones.RightHand, HumanBodyBones.RightMiddleProximal, (up - right * 0.25f + fwd * 0.1f).normalized, w * 0.8f);
+        }
+
+        /// <summary>Bends a limb (upper, lower, end) so the end reaches target, the middle joint pointing towards hint.</summary>
+        void TwoBone(HumanBodyBones upper, HumanBodyBones lower, HumanBodyBones end, Vector3 target, Vector3 hint, float w)
+        {
+            if (w <= 0f) return;
+            var a = animator.GetBoneTransform(upper);
+            var b = animator.GetBoneTransform(lower);
+            var c = animator.GetBoneTransform(end);
+            if (a == null || b == null || c == null) return;
+            float la = (b.position - a.position).magnitude, lb = (c.position - b.position).magnitude;
+            if (la < 1e-4f || lb < 1e-4f) return;
+            Vector3 toT = target - a.position;
+            float d = Mathf.Clamp(toT.magnitude, Mathf.Abs(la - lb) + 1e-3f, (la + lb) * 0.999f);
+            Vector3 dir = toT.sqrMagnitude > 1e-8f ? toT.normalized : (c.position - a.position).normalized;
+            float cosA = Mathf.Clamp((la * la + d * d - lb * lb) / (2f * la * d), -1f, 1f);
+            Vector3 bend = Vector3.ProjectOnPlane(hint, dir);
+            if (bend.sqrMagnitude < 1e-6f) bend = Vector3.ProjectOnPlane(Vector3.up, dir);
+            bend.Normalize();
+            float angA = Mathf.Acos(cosA);
+            Vector3 mid = a.position + (dir * Mathf.Cos(angA) + bend * Mathf.Sin(angA)) * la;
+            a.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(b.position - a.position, mid - a.position), w) * a.rotation;
+            b.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(c.position - b.position, a.position + dir * d - b.position), w) * b.rotation;
         }
 
         void Bend(HumanBodyBones bone, Vector3 axis, float degrees)
