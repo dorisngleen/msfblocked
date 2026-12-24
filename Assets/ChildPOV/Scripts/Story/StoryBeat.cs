@@ -26,6 +26,8 @@ namespace ChildPOV
         public bool thought = false;
         [Tooltip("How much this line hurts the child's heart (0 = not at all, 0.1 = a crack's worth, 1 = breaks it).")]
         [Range(0f, 1f)] public float hurt = 0f;
+        [Tooltip("When this line starts, the heart is mended (plasters over the cracks).")]
+        public bool mendsHeart = false;
     }
 
     [Serializable]
@@ -134,6 +136,10 @@ namespace ChildPOV
         public List<ChoiceOption> choices = new List<ChoiceOption>();
         [Tooltip("If the player doesn't pick within this many seconds, the first option is picked for them (the child freezes).")]
         public float choiceSeconds = 8f;
+
+        [Tooltip("Cards on black that look back at what the player chose. One per line: 'fight=hide | You hid. You still heard everything.' " +
+                 "All the matching lines are shown together on one card, before this beat's Cards.")]
+        [TextArea(1, 3)] public string[] choiceEchoes = new string[0];
 
         [Header("Empathy guide")]
         [Tooltip("When this beat ends, a bell appears and the story waits until the player taps it and reads this. Empty = no guide.")]

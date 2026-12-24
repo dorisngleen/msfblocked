@@ -243,11 +243,15 @@ namespace ChildPOV
             if (beat.desktopLookAt) StartBeatRoutine(LookAtWhileBeat(beat, beat.desktopLookAt));
             if (beat.beatSound && sfx) sfx.PlayOneShot(beat.beatSound);
 
-            if (beat.cards != null && beat.cards.Length > 0)
+            var cardList = new List<string>();
+            string echo = EchoText(beat);
+            if (!string.IsNullOrEmpty(echo)) cardList.Add(echo);
+            if (beat.cards != null) cardList.AddRange(beat.cards);
+            if (cardList.Count > 0)
             {
                 if (fader && !_black) yield return fader.FadeOut(fs);
                 _black = true;
-                foreach (var card in beat.cards)
+                foreach (var card in cardList)
                 {
                     if (_skip) break;
                     if (fader) fader.ShowCard(card);
@@ -413,6 +417,7 @@ namespace ChildPOV
                 var who = line.thought ? null : ActorFor(line.speaker);
                 if (subtitles && hasText) subtitles.Show(line.speaker, line.text, who ? who.transform : null, line.thought, beat.muffleVoices && parent);
                 if (heart && line.hurt > 0f) heart.Hurt(line.hurt);
+                if (heart && line.mendsHeart) heart.Mend();
                 _skipLine = false;
                 AudioSource src = null;
 
@@ -476,6 +481,24 @@ namespace ChildPOV
         }
 
         // ---------- helpers ----------
+
+        /// <summary>The lines of a beat's Choice Echoes that match what the player chose, joined into one card.</summary>
+        string EchoText(StoryBeat beat)
+        {
+            if (beat.choiceEchoes == null || beat.choiceEchoes.Length == 0) return null;
+            var sb = new System.Text.StringBuilder();
+            foreach (var e in beat.choiceEchoes)
+            {
+                if (string.IsNullOrEmpty(e)) continue;
+                int bar = e.IndexOf('|'), eq = e.IndexOf('=');
+                if (bar < 0 || eq < 0 || eq > bar) continue;
+                string key = e.Substring(0, eq).Trim(), val = e.Substring(eq + 1, bar - eq - 1).Trim();
+                if (Choice(key) != val) continue;
+                if (sb.Length > 0) sb.Append("\n\n");
+                sb.Append(e.Substring(bar + 1).Trim());
+            }
+            return sb.Length > 0 ? sb.ToString() : null;
+        }
 
         IEnumerator SoundDip(float to, float seconds)
         {

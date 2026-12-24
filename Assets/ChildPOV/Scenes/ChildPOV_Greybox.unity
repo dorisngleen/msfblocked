@@ -258,7 +258,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 100007}
-  - component: {fileID: 300244}
+  - component: {fileID: 300267}
   m_Layer: 0
   m_Name: Apartment
   m_TagString: Untagged
@@ -17520,12 +17520,12 @@ MonoBehaviour:
       m_Name: Head Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: bccf4b56-eea4-45a1-8ce0-715696fecee5
+      m_Id: a3b173ba-edce-4bc3-94fe-0bc38ad45e48
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 67b3eb20-7e2e-4fb8-a485-1fb01a08597c
+        m_Id: df52fbef-f536-4646-99eb-c8fb8317e723
         m_Path: <XRHMD>/centerEyePosition
         m_Interactions: 
         m_Processors: 
@@ -17540,12 +17540,12 @@ MonoBehaviour:
       m_Name: Head Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 3fd1c5eb-6896-4210-849b-31c05a1e1bef
+      m_Id: 757697c5-5a9f-4d55-9d56-da41b2e21b7a
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: eab059af-67f0-4c47-aaad-2dc55c9d13c4
+        m_Id: 3362682c-1ad6-4bdc-a16c-68d881d04c72
         m_Path: <XRHMD>/centerEyeRotation
         m_Interactions: 
         m_Processors: 
@@ -17560,7 +17560,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: 1551a39d-6e7e-46b9-abc8-e05297fa560d
+      m_Id: 4a0f8837-0c69-48d2-ba69-ef46da43194b
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -17570,7 +17570,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 9a7f61f4-d0a6-4425-8f79-7d2478d09a65
+    m_Id: 3443f508-e40e-407e-ad3f-4bd0b8462a9e
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17579,7 +17579,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: eb5664a3-ee17-4897-b641-a1992a6b374b
+    m_Id: 823bbd11-2494-4f45-aec1-8f2e6c76489c
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17637,12 +17637,12 @@ MonoBehaviour:
       m_Name: Left Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: 6e68ecda-441c-4281-9f7a-864c5a1abb39
+      m_Id: 91ca6c2c-ea1f-4ee6-b68e-a093807723dd
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 1af3edf2-a69f-440d-a272-5b5c6e95d171
+        m_Id: c3fa9777-98d4-4da1-955f-466a00d569d0
         m_Path: <XRController>{LeftHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -17657,12 +17657,12 @@ MonoBehaviour:
       m_Name: Left Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: e64480b6-c387-4b16-853c-da1e7f08e067
+      m_Id: 472624af-ab0b-4485-8aeb-e8ccc19c563f
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 3ac7bb82-62bb-4b6a-8840-fac44a102067
+        m_Id: 9d30c7f4-1f60-44e3-b21e-1a6ba0aca703
         m_Path: <XRController>{LeftHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -17677,7 +17677,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: c650ec65-a5ae-46c0-9d0f-44e92abb07ac
+      m_Id: bee906e5-7687-4220-af2d-2ef394d626ce
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -17687,7 +17687,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 0bd943b6-f083-4aac-aa1e-998d8e604ae9
+    m_Id: 5c269d42-d2c2-493a-ba69-540cde023c52
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17696,7 +17696,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: fa47fd2c-1fda-4843-be99-9d9f337a7c91
+    m_Id: 9825cae7-8ada-4933-8068-7f19d0a74293
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17754,12 +17754,12 @@ MonoBehaviour:
       m_Name: Right Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: 588ccd48-3295-4a7e-b51b-e970fc5496ca
+      m_Id: 7102e11e-a8f1-46e7-b0e5-63e5cbf65603
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 0255d2fd-aa87-4ae1-98c7-bddc73585b3c
+        m_Id: 9e64784c-3113-417b-a219-9b19b3558182
         m_Path: <XRController>{RightHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -17774,12 +17774,12 @@ MonoBehaviour:
       m_Name: Right Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 63d8e18f-f0e3-4eb6-9574-3fe69a8d81af
+      m_Id: b81a8559-b48e-4429-9ca3-7151fdc75de9
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 69ff28ee-e7ae-4b4f-aa2f-7c6c27655de0
+        m_Id: c1b28928-2bc0-4ef1-a3c8-fbb4749854b1
         m_Path: <XRController>{RightHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -17794,7 +17794,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: e63a7b02-b463-4aad-b7e7-ab6ef50fd6d5
+      m_Id: 36426896-fb3b-46d9-ba30-cff08fd00afd
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -17804,7 +17804,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 430a3d72-e0cb-464a-a37c-06b9ab153d8c
+    m_Id: 74be3214-f382-4fde-b4e3-6c8e61f5e0f0
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17813,7 +17813,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 1b163d33-f580-404f-8cb6-2831ca3b6abc
+    m_Id: 60a7def5-d05f-4df7-96ff-88eb494c7203
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -19167,6 +19167,7 @@ Transform:
   - {fileID: 300224}
   - {fileID: 300226}
   - {fileID: 300228}
+  - {fileID: 300230}
   - {fileID: 100906}
   - {fileID: 100908}
   - {fileID: 100910}
@@ -19985,18 +19986,25 @@ Transform:
   m_Children:
   - {fileID: 100927}
   - {fileID: 100930}
-  - {fileID: 300230}
+  - {fileID: 300232}
   - {fileID: 100933}
-  - {fileID: 300233}
-  - {fileID: 300236}
-  - {fileID: 300239}
+  - {fileID: 300235}
+  - {fileID: 300238}
+  - {fileID: 300241}
   - {fileID: 100936}
   - {fileID: 100939}
-  - {fileID: 300242}
+  - {fileID: 300244}
+  - {fileID: 300247}
+  - {fileID: 300250}
   - {fileID: 100942}
   - {fileID: 100945}
+  - {fileID: 300253}
+  - {fileID: 300256}
+  - {fileID: 300259}
   - {fileID: 100948}
+  - {fileID: 300262}
   - {fileID: 100951}
+  - {fileID: 300265}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &100925
@@ -20109,6 +20117,7 @@ MonoBehaviour:
   choiceKey: 
   choices: []
   choiceSeconds: 8
+  choiceEchoes: []
   empathyGuide: 
   actorCues:
   - actor: {fileID: 100869}
@@ -20151,6 +20160,7 @@ MonoBehaviour:
     rumble: 0
     thought: 0
     hurt: 0
+    mendsHeart: 0
   advanceWhen: 6
   playerActionBeforeDialogue: 0
   seconds: 3
@@ -20397,6 +20407,7 @@ MonoBehaviour:
     value: hide
     hurt: 0.05
   choiceSeconds: 8
+  choiceEchoes: []
   empathyGuide: 
   actorCues:
   - actor: {fileID: 100862}
@@ -20499,6 +20510,7 @@ MonoBehaviour:
     rumble: 0
     thought: 1
     hurt: 0.04
+    mendsHeart: 0
   - speaker: 2
     text: "Where do you always go, why are you always out?"
     clip: {fileID: 0}
@@ -20508,6 +20520,7 @@ MonoBehaviour:
     rumble: 0
     thought: 0
     hurt: 0.05
+    mendsHeart: 0
   - speaker: 1
     text: "I'm outside trying to put food on the table and caring for our bloody family lah!"
     clip: {fileID: 0}
@@ -20517,6 +20530,7 @@ MonoBehaviour:
     rumble: 0
     thought: 0
     hurt: 0.06
+    mendsHeart: 0
   advanceWhen: 0
   playerActionBeforeDialogue: 0
   seconds: 3
@@ -20745,6 +20759,7 @@ MonoBehaviour:
   choiceKey: 
   choices: []
   choiceSeconds: 8
+  choiceEchoes: []
   empathyGuide: "When you raise your voice at home,\nyour child doesn't just hear noise, they absorb the terror and blame themselves.\nLower your volume; your argument is yours to resolve, not theirs to carry."
   actorCues:
   - actor: {fileID: 100862}
@@ -20901,6 +20916,7 @@ MonoBehaviour:
     rumble: 0
     thought: 0
     hurt: 0.12
+    mendsHeart: 0
   advanceWhen: 0
   playerActionBeforeDialogue: 0
   seconds: 3
@@ -21013,6 +21029,7 @@ MonoBehaviour:
   choiceKey: 
   choices: []
   choiceSeconds: 8
+  choiceEchoes: []
   empathyGuide: 
   actorCues:
   - actor: {fileID: 100862}
@@ -21097,6 +21114,7 @@ MonoBehaviour:
     rumble: 1
     thought: 0
     hurt: 0.05
+    mendsHeart: 0
   advanceWhen: 0
   playerActionBeforeDialogue: 0
   seconds: 3
@@ -21214,9 +21232,16 @@ MonoBehaviour:
   showHeart: 1
   heartAtStart: -1
   onlyIfChoice: 
-  choiceKey: 
-  choices: []
+  choiceKey: "laces"
+  choices:
+  - label: "Ask Daddy for help"
+    value: ask
+    hurt: 0.02
+  - label: "Try it myself"
+    value: self
+    hurt: 0.02
   choiceSeconds: 8
+  choiceEchoes: []
   empathyGuide: 
   actorCues:
   - actor: {fileID: 100862}
@@ -21240,15 +21265,16 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
   lines:
-  - speaker: 0
-    text: "Daddy... help me tie?"
+  - speaker: 1
+    text: "Quickly, wear your shoes."
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.3
     holdAfter: 0.5
     rumble: 0
     thought: 0
-    hurt: 0
+    hurt: 0.02
+    mendsHeart: 0
   advanceWhen: 6
   playerActionBeforeDialogue: 1
   seconds: 3
@@ -21349,6 +21375,7 @@ MonoBehaviour:
   choiceKey: 
   choices: []
   choiceSeconds: 8
+  choiceEchoes: []
   empathyGuide: 
   actorCues:
   - actor: {fileID: 100862}
@@ -21391,6 +21418,7 @@ MonoBehaviour:
     rumble: 0
     thought: 0
     hurt: 0.05
+    mendsHeart: 0
   - speaker: 0
     text: "Daddy... you and Mummy angry at me?"
     clip: {fileID: 0}
@@ -21400,6 +21428,7 @@ MonoBehaviour:
     rumble: 0
     thought: 0
     hurt: 0.04
+    mendsHeart: 0
   advanceWhen: 0
   playerActionBeforeDialogue: 0
   seconds: 3
@@ -21553,10 +21582,17 @@ MonoBehaviour:
   showHeart: 1
   heartAtStart: -1
   onlyIfChoice: 
-  choiceKey: 
-  choices: []
+  choiceKey: "lift"
+  choices:
+  - label: "Stay quiet"
+    value: quiet
+    hurt: 0.03
+  - label: "Say sorry"
+    value: sorry
+    hurt: 0.05
   choiceSeconds: 8
-  empathyGuide: "When you put your partner down in front of your child, you hurt someone they love. Don't make them choose a side. Keep your frustration with each other away from little ears."
+  choiceEchoes: []
+  empathyGuide: 
   actorCues:
   - actor: {fileID: 100862}
     action: 0
@@ -21588,6 +21624,7 @@ MonoBehaviour:
     rumble: 0
     thought: 0
     hurt: 0.08
+    mendsHeart: 0
   - speaker: 1
     text: "She's always arguing with me about so many pointless things.."
     clip: {fileID: 0}
@@ -21597,6 +21634,7 @@ MonoBehaviour:
     rumble: 0
     thought: 0
     hurt: 0.06
+    mendsHeart: 0
   advanceWhen: 1
   playerActionBeforeDialogue: 0
   seconds: 1
@@ -21717,6 +21755,7 @@ MonoBehaviour:
   choiceKey: 
   choices: []
   choiceSeconds: 8
+  choiceEchoes: []
   empathyGuide: 
   actorCues:
   - actor: {fileID: 100869}
@@ -21749,6 +21788,7 @@ MonoBehaviour:
     rumble: 0
     thought: 0
     hurt: 0
+    mendsHeart: 0
   advanceWhen: 1
   playerActionBeforeDialogue: 0
   seconds: 2.5
@@ -22040,6 +22080,8 @@ MonoBehaviour:
   choices: []
   choiceSeconds: 8
   empathyGuide: 
+
+  choiceEchoes: []
 --- !u!1 &100953
 GameObject:
   m_ObjectHideFlags: 0
@@ -27020,9 +27062,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 300230}
-  - component: {fileID: 300231}
   m_Layer: 0
-  m_Name: 02b Memory - the fight (I keep watching)
+  m_Name: Daddy - kneeling in front of the child (what I needed)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27036,37 +27077,20 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 300229}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0.707107, z: 0, w: 0.707107}
+  m_LocalPosition: {x: 0.4, y: 0, z: 3.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 100924}
+  m_Father: {fileID: 100872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &300232
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 300233}
-  - component: {fileID: 300234}
-  m_Layer: 0
-  m_Name: 03b Hiding in my room
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &300233
+--- !u!4 &300232
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300232}
+  m_GameObject: {fileID: 300231}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -27075,30 +27099,211 @@ Transform:
   m_Children: []
   m_Father: {fileID: 100924}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &300235
-GameObject:
+--- !u!114 &300233
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 300236}
-  - component: {fileID: 300237}
-  m_Layer: 0
-  m_Name: 03c Daddy breaks down (I watched)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &300236
+  m_GameObject: {fileID: 300231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
+  storyboardPanel: 2
+  description: "I stay and watch. It gets louder. They talk about me."
+  playerMove: 0
+  playerAnchor: {fileID: 100876}
+  fadeToAnchorFirst: 0
+  glidePath: []
+  glideSpeed: 1.1
+  glideDelay: 0.5
+  pulledBy: {fileID: 0}
+  pullDistance: 0.55
+  eyeHeight: 0
+  allowWalking: 0
+  roamRadius: 0
+  stayBlack: 0
+  fadeSecondsOverride: 0
+  cards: []
+  cardSeconds: 5
+  flashback: 1
+  armTugRumble: 0
+  tugHand: 1
+  tugStrength: 0.6
+  beatSound: {fileID: 0}
+  whiteFlash: 0
+  flashCard: 
+  darkness: 0
+  muffleVoices: 0
+  showHeart: 1
+  heartAtStart: -1
+  onlyIfChoice: "fight=watch"
+  choiceKey: 
+  choices: []
+  choiceSeconds: 8
+  choiceEchoes: []
+  empathyGuide: 
+  actorCues:
+  - actor: {fileID: 100862}
+    action: 0
+    target: {fileID: 100898}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100869}
+    action: 0
+    target: {fileID: 100912}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: Angry
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100869}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: Angry
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100869}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: Shout
+    delay: 0.4
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: Shout
+    delay: 5
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  lines:
+  - speaker: 2
+    text: "Walao, you can't even pick your son up from school... what kind of husband are you??"
+    clip: {fileID: 0}
+    placeholderSeconds: 6.1
+    delayBefore: 0.2
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0.08
+    mendsHeart: 0
+  - speaker: 0
+    text: "They said... me?"
+    clip: {fileID: 0}
+    placeholderSeconds: 1.6
+    delayBefore: 0.2
+    holdAfter: 0.5
+    rumble: 0
+    thought: 1
+    hurt: 0.06
+    mendsHeart: 0
+  - speaker: 1
+    text: "It was one bloody time, stop bringing it up leh!"
+    clip: {fileID: 0}
+    placeholderSeconds: 3.8
+    delayBefore: 0.2
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0.06
+    mendsHeart: 0
+  - speaker: 1
+    text: "STOP PRETENDING TO BE THE VICTIM! YOU NEVER ONCE OFFERED TO HELP!"
+    clip: {fileID: 0}
+    placeholderSeconds: 4.6
+    delayBefore: 0.2
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0.1
+    mendsHeart: 0
+  - speaker: 2
+    text: "IT'S ALWAYS EVERYONE'S FAULT BUT YOURS! YOU NEVER ADMIT IT'S YOUR FAULT!"
+    clip: {fileID: 0}
+    placeholderSeconds: 4.6
+    delayBefore: 0.2
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0.1
+    mendsHeart: 0
+  - speaker: 0
+    text: "Stop... please stop..."
+    clip: {fileID: 0}
+    placeholderSeconds: 1.6
+    delayBefore: 0.3
+    holdAfter: 0.5
+    rumble: 0
+    thought: 1
+    hurt: 0.05
+    mendsHeart: 0
+  - speaker: 0
+    text: "I be good. I promise."
+    clip: {fileID: 0}
+    placeholderSeconds: 1.9
+    delayBefore: 0.4
+    holdAfter: 0.5
+    rumble: 0
+    thought: 1
+    hurt: 0.03
+    mendsHeart: 0
+  advanceWhen: 0
+  playerActionBeforeDialogue: 0
+  seconds: 3
+  grabTarget: {fileID: 0}
+  interactTarget: {fileID: 0}
+  interactHint: 
+  hintAfterSeconds: 0
+  faceOnArrive: {fileID: 0}
+  desktopLookAt: {fileID: 0}
+  lookDownThreshold: 0.65
+  lookDownHoldSeconds: 1.2
+  reachPoint: {fileID: 0}
+  reachRadius: 0.6
+  fallbackTimeout: 30
+  onBeatStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onBeatEnd:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!4 &300235
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300235}
+  m_GameObject: {fileID: 300234}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -27107,30 +27312,237 @@ Transform:
   m_Children: []
   m_Father: {fileID: 100924}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &300238
-GameObject:
+--- !u!114 &300236
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 300239}
-  - component: {fileID: 300240}
-  m_Layer: 0
-  m_Name: 03d Peeking out of my room (I hid)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &300239
+  m_GameObject: {fileID: 300234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
+  storyboardPanel: 3
+  description: "I run to my room, shut the door and hug my plush in the dark. The shouting comes through the wall. Mommy slams the door. Then it goes quiet. Then the empathy bell."
+  playerMove: 1
+  playerAnchor: {fileID: 300226}
+  fadeToAnchorFirst: 0
+  glidePath: []
+  glideSpeed: 1.1
+  glideDelay: 0.5
+  pulledBy: {fileID: 0}
+  pullDistance: 0.55
+  eyeHeight: 0.65
+  allowWalking: 0
+  roamRadius: 0
+  stayBlack: 0
+  fadeSecondsOverride: 0.5
+  cards: []
+  cardSeconds: 5
+  flashback: 1
+  armTugRumble: 0
+  tugHand: 1
+  tugStrength: 0.6
+  beatSound: {fileID: 0}
+  whiteFlash: 0
+  flashCard: 
+  darkness: 0.55
+  muffleVoices: 1
+  showHeart: 1
+  heartAtStart: -1
+  onlyIfChoice: "fight=hide"
+  choiceKey: 
+  choices: []
+  choiceSeconds: 8
+  choiceEchoes: []
+  empathyGuide: "When you raise your voice at home,\nyour child doesn't just hear noise, they absorb the terror and blame themselves.\nLower your volume; your argument is yours to resolve, not theirs to carry."
+  actorCues:
+  - actor: {fileID: 100869}
+    action: 5
+    target: {fileID: 0}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 0
+    target: {fileID: 300224}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: Calm
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 0}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: 
+    delay: 24.3
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 100535}
+          m_TargetAssemblyTypeName: ChildPOV.SwingDoor, ChildPOV.Runtime
+          m_MethodName: Slam
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - actor: {fileID: 100862}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: Despair
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  lines:
+  - speaker: 0
+    text: "Too loud... I don't like it."
+    clip: {fileID: 0}
+    placeholderSeconds: 2.3
+    delayBefore: 1.2
+    holdAfter: 0.5
+    rumble: 0
+    thought: 1
+    hurt: 0.05
+    mendsHeart: 0
+  - speaker: 2
+    text: "Walao, you can't even pick your son up from school... what kind of husband are you??"
+    clip: {fileID: 0}
+    placeholderSeconds: 6.1
+    delayBefore: 0.4
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0.08
+    mendsHeart: 0
+  - speaker: 0
+    text: "They said... me?"
+    clip: {fileID: 0}
+    placeholderSeconds: 1.6
+    delayBefore: 0.2
+    holdAfter: 0.5
+    rumble: 0
+    thought: 1
+    hurt: 0.06
+    mendsHeart: 0
+  - speaker: 1
+    text: "STOP PRETENDING TO BE THE VICTIM! YOU NEVER ONCE OFFERED TO HELP!"
+    clip: {fileID: 0}
+    placeholderSeconds: 4.6
+    delayBefore: 0.3
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0.08
+    mendsHeart: 0
+  - speaker: 0
+    text: "Don't be scared, okay? I'm here."
+    clip: {fileID: 0}
+    placeholderSeconds: 2.3
+    delayBefore: 0.4
+    holdAfter: 0.5
+    rumble: 0
+    thought: 1
+    hurt: 0
+    mendsHeart: 0
+  - speaker: 2
+    text: "I CAN'T STAND YOU!"
+    clip: {fileID: 0}
+    placeholderSeconds: 1.6
+    delayBefore: 0.5
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0.1
+    mendsHeart: 0
+  - speaker: 0
+    text: "Finish already...?"
+    clip: {fileID: 0}
+    placeholderSeconds: 1.6
+    delayBefore: 3
+    holdAfter: 0.5
+    rumble: 0
+    thought: 1
+    hurt: 0
+    mendsHeart: 0
+  advanceWhen: 0
+  playerActionBeforeDialogue: 0
+  seconds: 3
+  grabTarget: {fileID: 0}
+  interactTarget: {fileID: 0}
+  interactHint: 
+  hintAfterSeconds: 0
+  faceOnArrive: {fileID: 0}
+  desktopLookAt: {fileID: 0}
+  lookDownThreshold: 0.65
+  lookDownHoldSeconds: 1.2
+  reachPoint: {fileID: 0}
+  reachRadius: 0.6
+  fallbackTimeout: 30
+  onBeatStart:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 300015}
+        m_TargetAssemblyTypeName: ChildPOV.SwingDoor, ChildPOV.Runtime
+        m_MethodName: SnapClosed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 100535}
+        m_TargetAssemblyTypeName: ChildPOV.SwingDoor, ChildPOV.Runtime
+        m_MethodName: SnapOpen
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onBeatEnd:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!4 &300238
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300238}
+  m_GameObject: {fileID: 300237}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -27139,30 +27551,171 @@ Transform:
   m_Children: []
   m_Father: {fileID: 100924}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &300241
-GameObject:
+--- !u!114 &300239
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 300242}
-  - component: {fileID: 300243}
-  m_Layer: 0
-  m_Name: 05b Tying the laces (it gets worse)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &300242
+  m_GameObject: {fileID: 300237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
+  storyboardPanel: 3
+  description: "Daddy crouches with his head in his hands. Then he sees me, wipes his face and stands up."
+  playerMove: 0
+  playerAnchor: {fileID: 100876}
+  fadeToAnchorFirst: 0
+  glidePath: []
+  glideSpeed: 1.1
+  glideDelay: 0.5
+  pulledBy: {fileID: 0}
+  pullDistance: 0.55
+  eyeHeight: 0
+  allowWalking: 0
+  roamRadius: 0
+  stayBlack: 0
+  fadeSecondsOverride: 0
+  cards: []
+  cardSeconds: 5
+  flashback: 1
+  armTugRumble: 0
+  tugHand: 1
+  tugStrength: 0.6
+  beatSound: {fileID: 0}
+  whiteFlash: 0
+  flashCard: 
+  darkness: 0
+  muffleVoices: 0
+  showHeart: 1
+  heartAtStart: -1
+  onlyIfChoice: "fight=watch"
+  choiceKey: 
+  choices: []
+  choiceSeconds: 8
+  choiceEchoes: []
+  empathyGuide: 
+  actorCues:
+  - actor: {fileID: 100869}
+    action: 5
+    target: {fileID: 0}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: Calm
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 1
+    target: {fileID: 300224}
+    animTrigger: 
+    delay: 0.6
+    speed: 0.7
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: Despair
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 2
+    target: {fileID: 0}
+    animTrigger: 
+    delay: 5.5
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: Stand
+    delay: 0.5
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: WipeFace
+    delay: 0.9
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 0}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: 
+    delay: 1.8
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  lines:
+  - speaker: 0
+    text: "Daddy...?"
+    clip: {fileID: 0}
+    placeholderSeconds: 1.6
+    delayBefore: 4.5
+    holdAfter: 0.5
+    rumble: 0
+    thought: 1
+    hurt: 0.03
+    mendsHeart: 0
+  advanceWhen: 0
+  playerActionBeforeDialogue: 0
+  seconds: 3
+  grabTarget: {fileID: 0}
+  interactTarget: {fileID: 0}
+  interactHint: 
+  hintAfterSeconds: 0
+  faceOnArrive: {fileID: 0}
+  desktopLookAt: {fileID: 0}
+  lookDownThreshold: 0.65
+  lookDownHoldSeconds: 1.2
+  reachPoint: {fileID: 0}
+  reachRadius: 0.6
+  fallbackTimeout: 30
+  onBeatStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onBeatEnd:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!4 &300241
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300241}
+  m_GameObject: {fileID: 300240}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -27171,6 +27724,156 @@ Transform:
   m_Children: []
   m_Father: {fileID: 100924}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &300242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300240}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
+  storyboardPanel: 3
+  description: "I open my door a little. Daddy is crouched with his head in his hands. Then he sees me, wipes his face and stands up. Then the empathy bell."
+  playerMove: 1
+  playerAnchor: {fileID: 300228}
+  fadeToAnchorFirst: 0
+  glidePath: []
+  glideSpeed: 1.1
+  glideDelay: 0.5
+  pulledBy: {fileID: 0}
+  pullDistance: 0.55
+  eyeHeight: 0
+  allowWalking: 0
+  roamRadius: 0
+  stayBlack: 0
+  fadeSecondsOverride: 0
+  cards: []
+  cardSeconds: 5
+  flashback: 1
+  armTugRumble: 0
+  tugHand: 1
+  tugStrength: 0.6
+  beatSound: {fileID: 0}
+  whiteFlash: 0
+  flashCard: 
+  darkness: 0
+  muffleVoices: 0
+  showHeart: 1
+  heartAtStart: -1
+  onlyIfChoice: "fight=hide"
+  choiceKey: 
+  choices: []
+  choiceSeconds: 8
+  choiceEchoes: []
+  empathyGuide: "Hiding doesn't mean they can't hear. After a fight, go to your child. Tell them they are safe, and that it is not their fault."
+  actorCues:
+  - actor: {fileID: 100869}
+    action: 5
+    target: {fileID: 0}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 0
+    target: {fileID: 300224}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: Despair
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 2
+    target: {fileID: 0}
+    animTrigger: 
+    delay: 5.5
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: Stand
+    delay: 0.5
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: WipeFace
+    delay: 0.9
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 0}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: 
+    delay: 1.8
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  lines: []
+  advanceWhen: 0
+  playerActionBeforeDialogue: 0
+  seconds: 3
+  grabTarget: {fileID: 0}
+  interactTarget: {fileID: 0}
+  interactHint: 
+  hintAfterSeconds: 0
+  faceOnArrive: {fileID: 0}
+  desktopLookAt: {fileID: 0}
+  lookDownThreshold: 0.65
+  lookDownHoldSeconds: 1.2
+  reachPoint: {fileID: 0}
+  reachRadius: 0.6
+  fallbackTimeout: 30
+  onBeatStart:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 300015}
+        m_TargetAssemblyTypeName: ChildPOV.SwingDoor, ChildPOV.Runtime
+        m_MethodName: Open
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onBeatEnd:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!33 &300080
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -27400,22 +28103,346 @@ MonoBehaviour:
   heartbeatVolume: 0.55
   controllerPulse: 1
   stageAt: {x: 0.12, y: 0.35, z: 0.6, w: 0.85}
---- !u!114 &300231
+--- !u!1 &300231
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 300232}
+  - component: {fileID: 300233}
+  m_Layer: 0
+  m_Name: 02b Memory - the fight (I keep watching)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!1 &300234
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 300235}
+  - component: {fileID: 300236}
+  m_Layer: 0
+  m_Name: 03b Hiding in my room
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!1 &300237
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 300238}
+  - component: {fileID: 300239}
+  m_Layer: 0
+  m_Name: 03c Daddy breaks down (I watched)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!1 &300240
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 300241}
+  - component: {fileID: 300242}
+  m_Layer: 0
+  m_Name: 03d Peeking out of my room (I hid)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!1 &300243
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 300244}
+  - component: {fileID: 300245}
+  m_Layer: 0
+  m_Name: 05a Asking Daddy for help
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &300244
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300243}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 100924}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &300246
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 300247}
+  - component: {fileID: 300248}
+  m_Layer: 0
+  m_Name: 05a Trying it myself
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &300247
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300246}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 100924}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &300249
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 300250}
+  - component: {fileID: 300251}
+  m_Layer: 0
+  m_Name: 05b Tying the laces (it gets worse)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &300250
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300249}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 100924}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &300252
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 300253}
+  - component: {fileID: 300254}
+  m_Layer: 0
+  m_Name: 07a In the lift (I say sorry)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &300253
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300252}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 100924}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &300255
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 300256}
+  - component: {fileID: 300257}
+  m_Layer: 0
+  m_Name: 07a In the lift (I stay quiet)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &300256
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300255}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 100924}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &300258
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 300259}
+  - component: {fileID: 300260}
+  m_Layer: 0
+  m_Name: 07c What I needed to hear
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &300259
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300258}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 100924}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &300261
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 300262}
+  - component: {fileID: 300263}
+  m_Layer: 0
+  m_Name: 08b What I chose
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &300262
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300261}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 100924}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &300264
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 300265}
+  - component: {fileID: 300266}
+  m_Layer: 0
+  m_Name: 10 For parents
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &300265
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300264}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 100924}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &300245
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300229}
+  m_GameObject: {fileID: 300243}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
-  storyboardPanel: 2
-  description: "I stay and watch. It gets louder. They talk about me."
+  storyboardPanel: 5
+  description: "I ask Daddy to help me tie my laces. He says there is no time."
   playerMove: 0
-  playerAnchor: {fileID: 100876}
+  playerAnchor: {fileID: 100884}
   fadeToAnchorFirst: 0
   glidePath: []
   glideSpeed: 1.1
@@ -27440,452 +28467,17 @@ MonoBehaviour:
   muffleVoices: 0
   showHeart: 1
   heartAtStart: -1
-  onlyIfChoice: "fight=watch"
+  onlyIfChoice: "laces=ask"
   choiceKey: 
   choices: []
   choiceSeconds: 8
+  choiceEchoes: []
   empathyGuide: 
   actorCues:
   - actor: {fileID: 100862}
     action: 0
-    target: {fileID: 100898}
+    target: {fileID: 100904}
     animTrigger: 
-    delay: 0
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100869}
-    action: 0
-    target: {fileID: 100912}
-    animTrigger: 
-    delay: 0
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100862}
-    action: 3
-    target: {fileID: 0}
-    animTrigger: Angry
-    delay: 0
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100869}
-    action: 3
-    target: {fileID: 0}
-    animTrigger: Angry
-    delay: 0
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100869}
-    action: 3
-    target: {fileID: 0}
-    animTrigger: Shout
-    delay: 0.4
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100862}
-    action: 3
-    target: {fileID: 0}
-    animTrigger: Shout
-    delay: 5
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  lines:
-  - speaker: 2
-    text: "Walao, you can't even pick your son up from school... what kind of husband are you??"
-    clip: {fileID: 0}
-    placeholderSeconds: 6.1
-    delayBefore: 0.2
-    holdAfter: 0.5
-    rumble: 0
-    thought: 0
-    hurt: 0.08
-  - speaker: 0
-    text: "They said... me?"
-    clip: {fileID: 0}
-    placeholderSeconds: 1.6
-    delayBefore: 0.2
-    holdAfter: 0.5
-    rumble: 0
-    thought: 1
-    hurt: 0.06
-  - speaker: 1
-    text: "It was one bloody time, stop bringing it up leh!"
-    clip: {fileID: 0}
-    placeholderSeconds: 3.8
-    delayBefore: 0.2
-    holdAfter: 0.5
-    rumble: 0
-    thought: 0
-    hurt: 0.06
-  - speaker: 1
-    text: "STOP PRETENDING TO BE THE VICTIM! YOU NEVER ONCE OFFERED TO HELP!"
-    clip: {fileID: 0}
-    placeholderSeconds: 4.6
-    delayBefore: 0.2
-    holdAfter: 0.5
-    rumble: 0
-    thought: 0
-    hurt: 0.1
-  - speaker: 2
-    text: "IT'S ALWAYS EVERYONE'S FAULT BUT YOURS! YOU NEVER ADMIT IT'S YOUR FAULT!"
-    clip: {fileID: 0}
-    placeholderSeconds: 4.6
-    delayBefore: 0.2
-    holdAfter: 0.5
-    rumble: 0
-    thought: 0
-    hurt: 0.1
-  - speaker: 0
-    text: "Stop... please stop..."
-    clip: {fileID: 0}
-    placeholderSeconds: 1.6
-    delayBefore: 0.3
-    holdAfter: 0.5
-    rumble: 0
-    thought: 1
-    hurt: 0.05
-  - speaker: 0
-    text: "I be good. I promise."
-    clip: {fileID: 0}
-    placeholderSeconds: 1.9
-    delayBefore: 0.4
-    holdAfter: 0.5
-    rumble: 0
-    thought: 1
-    hurt: 0.03
-  advanceWhen: 0
-  playerActionBeforeDialogue: 0
-  seconds: 3
-  grabTarget: {fileID: 0}
-  interactTarget: {fileID: 0}
-  interactHint: 
-  hintAfterSeconds: 0
-  faceOnArrive: {fileID: 0}
-  desktopLookAt: {fileID: 0}
-  lookDownThreshold: 0.65
-  lookDownHoldSeconds: 1.2
-  reachPoint: {fileID: 0}
-  reachRadius: 0.6
-  fallbackTimeout: 30
-  onBeatStart:
-    m_PersistentCalls:
-      m_Calls: []
-  onBeatEnd:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!114 &300234
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300232}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
-  storyboardPanel: 3
-  description: "I run to my room, shut the door and hug my plush in the dark. The shouting comes through the wall. Mommy slams the door. Then it goes quiet. Then the empathy bell."
-  playerMove: 1
-  playerAnchor: {fileID: 300226}
-  fadeToAnchorFirst: 0
-  glidePath: []
-  glideSpeed: 1.1
-  glideDelay: 0.5
-  pulledBy: {fileID: 0}
-  pullDistance: 0.55
-  eyeHeight: 0.65
-  allowWalking: 0
-  roamRadius: 0
-  stayBlack: 0
-  fadeSecondsOverride: 0.5
-  cards: []
-  cardSeconds: 5
-  flashback: 1
-  armTugRumble: 0
-  tugHand: 1
-  tugStrength: 0.6
-  beatSound: {fileID: 0}
-  whiteFlash: 0
-  flashCard: 
-  darkness: 0.55
-  muffleVoices: 1
-  showHeart: 1
-  heartAtStart: -1
-  onlyIfChoice: "fight=hide"
-  choiceKey: 
-  choices: []
-  choiceSeconds: 8
-  empathyGuide: "When you raise your voice at home,\nyour child doesn't just hear noise, they absorb the terror and blame themselves.\nLower your volume; your argument is yours to resolve, not theirs to carry."
-  actorCues:
-  - actor: {fileID: 100869}
-    action: 5
-    target: {fileID: 0}
-    animTrigger: 
-    delay: 0
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100862}
-    action: 0
-    target: {fileID: 300224}
-    animTrigger: 
-    delay: 0
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100862}
-    action: 3
-    target: {fileID: 0}
-    animTrigger: Calm
-    delay: 0
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 0}
-    action: 3
-    target: {fileID: 0}
-    animTrigger: 
-    delay: 24.3
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 100535}
-          m_TargetAssemblyTypeName: ChildPOV.SwingDoor, ChildPOV.Runtime
-          m_MethodName: Slam
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: 
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-  - actor: {fileID: 100862}
-    action: 3
-    target: {fileID: 0}
-    animTrigger: Despair
-    delay: 0
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  lines:
-  - speaker: 0
-    text: "Too loud... I don't like it."
-    clip: {fileID: 0}
-    placeholderSeconds: 2.3
-    delayBefore: 1.2
-    holdAfter: 0.5
-    rumble: 0
-    thought: 1
-    hurt: 0.05
-  - speaker: 2
-    text: "Walao, you can't even pick your son up from school... what kind of husband are you??"
-    clip: {fileID: 0}
-    placeholderSeconds: 6.1
-    delayBefore: 0.4
-    holdAfter: 0.5
-    rumble: 0
-    thought: 0
-    hurt: 0.08
-  - speaker: 0
-    text: "They said... me?"
-    clip: {fileID: 0}
-    placeholderSeconds: 1.6
-    delayBefore: 0.2
-    holdAfter: 0.5
-    rumble: 0
-    thought: 1
-    hurt: 0.06
-  - speaker: 1
-    text: "STOP PRETENDING TO BE THE VICTIM! YOU NEVER ONCE OFFERED TO HELP!"
-    clip: {fileID: 0}
-    placeholderSeconds: 4.6
-    delayBefore: 0.3
-    holdAfter: 0.5
-    rumble: 0
-    thought: 0
-    hurt: 0.08
-  - speaker: 0
-    text: "Don't be scared, okay? I'm here."
-    clip: {fileID: 0}
-    placeholderSeconds: 2.3
-    delayBefore: 0.4
-    holdAfter: 0.5
-    rumble: 0
-    thought: 1
-    hurt: 0
-  - speaker: 2
-    text: "I CAN'T STAND YOU!"
-    clip: {fileID: 0}
-    placeholderSeconds: 1.6
-    delayBefore: 0.5
-    holdAfter: 0.5
-    rumble: 0
-    thought: 0
-    hurt: 0.1
-  - speaker: 0
-    text: "Finish already...?"
-    clip: {fileID: 0}
-    placeholderSeconds: 1.6
-    delayBefore: 3
-    holdAfter: 0.5
-    rumble: 0
-    thought: 1
-    hurt: 0
-  advanceWhen: 0
-  playerActionBeforeDialogue: 0
-  seconds: 3
-  grabTarget: {fileID: 0}
-  interactTarget: {fileID: 0}
-  interactHint: 
-  hintAfterSeconds: 0
-  faceOnArrive: {fileID: 0}
-  desktopLookAt: {fileID: 0}
-  lookDownThreshold: 0.65
-  lookDownHoldSeconds: 1.2
-  reachPoint: {fileID: 0}
-  reachRadius: 0.6
-  fallbackTimeout: 30
-  onBeatStart:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 300015}
-        m_TargetAssemblyTypeName: ChildPOV.SwingDoor, ChildPOV.Runtime
-        m_MethodName: SnapClosed
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 100535}
-        m_TargetAssemblyTypeName: ChildPOV.SwingDoor, ChildPOV.Runtime
-        m_MethodName: SnapOpen
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onBeatEnd:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!114 &300237
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300235}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
-  storyboardPanel: 3
-  description: "Daddy crouches with his head in his hands. Then he sees me, wipes his face and stands up."
-  playerMove: 0
-  playerAnchor: {fileID: 100876}
-  fadeToAnchorFirst: 0
-  glidePath: []
-  glideSpeed: 1.1
-  glideDelay: 0.5
-  pulledBy: {fileID: 0}
-  pullDistance: 0.55
-  eyeHeight: 0
-  allowWalking: 0
-  roamRadius: 0
-  stayBlack: 0
-  fadeSecondsOverride: 0
-  cards: []
-  cardSeconds: 5
-  flashback: 1
-  armTugRumble: 0
-  tugHand: 1
-  tugStrength: 0.6
-  beatSound: {fileID: 0}
-  whiteFlash: 0
-  flashCard: 
-  darkness: 0
-  muffleVoices: 0
-  showHeart: 1
-  heartAtStart: -1
-  onlyIfChoice: "fight=watch"
-  choiceKey: 
-  choices: []
-  choiceSeconds: 8
-  empathyGuide: 
-  actorCues:
-  - actor: {fileID: 100869}
-    action: 5
-    target: {fileID: 0}
-    animTrigger: 
-    delay: 0
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100862}
-    action: 3
-    target: {fileID: 0}
-    animTrigger: Calm
-    delay: 0
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100862}
-    action: 1
-    target: {fileID: 300224}
-    animTrigger: 
-    delay: 0.6
-    speed: 0.7
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100862}
-    action: 3
-    target: {fileID: 0}
-    animTrigger: Despair
     delay: 0
     speed: 0
     waitUntilDone: 1
@@ -27896,37 +28488,7 @@ MonoBehaviour:
     action: 2
     target: {fileID: 0}
     animTrigger: 
-    delay: 5.5
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100862}
-    action: 3
-    target: {fileID: 0}
-    animTrigger: Stand
-    delay: 0.5
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100862}
-    action: 3
-    target: {fileID: 0}
-    animTrigger: WipeFace
-    delay: 0.9
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 0}
-    action: 3
-    target: {fileID: 0}
-    animTrigger: 
-    delay: 1.8
+    delay: 0
     speed: 0
     waitUntilDone: 1
     onCueDone:
@@ -27934,14 +28496,25 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 0
-    text: "Daddy...?"
+    text: "Daddy... help me tie?"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
-    delayBefore: 4.5
+    delayBefore: 0.3
     holdAfter: 0.5
     rumble: 0
-    thought: 1
-    hurt: 0.03
+    thought: 0
+    hurt: 0
+    mendsHeart: 0
+  - speaker: 1
+    text: "No time! Do it yourself, quickly!"
+    clip: {fileID: 0}
+    placeholderSeconds: 2.3
+    delayBefore: 0.4
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0.08
+    mendsHeart: 0
   advanceWhen: 0
   playerActionBeforeDialogue: 0
   seconds: 3
@@ -27962,22 +28535,22 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &300240
+--- !u!114 &300248
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300238}
+  m_GameObject: {fileID: 300246}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
-  storyboardPanel: 3
-  description: "I open my door a little. Daddy is crouched with his head in his hands. Then he sees me, wipes his face and stands up. Then the empathy bell."
-  playerMove: 1
-  playerAnchor: {fileID: 300228}
+  storyboardPanel: 5
+  description: "I try to do it myself so Daddy won't be angry."
+  playerMove: 0
+  playerAnchor: {fileID: 100884}
   fadeToAnchorFirst: 0
   glidePath: []
   glideSpeed: 1.1
@@ -28002,36 +28575,17 @@ MonoBehaviour:
   muffleVoices: 0
   showHeart: 1
   heartAtStart: -1
-  onlyIfChoice: "fight=hide"
+  onlyIfChoice: "laces=self"
   choiceKey: 
   choices: []
   choiceSeconds: 8
-  empathyGuide: "Hiding doesn't mean they can't hear. After a fight, go to your child. Tell them they are safe, and that it is not their fault."
+  choiceEchoes: []
+  empathyGuide: 
   actorCues:
-  - actor: {fileID: 100869}
-    action: 5
-    target: {fileID: 0}
-    animTrigger: 
-    delay: 0
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
   - actor: {fileID: 100862}
     action: 0
-    target: {fileID: 300224}
+    target: {fileID: 100904}
     animTrigger: 
-    delay: 0
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100862}
-    action: 3
-    target: {fileID: 0}
-    animTrigger: Despair
     delay: 0
     speed: 0
     waitUntilDone: 1
@@ -28042,43 +28596,23 @@ MonoBehaviour:
     action: 2
     target: {fileID: 0}
     animTrigger: 
-    delay: 5.5
+    delay: 0
     speed: 0
     waitUntilDone: 1
     onCueDone:
       m_PersistentCalls:
         m_Calls: []
-  - actor: {fileID: 100862}
-    action: 3
-    target: {fileID: 0}
-    animTrigger: Stand
-    delay: 0.5
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100862}
-    action: 3
-    target: {fileID: 0}
-    animTrigger: WipeFace
-    delay: 0.9
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 0}
-    action: 3
-    target: {fileID: 0}
-    animTrigger: 
-    delay: 1.8
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  lines: []
+  lines:
+  - speaker: 0
+    text: "I can do it... I big boy already."
+    clip: {fileID: 0}
+    placeholderSeconds: 3
+    delayBefore: 0.3
+    holdAfter: 0.5
+    rumble: 0
+    thought: 1
+    hurt: 0
+    mendsHeart: 0
   advanceWhen: 0
   playerActionBeforeDialogue: 0
   seconds: 3
@@ -28095,29 +28629,17 @@ MonoBehaviour:
   fallbackTimeout: 30
   onBeatStart:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 300015}
-        m_TargetAssemblyTypeName: ChildPOV.SwingDoor, ChildPOV.Runtime
-        m_MethodName: Open
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &300243
+--- !u!114 &300251
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300241}
+  m_GameObject: {fileID: 300249}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -28156,6 +28678,7 @@ MonoBehaviour:
   choiceKey: 
   choices: []
   choiceSeconds: 8
+  choiceEchoes: []
   empathyGuide: "Small hands need time. When you rush in anger, your child learns that needing help is wrong. Take one breath, kneel down, and help."
   actorCues:
   - actor: {fileID: 100862}
@@ -28198,6 +28721,7 @@ MonoBehaviour:
     rumble: 0
     thought: 1
     hurt: 0
+    mendsHeart: 0
   - speaker: 1
     text: "Faster..."
     clip: {fileID: 0}
@@ -28207,6 +28731,7 @@ MonoBehaviour:
     rumble: 0
     thought: 0
     hurt: 0.04
+    mendsHeart: 0
   - speaker: 1
     text: "HURRY UP!"
     clip: {fileID: 0}
@@ -28216,6 +28741,7 @@ MonoBehaviour:
     rumble: 1
     thought: 0
     hurt: 0.12
+    mendsHeart: 0
   - speaker: 0
     text: "I trying! I trying..."
     clip: {fileID: 0}
@@ -28225,6 +28751,7 @@ MonoBehaviour:
     rumble: 0
     thought: 0
     hurt: 0.04
+    mendsHeart: 0
   advanceWhen: 1
   playerActionBeforeDialogue: 0
   seconds: 0.8
@@ -28269,7 +28796,533 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &300244
+--- !u!114 &300254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
+  storyboardPanel: 7
+  description: "I say sorry, for something that was never my fault. Then the empathy bell."
+  playerMove: 0
+  playerAnchor: {fileID: 100894}
+  fadeToAnchorFirst: 0
+  glidePath: []
+  glideSpeed: 1.1
+  glideDelay: 0.5
+  pulledBy: {fileID: 0}
+  pullDistance: 0.55
+  eyeHeight: 0
+  allowWalking: 0
+  roamRadius: 0
+  stayBlack: 0
+  fadeSecondsOverride: 0
+  cards: []
+  cardSeconds: 5
+  flashback: 1
+  armTugRumble: 0
+  tugHand: 1
+  tugStrength: 0.6
+  beatSound: {fileID: 0}
+  whiteFlash: 0
+  flashCard: 
+  darkness: 0
+  muffleVoices: 0
+  showHeart: 1
+  heartAtStart: -1
+  onlyIfChoice: "lift=sorry"
+  choiceKey: 
+  choices: []
+  choiceSeconds: 8
+  choiceEchoes: []
+  empathyGuide: "When you put your partner down in front of your child, you hurt someone they love. Don't make them choose a side. Keep your frustration with each other away from little ears."
+  actorCues:
+  - actor: {fileID: 100862}
+    action: 0
+    target: {fileID: 100910}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  lines:
+  - speaker: 0
+    text: "Sorry, Daddy. I tie faster next time."
+    clip: {fileID: 0}
+    placeholderSeconds: 2.7
+    delayBefore: 0.4
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0.06
+    mendsHeart: 0
+  - speaker: 1
+    text: "..."
+    clip: {fileID: 0}
+    placeholderSeconds: 1.6
+    delayBefore: 0.6
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0
+    mendsHeart: 0
+  advanceWhen: 0
+  playerActionBeforeDialogue: 0
+  seconds: 3
+  grabTarget: {fileID: 0}
+  interactTarget: {fileID: 0}
+  interactHint: 
+  hintAfterSeconds: 0
+  faceOnArrive: {fileID: 0}
+  desktopLookAt: {fileID: 0}
+  lookDownThreshold: 0.65
+  lookDownHoldSeconds: 1.2
+  reachPoint: {fileID: 0}
+  reachRadius: 0.6
+  fallbackTimeout: 30
+  onBeatStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onBeatEnd:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &300257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
+  storyboardPanel: 7
+  description: "I say nothing. Daddy doesn't notice. Then the empathy bell."
+  playerMove: 0
+  playerAnchor: {fileID: 100894}
+  fadeToAnchorFirst: 0
+  glidePath: []
+  glideSpeed: 1.1
+  glideDelay: 0.5
+  pulledBy: {fileID: 0}
+  pullDistance: 0.55
+  eyeHeight: 0
+  allowWalking: 0
+  roamRadius: 0
+  stayBlack: 0
+  fadeSecondsOverride: 0
+  cards: []
+  cardSeconds: 5
+  flashback: 1
+  armTugRumble: 0
+  tugHand: 1
+  tugStrength: 0.6
+  beatSound: {fileID: 0}
+  whiteFlash: 0
+  flashCard: 
+  darkness: 0
+  muffleVoices: 0
+  showHeart: 1
+  heartAtStart: -1
+  onlyIfChoice: "lift=quiet"
+  choiceKey: 
+  choices: []
+  choiceSeconds: 8
+  choiceEchoes: []
+  empathyGuide: "When you put your partner down in front of your child, you hurt someone they love. Don't make them choose a side. Keep your frustration with each other away from little ears."
+  actorCues:
+  - actor: {fileID: 100862}
+    action: 0
+    target: {fileID: 100910}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  lines:
+  - speaker: 0
+    text: "I don't want to make Daddy angry."
+    clip: {fileID: 0}
+    placeholderSeconds: 2.7
+    delayBefore: 0.4
+    holdAfter: 0.5
+    rumble: 0
+    thought: 1
+    hurt: 0.05
+    mendsHeart: 0
+  advanceWhen: 0
+  playerActionBeforeDialogue: 0
+  seconds: 3
+  grabTarget: {fileID: 0}
+  interactTarget: {fileID: 0}
+  interactHint: 
+  hintAfterSeconds: 0
+  faceOnArrive: {fileID: 0}
+  desktopLookAt: {fileID: 0}
+  lookDownThreshold: 0.65
+  lookDownHoldSeconds: 1.2
+  reachPoint: {fileID: 0}
+  reachRadius: 0.6
+  fallbackTimeout: 30
+  onBeatStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onBeatEnd:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &300260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
+  storyboardPanel: 7
+  description: "Everything goes white: what I needed to hear. Back at the shoes, Daddy kneels down to my height. 'I'm sorry. It's not your fault.' My heart is mended, but the cracks still show."
+  playerMove: 1
+  playerAnchor: {fileID: 100884}
+  fadeToAnchorFirst: 0
+  glidePath: []
+  glideSpeed: 1.1
+  glideDelay: 0.5
+  pulledBy: {fileID: 0}
+  pullDistance: 0.55
+  eyeHeight: 0
+  allowWalking: 0
+  roamRadius: 0
+  stayBlack: 0
+  fadeSecondsOverride: 1.2
+  cards: []
+  cardSeconds: 5
+  flashback: 1
+  armTugRumble: 0
+  tugHand: 1
+  tugStrength: 0.6
+  beatSound: {fileID: 0}
+  whiteFlash: 1
+  flashCard: "What I needed to hear"
+  darkness: 0
+  muffleVoices: 0
+  showHeart: 1
+  heartAtStart: -1
+  onlyIfChoice: 
+  choiceKey: 
+  choices: []
+  choiceSeconds: 8
+  choiceEchoes: []
+  empathyGuide: 
+  actorCues:
+  - actor: {fileID: 100869}
+    action: 5
+    target: {fileID: 0}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 0
+    target: {fileID: 300230}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: Calm
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 3
+    target: {fileID: 0}
+    animTrigger: Kneel
+    delay: 0.4
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  lines:
+  - speaker: 1
+    text: "Hey... come here."
+    clip: {fileID: 0}
+    placeholderSeconds: 1.6
+    delayBefore: 1.6
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0
+    mendsHeart: 0
+  - speaker: 1
+    text: "I'm sorry I shouted."
+    clip: {fileID: 0}
+    placeholderSeconds: 1.6
+    delayBefore: 0.4
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0
+    mendsHeart: 0
+  - speaker: 1
+    text: "It's not your fault. Okay?"
+    clip: {fileID: 0}
+    placeholderSeconds: 1.9
+    delayBefore: 0.5
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0
+    mendsHeart: 1
+  - speaker: 0
+    text: "Okay, Daddy."
+    clip: {fileID: 0}
+    placeholderSeconds: 1.6
+    delayBefore: 0.6
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0
+    mendsHeart: 0
+  advanceWhen: 1
+  playerActionBeforeDialogue: 0
+  seconds: 2
+  grabTarget: {fileID: 0}
+  interactTarget: {fileID: 0}
+  interactHint: 
+  hintAfterSeconds: 0
+  faceOnArrive: {fileID: 0}
+  desktopLookAt: {fileID: 0}
+  lookDownThreshold: 0.65
+  lookDownHoldSeconds: 1.2
+  reachPoint: {fileID: 0}
+  reachRadius: 0.6
+  fallbackTimeout: 30
+  onBeatStart:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 100629}
+        m_TargetAssemblyTypeName: ChildPOV.SwingDoor, ChildPOV.Runtime
+        m_MethodName: SnapClosed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 100739}
+        m_TargetAssemblyTypeName: ChildPOV.SlidingDoors, ChildPOV.Runtime
+        m_MethodName: Close
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 100579}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine.CoreModule
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 300216}
+        m_TargetAssemblyTypeName: ChildPOV.ShoeFumble, ChildPOV.Runtime
+        m_MethodName: ResetLaces
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onBeatEnd:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &300263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
+  storyboardPanel: 8
+  description: "On black: a look back at what I chose."
+  playerMove: 0
+  playerAnchor: {fileID: 0}
+  fadeToAnchorFirst: 0
+  glidePath: []
+  glideSpeed: 1.1
+  glideDelay: 0.5
+  pulledBy: {fileID: 0}
+  pullDistance: 0.55
+  eyeHeight: 1.5
+  allowWalking: 0
+  roamRadius: 0
+  stayBlack: 0
+  fadeSecondsOverride: 1.5
+  cards: []
+  cardSeconds: 6
+  flashback: 0
+  armTugRumble: 0
+  tugHand: 1
+  tugStrength: 0.6
+  beatSound: {fileID: 0}
+  whiteFlash: 0
+  flashCard: 
+  darkness: 0
+  muffleVoices: 0
+  showHeart: 0
+  heartAtStart: -1
+  onlyIfChoice: 
+  choiceKey: 
+  choices: []
+  choiceSeconds: 8
+  choiceEchoes:
+  - "fight=watch | You kept watching. You saw everything, and you couldn't make it stop."
+  - "fight=hide | You hid. You still heard everything."
+  - "laces=ask | You asked for help, and were told to hurry."
+  - "laces=self | You tried on your own. Small hands need time."
+  - "lift=sorry | You said sorry for something that was never your fault."
+  - "lift=quiet | You stayed quiet, so Daddy wouldn't be angry."
+  empathyGuide: 
+  actorCues: []
+  lines: []
+  advanceWhen: 0
+  playerActionBeforeDialogue: 0
+  seconds: 3
+  grabTarget: {fileID: 0}
+  interactTarget: {fileID: 0}
+  interactHint: 
+  hintAfterSeconds: 0
+  faceOnArrive: {fileID: 0}
+  desktopLookAt: {fileID: 0}
+  lookDownThreshold: 0.65
+  lookDownHoldSeconds: 1.2
+  reachPoint: {fileID: 0}
+  reachRadius: 0.6
+  fallbackTimeout: 30
+  onBeatStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onBeatEnd:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &300266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
+  storyboardPanel: 10
+  description: "One thing to do after a fight, and where to get support."
+  playerMove: 0
+  playerAnchor: {fileID: 0}
+  fadeToAnchorFirst: 0
+  glidePath: []
+  glideSpeed: 1.1
+  glideDelay: 0.5
+  pulledBy: {fileID: 0}
+  pullDistance: 0.55
+  eyeHeight: 1.5
+  allowWalking: 0
+  roamRadius: 0
+  stayBlack: 0
+  fadeSecondsOverride: 1.5
+  cards:
+  - "After a fight, go to your child.\nGet down to their height and tell them:\n\"This is not your fault. We both love you.\""
+  - "Need support?\n[SUPPORT CONTACT - to be confirmed by MSF]"
+  cardSeconds: 9
+  flashback: 0
+  armTugRumble: 0
+  tugHand: 1
+  tugStrength: 0.6
+  beatSound: {fileID: 0}
+  whiteFlash: 0
+  flashCard: 
+  darkness: 0
+  muffleVoices: 0
+  showHeart: 0
+  heartAtStart: -1
+  onlyIfChoice: 
+  choiceKey: 
+  choices: []
+  choiceSeconds: 8
+  choiceEchoes: []
+  empathyGuide: 
+  actorCues: []
+  lines: []
+  advanceWhen: 0
+  playerActionBeforeDialogue: 0
+  seconds: 3
+  grabTarget: {fileID: 0}
+  interactTarget: {fileID: 0}
+  interactHint: 
+  hintAfterSeconds: 0
+  faceOnArrive: {fileID: 0}
+  desktopLookAt: {fileID: 0}
+  lookDownThreshold: 0.65
+  lookDownHoldSeconds: 1.2
+  reachPoint: {fileID: 0}
+  reachRadius: 0.6
+  fallbackTimeout: 30
+  onBeatStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onBeatEnd:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &300267
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -84,12 +84,17 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 | 3c | *Keep watching:* Daddy crouches with his head in his hands, sees you, wipes his face and stands | Watch |
 | 3d | *Hide:* you peek out of your door and see the same. Then the empathy bell (hiding) | Watch, then tap the bell |
 | 4 | The plush drops. Daddy takes your hand and pulls you to the main door (you walk at his left side) | Pulled along, rumble |
-| 5 | Shoes at the main door: "Daddy... help me tie?" | Use your shoes (**E** / trigger) |
+| 5 | Shoes at the main door. Daddy: "Quickly, wear your shoes." Then two cards: **Ask Daddy for help** or **Try it myself** | Use your shoes, then pick a card |
+| 5a | *Ask:* "Daddy... help me tie?" "No time! Do it yourself, quickly!" / *Myself:* "I can do it... I big boy already." | Listen |
 | 5b | Daddy steps outside. You kneel and fumble at the laces and only tangle them. He shouts at you to hurry. Then the empathy bell | Watch, then tap the bell |
 | 6 | Dragged down the corridor, a shoe slips off: "Daddy... you and Mummy angry at me?" | Pulled along |
-| 7 | In the lift, Daddy vents about Mommy. Then the empathy bell | Listen, then tap the bell |
+| 7 | In the lift, Daddy vents about Mommy. Then two cards: **Stay quiet** or **Say sorry** | Pick a card (8 s, then you stay quiet) |
+| 7a | *Sorry:* "Sorry, Daddy. I tie faster next time." / *Quiet:* "I don't want to make Daddy angry." Then the empathy bell | Listen, then tap the bell |
+| 7c | White: "What I needed to hear". Back at the shoes, Daddy kneels down to your height: "I'm sorry I shouted. It's not your fault. Okay?" The heart is mended with plasters, the cracks still show | Listen |
 | 8 | Everything goes white, then you're back in the emptied flat as a teenager, holding the old shoes. You sigh and put them down | Nothing, just watch |
+| 8b | On black, one card looking back at what you chose (each beat's **Choice Echoes**, e.g. "You hid. You still heard everything.") | Read |
 | 9 | End cards | Read |
+| 10 | For parents: one thing to do after a fight, then **support contact (placeholder: replace "[SUPPORT CONTACT - to be confirmed by MSF]" in this beat's Cards)** | Read |
 
 **Branches:** a beat with **Only If Choice** (e.g. `fight=hide`) only plays if that was picked. A beat with a **Choice Key** and **Choices** shows the handwritten cards at its end; each choice has a label, a value and how much it hurts the heart. Jumping straight to a branch beat to test follows the first choice.
 
@@ -103,7 +108,7 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 
 **Empathy guide:** a beat's **Empathy Guide** text makes a golden bell appear near the middle of the view when the beat ends. The story waits until it's tapped (point and pull the trigger, or look and press E); after 5 seconds a prompt says to tap it. The card shows the words, and **Continue** appears after 3 seconds. Bell settings are on the **Story** object > **Empathy Bell** (added when you press Play).
 
-**Daddy crouching:** the cues **Despair** (crouch, head in his hands, shoulders shaking), **Stand** and **WipeFace** are animator triggers that the code poses by itself, like Angry and Shout.
+**Daddy crouching:** the cues **Despair** (crouch, head in his hands, shoulders shaking), **Kneel** (down at the child's height, gentle), **Stand** and **WipeFace** are animator triggers that the code poses by itself, like Angry and Shout.
 
 **Layout:** the main door (to the corridor and lift) is on the west wall between the living room and the kitchen. The side door on the east end of the hallway is the one Mommy storms out of.
 
