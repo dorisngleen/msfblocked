@@ -50,6 +50,14 @@ namespace ChildPOV
         readonly Dictionary<string, string> _choices = new Dictionary<string, string>();
         ChoiceCards _choiceCards;
         EmpathyBell _bell;
+        ComfortActions _comfort;
+        readonly List<StoryInteractable> _reachOut = new List<StoryInteractable>();
+        bool _earsCovered;
+        float _peakUntil;
+        InputAction _begin;
+
+        /// <summary>The player covered or uncovered their ears (from Comfort Actions).</summary>
+        public void SetEarsCovered(bool on) { _earsCovered = on; }
 
         /// <summary>What the player chose for a choice key (e.g. "fight"), or null.</summary>
         public string Choice(string key) => key != null && _choices.TryGetValue(key, out var v) ? v : null;
@@ -91,6 +99,16 @@ namespace ChildPOV
             }
             if (player) { _movement = player.GetComponent<PlayerMovement>(); _interactor = player.GetComponent<PlayerInteractor>(); _hands = player.GetComponent<ChildHands>(); }
             _interactables = FindObjectsByType<StoryInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            if (player)
+            {
+                _comfort = player.GetComponent<ComfortActions>() ?? player.gameObject.AddComponent<ComfortActions>();
+                _comfort.Setup(player, this);
+            }
+            foreach (var a in actors) if (a) _reachOut.Add(MakeReachOut(a));
+            _begin = new InputAction("Begin", InputActionType.Button);
+            _begin.AddBinding("<Keyboard>/space"); _begin.AddBinding("<Keyboard>/e"); _begin.AddBinding("<Keyboard>/enter"); _begin.AddBinding("<Mouse>/leftButton");
+            _begin.AddBinding("<XRController>{RightHand}/{TriggerButton}"); _begin.AddBinding("<XRController>{LeftHand}/{TriggerButton}");
+            _begin.AddBinding("<XRController>{RightHand}/{PrimaryButton}"); _begin.AddBinding("<Gamepad>/buttonSouth");
             _nextLine = new InputAction("Next Line", InputActionType.Button);
             _nextLine.AddBinding("<Keyboard>/space");
             _nextLine.AddBinding("<Keyboard>/enter");
@@ -98,8 +116,54 @@ namespace ChildPOV
             _nextLine.AddBinding("<Gamepad>/buttonSouth");
         }
 
-        void OnEnable() => _nextLine?.Enable();
-        void OnDisable() => _nextLine?.Disable();
+        void OnEnable() { _nextLine?.Enable(); _begin?.Enable(); }
+        void OnDisable() { _nextLine?.Disable(); _begin?.Disable(); }
+
+        // Reaching out to Mummy or Daddy: point at them and pull the trigger. Nobody notices.
+        StoryInteractable MakeReachOut(StoryActor a)
+        {
+            var go = new GameObject("Reach Out (comfort)");
+            go.SetActive(false);
+            go.transform.SetParent(a.transform, false);
+            var col = go.AddComponent<BoxCollider>(); col.isTrigger = true; col.size = new Vector3(0.55f, 1.6f, 0.55f); col.center = new Vector3(0, 0.85f, 0);
+            var it = go.AddComponent<StoryInteractable>();
+            string name = a.who == Speaker.Mommy ? "Mummy" : "Daddy";
+            it.prompt = "Reach out to " + name; it.showMarker = false; it.reusable = true; it.onlyWhenStoryAsks = false; it.maxDistance = 3f;
+            it.Available = false;
+            it.onInteract.AddListener(() => StartCoroutine(ReachOut(it, a, name)));
+            go.SetActive(true);
+            return it;
+        }
+
+        IEnumerator ReachOut(StoryInteractable it, StoryActor a, string name)
+        {
+            it.Available = false;
+            if (_hands) _hands.ReachTowards(a.transform, 1.4f);
+            if (subtitles) subtitles.ShowAside(name + "...?", 2.2f);
+            Haptics.Pulse(HandSide.Right, 0.15f, 0.15f);
+            yield return new WaitForSeconds(1.6f);
+            if (heart) heart.Hurt(0.03f);   // they didn't hear
+            yield return new WaitForSeconds(2.4f);
+            var b = Current;
+            it.Available = b != null && b.comfortActions && _comfortOpen;
+        }
+        bool _comfortOpen;
+
+        void SetComfort(bool on, StoryBeat beat)
+        {
+            _comfortOpen = on;
+            if (_comfort) _comfort.NewBeat(on);
+            foreach (var it in _reachOut) if (it) it.Available = on && it.transform.parent.gameObject.activeInHierarchy;
+        }
+
+        IEnumerator HintFor(string text, float seconds)
+        {
+            if (_interactor == null || string.IsNullOrEmpty(text)) yield break;
+            yield return new WaitForSeconds(1.2f);
+            if (string.IsNullOrEmpty(_interactor.Hint)) _interactor.SetHint(text);
+            yield return new WaitForSeconds(seconds);
+            if (_interactor.Hint == text) _interactor.SetHint(null);
+        }
 
         /// <summary>Cut the current subtitle short and go to the next line.</summary>
         public void NextLine() => _skipLine = true;
@@ -117,9 +181,34 @@ namespace ChildPOV
             StopBeatRoutines();
             if (fader) fader.HideCard();
             if (fromBeat <= 0) _choices.Clear();
+            ChoiceCards.ClearAll();
+            if (subtitles) subtitles.Hide();
+            if (_interactor) _interactor.SetHint(null);
+            SetComfort(false, null);
+            StopPull();
             AudioListener.volume = 1f;
             _run = StartCoroutine(RunFrom(Mathf.Clamp(fromBeat, 0, Mathf.Max(0, Beats.Count - 1))));
         }
+
+        /// <summary>Stop everything and hold on a black screen with a message (the event's stop button). Play(0) starts again.</summary>
+        public void Halt(string message)
+        {
+            if (_run != null) StopCoroutine(_run);
+            _run = null;
+            StopBeatRoutines();
+            ChoiceCards.ClearAll();
+            if (subtitles) subtitles.Hide();
+            if (_interactor) _interactor.SetHint(null);
+            SetComfort(false, null);
+            StopPull();
+            if (heart) heart.Show(false);
+            if (fader) { StartCoroutine(fader.FadeOut(0.5f)); if (!string.IsNullOrEmpty(message)) fader.ShowCard(message); }
+            _black = true;
+            CurrentIndex = -1;
+        }
+
+        /// <summary>True while a beat is playing.</summary>
+        public bool IsPlaying => _run != null;
 
         /// <summary>A hard jolt in both controllers, for the push.</summary>
         public void PushRumble() => Haptics.Pulse(HandSide.Both, 0.8f, 0.25f);
@@ -238,6 +327,8 @@ namespace ChildPOV
             bool offerNow = beat.playerActionBeforeDialogue || beat.lines.Count == 0;
             foreach (var it in _interactables) if (it) it.Available = !it.onlyWhenStoryAsks || (it == beat.interactTarget && offerNow);
             if (_interactor) _interactor.SetHint(null);
+            SetComfort(beat.comfortActions, beat);
+            if (!string.IsNullOrEmpty(beat.comfortHint)) StartBeatRoutine(HintFor(beat.comfortHint, 7f));
             beat.onBeatStart.Invoke();
             _lookBeat = beat;
             if (beat.desktopLookAt) StartBeatRoutine(LookAtWhileBeat(beat, beat.desktopLookAt));
@@ -254,9 +345,14 @@ namespace ChildPOV
                 foreach (var card in cardList)
                 {
                     if (_skip) break;
-                    if (fader) fader.ShowCard(card);
+                    if (fader) fader.ShowCard(beat.cardsWaitForUse ? card + "\n\n<size=26><i>Pull the trigger to continue</i></size>" : card);
                     float t = 0;
-                    while (t < beat.cardSeconds && !_skip) { t += Time.deltaTime; yield return null; }
+                    if (beat.cardsWaitForUse)
+                    {
+                        yield return new WaitForSeconds(0.8f);   // so a press from the last visitor doesn't skip it
+                        while (!_skip && !_begin.WasPressedThisFrame()) yield return null;
+                    }
+                    else while (t < beat.cardSeconds && !_skip) { t += Time.deltaTime; yield return null; }
                     if (fader) fader.HideCard();
                     yield return new WaitForSeconds(0.4f);
                 }
@@ -289,6 +385,8 @@ namespace ChildPOV
             }
 
             while (running.Count > 0 && !_skip) yield return null;
+            while (ShoeFumble.AnyFumbling && !_skip) yield return null;   // the child is still fighting with the laces
+            SetComfort(false, beat);
 
             // 4. A choice at the end of the beat (cards in front of the player).
             if (beat.choices.Count > 0 && !string.IsNullOrEmpty(beat.choiceKey))
@@ -431,6 +529,13 @@ namespace ChildPOV
                 if (line.rumble) Haptics.Pulse(HandSide.Both, 0.9f, Mathf.Min(duration, 0.6f));
                 var speaker = line.thought ? null : ActorFor(line.speaker);
                 if (speaker) speaker.Speak(duration, IsShouting(line.text));
+                // the loudest shouting in a memory, when the heart is already badly hurt: the edges go dark and the world goes muffled
+                if (beat.flashback && parent && heart && heart.Hurt01 >= 0.45f && IsShouting(line.text))
+                {
+                    if (view) view.Peak(duration + 0.3f);
+                    _peakUntil = Time.time + duration + 0.3f;
+                    Haptics.Pulse(HandSide.Both, 0.35f, 0.3f);
+                }
 
                 float t = 0, total = duration + line.holdAfter;
                 while (t < total && !_skip && !_skipLine) { t += Time.deltaTime; yield return null; }
@@ -508,14 +613,28 @@ namespace ChildPOV
         }
 
         /// <summary>Mommy and Daddy's voices as if through a wall.</summary>
-        void SetMuffled(bool on)
+        bool _beatMuffled;
+        void SetMuffled(bool on) { _beatMuffled = on; ApplyMuffle(); }
+
+        void LateUpdate()
         {
+            bool peak = Time.time < _peakUntil;
+            float want = _beatMuffled ? 650f : _earsCovered ? 900f : peak ? 1400f : 22000f;
+            if (Mathf.Abs(want - _muffleNow) > 1f) ApplyMuffle();
+        }
+        float _muffleNow = 22000f;
+
+        void ApplyMuffle()
+        {
+            bool peak = Time.time < _peakUntil;
+            _muffleNow = _beatMuffled ? 650f : _earsCovered ? 900f : peak ? 1400f : 22000f;
+            bool on = _muffleNow < 20000f;
             foreach (var a in actors)
             {
                 if (a == null || a.voice == null) continue;
                 var lp = a.voice.GetComponent<AudioLowPassFilter>();
                 if (lp == null) { if (!on) continue; lp = a.voice.gameObject.AddComponent<AudioLowPassFilter>(); }
-                lp.cutoffFrequency = 650f;
+                lp.cutoffFrequency = _muffleNow;
                 lp.enabled = on;
             }
         }

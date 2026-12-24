@@ -106,7 +106,7 @@ namespace ChildPOV
 
         StoryInteractable MakeBell(out RectTransform swing, out Image glow)
         {
-            var root = new GameObject("Empathy Bell");
+            var root = new GameObject("Empathy Bell"); ChoiceCards.Track(root);
             root.SetActive(false);
             var col = root.AddComponent<SphereCollider>(); col.radius = bellSize * 0.75f; col.isTrigger = true;
             var canvas = UIKit.MakeCanvas("Bell", root.transform, Vector3.zero, new Vector2(300, 300), bellSize / 200f, 60);
@@ -126,7 +126,7 @@ namespace ChildPOV
         {
             Vector3 fwd = head.forward; fwd.y = Mathf.Clamp(fwd.y, -0.3f, 0.2f); fwd.Normalize();
             Vector3 pos = head.position + fwd * 0.85f + Vector3.up * 0.04f;
-            var root = new GameObject("Empathy Guide Card");
+            var root = new GameObject("Empathy Guide Card"); ChoiceCards.Track(root);
             root.transform.SetPositionAndRotation(pos, Quaternion.LookRotation(pos - head.position, Vector3.up));
             var canvas = UIKit.MakeCanvas("Card", root.transform, Vector3.zero, new Vector2(1000, 560), cardWidth / 1000f, 70);
             group = canvas.gameObject.AddComponent<CanvasGroup>(); group.alpha = 0;

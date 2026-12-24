@@ -19,9 +19,14 @@ This repo is a **working greybox**. The rooms are simple low-poly blocks, and Mo
 | Walk | **W A S D** or arrow keys | Left thumbstick (right thumbstick snap-turns) |
 | Interact (pick up, use) | Look at it, press **E** (or left click) | Point the right controller at it (or touch it), pull the **trigger** or **grip** |
 | Next subtitle line | **Space** or **Enter** | **A** button |
+| Cover your ears (fight) | Hold **C** | Put both hands to the sides of your head |
+| Hug the plush (fight) | Hold **H** | Hold both hands to your chest |
+| Reach out to Mummy / Daddy (fight) | Look at them, press **E** | Point at them, pull the **trigger** |
+| Tie your laces (beat 5b) | Press **E** again and again | Pull the **trigger** again and again |
+| Stop at any time | **Esc** | Hold **both grips** for 2 seconds |
 | Testing only | **N** skip beat, **1-9** jump to a beat, **R** restart | |
 
-D is part of WASD walking, so "next" is on Space instead. The number keys jump to the first nine beats in hierarchy order: **1** = present day, **2** = fight, **3** = 2b, **4** = 3 (push), **5** = 3b (hiding), **6** = 3c, **7** = 3d, **8** = 4 (pulled), **9** = 5 (shoes). For later beats, set **Start Beat** on the Story Manager (counting from 0).
+D is part of WASD walking, so "next" is on Space instead. The number keys jump to the first nine beats in hierarchy order: **1** = title, **2** = present day, **3** = fight, **4** = 2b, **5** = 3 (push), **6** = 3b (hiding), **7** = 3c, **8** = 3d, **9** = 4 (pulled). For later beats, set **Start Beat** on the Story Manager (counting from 0).
 
 During the fight, Mommy storming out, being pulled along and the last scene the player can't walk, only look around. At the shoes and in the lift they can move a little inside a small circle around their spot. Each beat's **Allow Walking** and **Roam Radius** set this (0 = walk anywhere).
 
@@ -148,3 +153,26 @@ All of the project's own work is inside `Assets/ChildPOV`. You can copy that fol
 | 26 to 28 Dec | Friend's home scene + Mom/Dad models go in (see [SWAP_IN_GUIDE.md](SWAP_IN_GUIDE.md)). Move the waypoints onto the real layout. Hook up animator triggers. |
 | 29 Dec to 1 Jan | Polish (lighting, comfort, audio mix), playtests, final build. |
 | 2 Jan | Submit. |
+
+## Comfort actions (during the fight)
+
+In the fight beats (each beat's **Comfort Actions** tick) the child can do what scared little kids do. None of it changes the story; it only changes how it feels.
+
+- **Cover your ears:** the shouting goes muffled and quieter, but you can still hear it. The first time, the child thinks "Too loud... too loud...".
+- **Hug the plush:** the heartbeat slowly calms down (the cracks stay), with a soft pulse in the controllers. "Shh... it's okay..."
+- **Reach out to Mummy or Daddy:** your hand reaches out and you whisper "Daddy...?". Nobody notices, and the heart hurts a little.
+- A hint at the top explains each one once (each beat's **Comfort Hint**). Settings are on **Comfort Actions** (added to the player by itself).
+
+**Tying your laces yourself (5b):** every trigger pull is a tug, and every tug makes the knot worse. Doing nothing, it still tangles by itself, so nobody gets stuck. The story waits until the laces are hopeless.
+
+**Loudest shouting:** when a parent shouts in a memory and the heart is already badly cracked, the edges of the view go dark and the voices go muffled for a moment.
+
+## Event mode (for the showcase)
+
+**Event Mode** (on the Story object) runs the experience one visitor after another, with nobody at the keyboard:
+
+- It starts on a **title** and a short **content note**. Each waits for a trigger pull (beat **00**, **Cards Wait For Use**). The title text is a working title: change it in beat 00's **Cards**.
+- **Stop at any time:** hold both grip buttons for 2 seconds (or press Esc). The screen goes dark with "Stopped. Take a moment...", then goes back to the title after 8 seconds.
+- **Back to the title by itself:** 12 seconds after the last card; 20 seconds after the headset is taken off; or after 90 seconds of the headset not moving at all (for example, a visitor walked away while the empathy bell was waiting).
+- Untick **Auto Restart** while you're building, if the restarts get in the way.
+

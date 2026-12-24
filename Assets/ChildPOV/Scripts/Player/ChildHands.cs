@@ -56,6 +56,17 @@ namespace ChildPOV
 
         public void StopFumbling() { _fumbleAt = null; }
 
+        /// <summary>Keyboard view: both hands up over the ears (in VR the player's own hands do it).</summary>
+        public bool CoveringEars { get; set; }
+        /// <summary>Keyboard view: both hands held in to the chest, hugging the plush.</summary>
+        public bool Hugging { get; set; }
+        Transform _reachTarget; float _reachUntil;
+        /// <summary>The right hand reaches out towards someone for a moment (keyboard view; in VR the player reaches).</summary>
+        public void ReachTowards(Transform who, float seconds) { _reachTarget = who; _reachUntil = Time.time + seconds; }
+
+        /// <summary>Where a tracked hand is (VR), or null.</summary>
+        public Transform TrackedHand(bool right) => Tracked(right ? "Right Hand" : "Left Hand");
+
         void Awake()
         {
             if (rig == null) rig = GetComponent<PlayerRig>();
@@ -97,6 +108,35 @@ namespace ChildPOV
             _armL.gameObject.SetActive(false);
             _l.Pose("open");
             Place(_l.root, vr ? Tracked("Left Hand") : null, head, desktopLeft);
+
+            if (!vr && _puller == null && (CoveringEars || Hugging))
+            {
+                // keyboard view: hands over the ears, or held in to the chest
+                Vector3 l = CoveringEars ? new Vector3(-0.1f, 0.0f, 0.02f) : new Vector3(-0.07f, -0.3f, 0.2f);
+                Vector3 r = new Vector3(-l.x, l.y, l.z);
+                Quaternion rl = CoveringEars ? Quaternion.Euler(-70f, 90f, 0) : Quaternion.Euler(10f, 60f, 0);
+                Quaternion rr = CoveringEars ? Quaternion.Euler(-70f, -90f, 0) : Quaternion.Euler(10f, -60f, 0);
+                _l.Pose(Hugging ? "hold" : "open"); _r.Pose(Hugging ? "hold" : "open");
+                _l.root.localPosition = Vector3.Lerp(_l.root.localPosition, l, Time.deltaTime * 8f); _l.root.localRotation = rl;
+                if (_r.root.parent != head) _r.root.SetParent(head, false);
+                _r.root.localPosition = Vector3.Lerp(_r.root.localPosition, r, Time.deltaTime * 8f); _r.root.localRotation = rr;
+                _armR.gameObject.SetActive(false);
+                return;
+            }
+            if (!vr && _puller == null && _reachTarget && Time.time < _reachUntil)
+            {
+                // keyboard view: the right arm reaches out towards Mummy or Daddy
+                Vector3 sh = head.position - Vector3.up * 0.25f + flatRight * 0.18f;
+                Vector3 to = (_reachTarget.position + Vector3.up * 1.0f - sh).normalized;
+                float k = Mathf.Sin(Mathf.Clamp01(1f - (_reachUntil - Time.time) / 1.4f) * Mathf.PI);
+                Vector3 pos = sh + to * (0.2f + 0.3f * k);
+                _r.Pose("open");
+                _r.root.SetParent(transform, true);
+                _r.root.SetPositionAndRotation(pos, Quaternion.LookRotation(to, Vector3.up) * Quaternion.Euler(0, 0, -60f));
+                _r.root.localScale = Vector3.one * handScale;
+                Stretch(_armR, sh, pos - _r.root.rotation * new Vector3(0, 0, 0.03f * handScale));
+                return;
+            }
 
             if (_puller == null)
             {

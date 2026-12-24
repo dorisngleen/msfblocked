@@ -128,6 +128,13 @@ namespace ChildPOV
         [Tooltip("Set the heart to this at the start of the beat (0 = whole). -1 = keep it as it is.")]
         public float heartAtStart = -1f;
 
+        [Tooltip("The child can cover their ears, hug the plush and reach out to Mummy or Daddy during this beat.")]
+        public bool comfortActions = false;
+        [Tooltip("Shown at the top of the view for a few seconds when the beat starts (e.g. how to cover your ears).")]
+        public string comfortHint;
+        [Tooltip("Cards wait for the player to pull the trigger (or press E / Space) instead of moving on by themselves (the title).")]
+        public bool cardsWaitForUse = false;
+
         [Header("Branches")]
         [Tooltip("Only play this beat if an earlier choice was this, e.g. 'fight=hide'. Empty = always plays.")]
         public string onlyIfChoice;

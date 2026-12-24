@@ -24,7 +24,11 @@ namespace ChildPOV
         public float blendSeconds = 1.2f;
 
         Image _tint, _dark;
-        RawImage _edges;
+        RawImage _edges, _peakEdges;
+        float _peak, _peakUntil;
+
+        /// <summary>The shouting peaks: the edges of the view go dark for a moment.</summary>
+        public void Peak(float seconds) { _peakUntil = Time.time + seconds; }
         float _memory, _memoryTarget, _darkness, _darkTarget;
         bool _fogWas; Color _fogColorWas; float _fogDensityWas; FogMode _fogModeWas; bool _fogSaved;
         AudioReverbFilter _reverb;
@@ -49,6 +53,7 @@ namespace ChildPOV
             _canvas = canvas.transform;
             _tint = UIKit.Panel("Memory Tint", canvas.transform, null, Color.clear, new Vector2(1000, 1000), Vector2.zero);
             _edges = UIKit.Picture("Memory Edges", canvas.transform, EdgeTexture(), new Vector2(1000, 1000), Vector2.zero);
+            _peakEdges = UIKit.Picture("Peak Edges (dark)", canvas.transform, _edges.texture, new Vector2(1000, 1000), Vector2.zero);
             _dark = UIKit.Panel("Darkness", canvas.transform, null, Color.clear, new Vector2(1000, 1000), Vector2.zero);
             UIOnTop.Apply(_tint);
             canvas.sortingOrder = 101;   // under the subtitles, heart and fades
@@ -90,6 +95,7 @@ namespace ChildPOV
             float step = Time.deltaTime / Mathf.Max(0.01f, blendSeconds);
             _memory = Mathf.MoveTowards(_memory, _memoryTarget, step);
             _darkness = Mathf.MoveTowards(_darkness, _darkTarget, step);
+            _peak = Mathf.MoveTowards(_peak, Time.time < _peakUntil ? 1f : 0f, Time.deltaTime * (Time.time < _peakUntil ? 3f : 0.8f));
             FitToView();
             Apply();
         }
@@ -100,7 +106,8 @@ namespace ChildPOV
             var t = memoryTint; t.a *= _memory; _tint.color = t;
             var e = memoryEdges; e.a *= _memory; _edges.color = e;
             _dark.color = new Color(0, 0, 0, _darkness * 0.92f);
-            _tint.enabled = t.a > 0.001f; _edges.enabled = e.a > 0.001f; _dark.enabled = _darkness > 0.001f;
+            _peakEdges.color = new Color(0.05f, 0.02f, 0.02f, 0.85f * _peak);
+            _tint.enabled = t.a > 0.001f; _edges.enabled = e.a > 0.001f; _dark.enabled = _darkness > 0.001f; _peakEdges.enabled = _peak > 0.001f;
 
             if (!_fogSaved)
             {

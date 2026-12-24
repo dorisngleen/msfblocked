@@ -44,6 +44,7 @@ namespace ChildPOV
 
         /// <summary>Shown at the top of the view while nothing is targeted (null to clear). The story uses this.</summary>
         public void SetHint(string hint) { _hint = hint; Refresh(); }
+        public string Hint => _hint;
 
         void Update()
         {

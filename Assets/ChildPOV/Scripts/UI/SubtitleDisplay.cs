@@ -133,6 +133,33 @@ namespace ChildPOV
             _arrow.color = c;
         }
 
+        Text _aside; float _asideUntil;
+
+        /// <summary>A little thought of the child's above the subtitles, for a few seconds (e.g. when covering their ears).</summary>
+        public void ShowAside(string text, float seconds)
+        {
+            Build();
+            if (_aside == null && label)
+            {
+                _aside = UIKit.Label("Aside Thought", label.transform.parent, UIKit.Italic, textSize, childColor, TextAnchor.MiddleCenter, new Vector2(maxWidth, 60), new Vector2(0, 190));
+                var o = _aside.gameObject.AddComponent<Outline>(); o.effectColor = new Color(0, 0, 0, 0.85f); o.effectDistance = new Vector2(2.5f, -2.5f);
+                UIOnTop.Apply(label);
+            }
+            if (_aside == null) return;
+            _aside.text = text; _aside.color = childColor; _aside.enabled = true;
+            _asideUntil = Time.time + seconds;
+        }
+
+        void Update()
+        {
+            if (_aside && _aside.enabled)
+            {
+                float left = _asideUntil - Time.time;
+                var c = _aside.color; c.a = Mathf.Clamp01(left / 0.5f); _aside.color = c;
+                if (left <= 0f) _aside.enabled = false;
+            }
+        }
+
         public void Hide()
         {
             if (label) label.enabled = false;

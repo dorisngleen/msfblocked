@@ -21,10 +21,17 @@ namespace ChildPOV
         public float cardWidth = 0.3f;
 
         /// <summary>Make one card the player can point at. Also used by the empathy guide.</summary>
+        static readonly List<GameObject> _spawned = new List<GameObject>();
+        /// <summary>Remember a card or bell, so a restart can clear it away.</summary>
+        public static void Track(GameObject go) { _spawned.RemoveAll(g => g == null); _spawned.Add(go); }
+        /// <summary>Remove every choice card, bell and guide card still showing (the story restarted or was stopped).</summary>
+        public static void ClearAll() { foreach (var g in _spawned) if (g) Destroy(g); _spawned.Clear(); }
+
         public static StoryInteractable MakeCard(string name, string text, string prompt, Vector3 pos, Quaternion rot, float width, Texture tex, Font font, int fontSize, Color textColor)
         {
             float height = width * 360f / 640f;
             var root = new GameObject(name);
+            Track(root);
             root.SetActive(false);   // so the interactable is set up before it wakes
             root.transform.SetPositionAndRotation(pos, rot);
 
