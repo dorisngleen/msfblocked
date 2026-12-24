@@ -16,6 +16,11 @@ namespace ChildPOV
         public Vector3 offset = new Vector3(-0.3f, 0.19f, 0.6f);
         [Tooltip("On a monitor: where the heart sits on screen (0-1 from the bottom left corner).")]
         public Vector2 screenCorner = new Vector2(0.08f, 0.86f);
+        [Tooltip("Write the feeling next to the heart. Off: the heart's face says it on its own.")]
+        public bool showWords = false;
+        [Tooltip("Optional: shown once next to the heart the first time it appears in a run, then it fades. Empty: nothing.")]
+        public string introText = "";
+        public float introSeconds = 4f;
         [Tooltip("The small line above the feeling, for each stage (calm, 1, 2, 3 cracks, broken). Leave one empty to show the feeling on its own.")]
         public string[] feelingLeads = { "I feel...", "I feel...", "I feel...", "I feel...", "" };
         [Tooltip("The feeling written big next to the heart, for each stage (calm, 1, 2, 3 cracks, broken).")]
@@ -23,7 +28,7 @@ namespace ChildPOV
         public string mendedLead = "I feel...";
         public string mendedWord = "a bit better";
         [Tooltip("Width of the heart (m).")]
-        public float size = 0.075f;
+        public float size = 0.11f;
         [Header("Heartbeat")]
         public float calmBpm = 78f;
         public float scaredBpm = 150f;
@@ -36,7 +41,7 @@ namespace ChildPOV
         public float Hurt01 { get; private set; }
         public bool Mended { get; private set; }
 
-        RawImage _img; Text _lead;
+        RawImage _img; Text _lead; Text _intro; float _introT = -1f; bool _introDone; float _pop;
         Text _word;
         Transform _canvas; Camera _cam;
 
@@ -81,6 +86,11 @@ namespace ChildPOV
                 var wo = l.gameObject.AddComponent<Outline>(); wo.effectColor = new Color(0.15f, 0.08f, 0.1f, 0.85f); wo.effectDistance = new Vector2(2.5f, -2.5f);
                 UIOnTop.Apply(l);
             }
+            _intro = UIKit.Label("Intro", canvas.transform, UIKit.Hand, 78, new Color(1f, 0.96f, 0.9f), TextAnchor.MiddleLeft, new Vector2(600, 100), new Vector2(115 + 300, 0));
+            _intro.horizontalOverflow = HorizontalWrapMode.Overflow;
+            var io = _intro.gameObject.AddComponent<Outline>(); io.effectColor = new Color(0.15f, 0.08f, 0.1f, 0.85f); io.effectDistance = new Vector2(2.5f, -2.5f);
+            UIOnTop.Apply(_intro);
+            _intro.text = introText; _intro.color = Color.clear;
             _rt = _img.rectTransform;
             UIOnTop.Apply(_img);
             _audio = gameObject.AddComponent<AudioSource>();
@@ -93,7 +103,7 @@ namespace ChildPOV
         /// <summary>Show or hide the heart (it fades). The heartbeat only plays while it shows.</summary>
         public void Show(bool on) => _visible = on;
 
-        public void ResetHeart(float hurt = 0f) { Hurt01 = Mathf.Clamp01(hurt); Mended = false; SetStage(StageFor(Hurt01)); }
+        public void ResetHeart(float hurt = 0f) { _introDone = false; _introT = -1f; Hurt01 = Mathf.Clamp01(hurt); Mended = false; SetStage(StageFor(Hurt01)); }
 
         /// <summary>Something hurtful happened. 0.1 is about one crack's worth.</summary>
         public void Hurt(float amount)
@@ -124,19 +134,23 @@ namespace ChildPOV
 
         void ShowFeeling(string lead, string word)
         {
+            if (!showWords) { lead = ""; word = ""; }
             bool hasLead = !string.IsNullOrEmpty(lead);
             if (_lead) { _lead.text = lead ?? ""; _lead.enabled = hasLead; }
             // on its own, the feeling sits level with the heart
-            if (_word) { _word.text = word; _word.rectTransform.anchoredPosition = new Vector2(115 + 200, hasLead ? -26 : 0); }
+            if (_word) { _word.enabled = !string.IsNullOrEmpty(word); _word.text = word; _word.rectTransform.anchoredPosition = new Vector2(115 + 200, hasLead ? -26 : 0); }
         }
 
         void Crack(int s)
         {
             SetStage(s);
             _shake = 0.45f;
+            _pop = 1f;   // one short, strong beat so the change is noticed
+            _nextBeat = Time.time + 0.5f;
             if (_visible && _alpha > 0.3f)
             {
                 _audio.PlayOneShot(_crack, 0.8f);
+                _audio.PlayOneShot(_beat, Mathf.Min(1f, heartbeatVolume * 1.6f));
                 if (controllerPulse) Haptics.Pulse(HandSide.Both, 0.6f, 0.15f);
             }
         }
@@ -161,8 +175,19 @@ namespace ChildPOV
                 }
             }
             _pulse = Mathf.MoveTowards(_pulse, 0f, dt * 4f);
+            _pop = Mathf.MoveTowards(_pop, 0f, dt * 2.5f);
             float lub = Mathf.Sin(_pulse * Mathf.PI);
-            float scale = 1f + 0.1f * lub * Mathf.Lerp(0.6f, 1.2f, Hurt01);
+            float scale = 1f + 0.1f * lub * Mathf.Lerp(0.6f, 1.2f, Hurt01) + 0.35f * Mathf.Sin(_pop * Mathf.PI);
+
+            // "This is your heart", once per run, the first time it shows
+            if (_intro && !string.IsNullOrEmpty(introText) && !_introDone && _visible && _alpha > 0.9f && _introT < 0f) _introT = 0f;
+            if (_intro && _introT >= 0f)
+            {
+                _introT += dt;
+                float a = Mathf.Clamp01(_introT / 0.5f) * Mathf.Clamp01((introSeconds - _introT) / 0.8f);
+                _intro.color = new Color(1f, 0.96f, 0.9f, a);
+                if (_introT >= introSeconds) { _introT = -1f; _introDone = true; _intro.color = Color.clear; }
+            }
             _rt.localScale = Vector3.one * scale;
             _shake = Mathf.MoveTowards(_shake, 0f, dt);
             _rt.anchoredPosition = _shake > 0f ? new Vector2(Mathf.Sin(Time.time * 70f), Mathf.Cos(Time.time * 53f)) * 14f * _shake / 0.45f : Vector2.zero;

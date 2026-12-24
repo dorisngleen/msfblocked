@@ -94,7 +94,7 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 | 5a | *Ask:* "Daddy... help me tie?" "No time! Do it yourself, quickly!" / *Myself:* "I can do it... I big already." | Listen |
 | 5b | Daddy steps outside. You kneel and fumble at the laces and only tangle them. He shouts at you to hurry. Then the empathy bell | Watch, then tap the bell |
 | 6 | Dragged down the corridor, a shoe slips off: "Daddy! I haven't wear!" "Daddy... why are you and Mummy fighting?" | Pulled along |
-| 7 | In the lift, Daddy vents about Mommy. Then two cards: **Stay quiet** or **Say sorry** | Pick a card (10 s countdown, then you stay quiet) |
+| 7 | At the lift you stand side by side, Daddy on your right. In the lift he presses the button, then turns to you, right in front of you (the view goes to his face), and vents about Mommy. Then two cards: **Stay quiet** or **Say sorry** | Pick a card (10 s countdown, then you stay quiet) |
 | 7a | *Sorry:* "Okay... sorry..." / *Quiet:* "I don't want to make Daddy angry." Then the empathy bell | Listen, then tap the bell |
 | 8 | Everything goes white, then you're back in the emptied flat as a teenager, holding the old shoes. You sigh and put them down, and it goes straight to black | Nothing, just watch |
 | 8b | On black, one card looking back at what you chose (each beat's **Choice Echoes**, e.g. "You hid. You still heard everything.") | Read |
@@ -103,7 +103,7 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 
 **Branches:** a beat with **Only If Choice** (e.g. `fight=hide`) only plays if that was picked. A beat with a **Choice Key** and **Choices** shows the handwritten cards at its end; each choice has a label, a value and how much it hurts the heart. Jumping straight to a branch beat to test follows the first choice.
 
-**Choice cards** always come up where you're looking, also when you're looking down at your shoes or up at Daddy (up to 65 degrees, **Max Pitch** on **Choice Cards**). They stay put while you look around a little, so you can point at each one, and come closer (and smaller, so they look the same) if a wall, the floor or the shoes would be in the way.
+**Choice cards** always come up where you're looking, also when you're looking down at your shoes or up at Daddy (up to 65 degrees, **Max Pitch** on **Choice Cards**). The cards sit a little below the middle of the view, so they never cover what you're looking at (like Daddy's face). The countdown is always at the bottom, in the middle, and the card that happens if it runs out says "(if time runs out)". They stay put while you look around a little, so you can point at each one, and come closer (and smaller, so they look the same) if a wall, the floor or the shoes would be in the way.
 
 **The child's heart:** the heart in the top left corner (camera > **Heart Meter**) cracks as the fight goes on: each line has a **Hurt** amount (0.1 is about one crack), each choice too. It never heals by itself. It beats, faster the more it hurts, with a heartbeat sound and a pulse in the controllers. Beats with **Show Heart** show it; **Heart At Start** resets it (beat 2 sets it to whole).
 
@@ -169,5 +169,5 @@ All of the project's own work is inside `Assets/ChildPOV`. You can copy that fol
 - **Back to the title by itself:** 12 seconds after the last card; 20 seconds after the headset is taken off; or after 90 seconds of the headset not moving at all (for example, a visitor walked away while the empathy bell was waiting).
 - Untick **Auto Restart** while you're building, if the restarts get in the way.
 
-**The heart** sits in the top left corner, flat to the view, so it doesn't look like a button: a red heart with a little face, and next to it "I feel..." with the feeling written big under it (safe, worried, scared, very scared). When it breaks it just says "My heart hurts". The words are on **Heart Meter** > **Feeling Leads** and **Feeling Words** (leave a lead empty to show the word on its own). Pictures: `Resources/UI/heart_0..4` and `heart_mended`.
+**The heart** sits in the top left corner, flat to the view, so it doesn't look like a button. There are no words: the heart's face shows how you feel (happy, worried, scared, very scared and trembling, then broken in two). Each time it changes, it gives one short, strong beat so you notice. Words can be turned back on with **Show Words** (**Feeling Leads** and **Feeling Words**). Pictures: `Resources/UI/heart_0..4` and `heart_mended`.
 

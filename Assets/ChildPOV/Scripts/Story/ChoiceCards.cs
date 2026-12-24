@@ -15,8 +15,8 @@ namespace ChildPOV
     {
         [Tooltip("How far in front of the eyes the cards float (m).")]
         public float distance = 0.75f;
-        [Tooltip("How far below eye level (m).")]
-        public float below = 0.12f;
+        [Tooltip("How far below the middle of the view the cards sit (m at their distance), so they never cover what you are looking at, like Daddy's face.")]
+        public float below = 0.25f;
         [Tooltip("Card width (m).")]
         public float cardWidth = 0.3f;
 
@@ -57,6 +57,8 @@ namespace ChildPOV
         [Tooltip("The cards stay put while you look around a little (so you can point at each one), and float back in front of you if you look further away than this (degrees).")]
         public float followAngle = 26f;
         public string question = "What do you do?";
+        [Tooltip("Small words on the card that happens if the countdown runs out.")]
+        public string defaultNote = "(if time runs out)";
 
         /// <summary>Show the cards and wait for a pick. picked gets the option's index.
         /// A countdown under the default card runs once the cards are fully in; when it runs out the default is picked.</summary>
@@ -88,14 +90,21 @@ namespace ChildPOV
 
             // the question above, the countdown under the default card
             float cardH = cardWidth * 360f / 640f;
-            var top = UIKit.MakeCanvas("Question", group.transform, new Vector3(0, cardH * 0.5f + 0.045f, 0), new Vector2(900, 80), 0.00045f, 120);
+            var top = UIKit.MakeCanvas("Question", group.transform, new Vector3(0, cardH * 0.5f + 0.03f, 0), new Vector2(900, 80), 0.00045f, 120);
             var q = UIKit.Label("Text", top.transform, UIKit.Bold, 52, Color.white, TextAnchor.MiddleCenter, new Vector2(900, 80), Vector2.zero);
             q.text = question;
             var qo = q.gameObject.AddComponent<Outline>(); qo.effectColor = new Color(0, 0, 0, 0.8f); qo.effectDistance = new Vector2(2.5f, -2.5f);
             UIOnTop.Apply(q); top.sortingOrder = 121;
-            float defX = (def - (options.Count - 1) * 0.5f) * spacing;
-            var timer = UIKit.MakeCanvas("Countdown", group.transform, new Vector3(defX, -cardH * 0.5f - 0.035f, 0), new Vector2(600, 70), cardWidth / 600f, 120);
-            timer.transform.localRotation = Quaternion.Euler(0, Mathf.Atan2(defX, distance) * Mathf.Rad2Deg, 0);
+            // the countdown: always at the bottom, in the middle, under both cards
+            var timer = UIKit.MakeCanvas("Countdown", group.transform, new Vector3(0f, -cardH * 0.5f - 0.035f, 0), new Vector2(600, 70), cardWidth / 600f, 120);
+            // the default card says so, quietly
+            var defCanvas = cards[def] ? cards[def].transform.Find("Card") : null;
+            if (defCanvas && !string.IsNullOrEmpty(defaultNote))
+            {
+                var note = UIKit.Label("If Time Runs Out", defCanvas, UIKit.Regular, 46, new Color(0.35f, 0.3f, 0.26f), TextAnchor.MiddleCenter, new Vector2(600, 60), new Vector2(0, -122));
+                note.text = defaultNote;
+                UIOnTop.Apply(note);
+            }
             var track = UIKit.Panel("Track", timer.transform, UIKit.Rounded, new Color(0.08f, 0.08f, 0.11f, 0.85f), new Vector2(420, 26), new Vector2(-60, 0), sliced: true);
             var fill = UIKit.Panel("Fill", timer.transform, UIKit.Rounded, new Color(1f, 0.8f, 0.3f), new Vector2(412, 18), new Vector2(-60, 0), sliced: true);
             fill.rectTransform.pivot = new Vector2(0f, 0.5f); fill.rectTransform.anchoredPosition = new Vector2(-60 - 206, 0);
