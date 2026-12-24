@@ -39,6 +39,8 @@ namespace ChildPOV
         public string value;
         [Tooltip("How much picking this hurts the heart.")]
         [Range(0f, 1f)] public float hurt = 0f;
+        [Tooltip("Picked by itself if the player doesn't choose before the countdown runs out (the countdown shows under this card).")]
+        public bool isDefault = false;
     }
 
     public enum CueAction { SnapTo, WalkTo, FacePlayer, AnimTrigger, Show, Hide, Shove }
@@ -142,7 +144,7 @@ namespace ChildPOV
         public string choiceKey;
         public List<ChoiceOption> choices = new List<ChoiceOption>();
         [Tooltip("If the player doesn't pick within this many seconds, the first option is picked for them (the child freezes).")]
-        public float choiceSeconds = 8f;
+        public float choiceSeconds = 10f;
 
         [Tooltip("Cards on black that look back at what the player chose. One per line: 'fight=hide | You hid. You still heard everything.' " +
                  "All the matching lines are shown together on one card, before this beat's Cards.")]

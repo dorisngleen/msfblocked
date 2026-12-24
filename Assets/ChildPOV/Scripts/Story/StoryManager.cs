@@ -388,6 +388,17 @@ namespace ChildPOV
             while (ShoeFumble.AnyFumbling && !_skip) yield return null;   // the child is still fighting with the laces
             SetComfort(false, beat);
 
+            // Before a choice or a bell, everything that moves the player or turns their view stops,
+            // so they can look at and point at the cards freely.
+            bool asks = (beat.choices.Count > 0 && !string.IsNullOrEmpty(beat.choiceKey)) || !string.IsNullOrEmpty(beat.empathyGuide);
+            if (asks && !_skip)
+            {
+                _lookBeat = null;                       // stop turning the view towards the beat's Desktop Look At
+                StopBeatRoutines();
+                if (_movement) _movement.canWalk = false;
+                yield return null;
+            }
+
             // 4. A choice at the end of the beat (cards in front of the player).
             if (beat.choices.Count > 0 && !string.IsNullOrEmpty(beat.choiceKey))
             {

@@ -12,8 +12,10 @@ namespace ChildPOV
     /// </summary>
     public class HeartMeter : MonoBehaviour
     {
-        [Tooltip("Where the heart sits, relative to the eyes (m). Default: low on the left.")]
-        public Vector3 offset = new Vector3(-0.28f, -0.15f, 0.6f);
+        [Tooltip("Where the heart sits in the headset, relative to the eyes (m). Default: the bottom left corner, still sharp enough to read.")]
+        public Vector3 offset = new Vector3(-0.3f, -0.25f, 0.6f);
+        [Tooltip("On a monitor: where the heart sits on screen (0-1 from the bottom left corner).")]
+        public Vector2 screenCorner = new Vector2(0.08f, 0.13f);
         [Tooltip("Width of the heart (m).")]
         public float size = 0.075f;
         [Header("Heartbeat")]
@@ -29,6 +31,20 @@ namespace ChildPOV
         public bool Mended { get; private set; }
 
         RawImage _img;
+        Transform _canvas; Camera _cam;
+
+        /// <summary>Headset: the fixed offset. Monitor: the bottom left corner of the screen, whatever its shape.</summary>
+        void PlaceInCorner()
+        {
+            Vector3 p = offset;
+            if (!UnityEngine.XR.XRSettings.isDeviceActive && _cam)
+            {
+                float z = offset.z, ty = Mathf.Tan(_cam.fieldOfView * 0.5f * Mathf.Deg2Rad), tx = ty * _cam.aspect;
+                p = new Vector3((screenCorner.x * 2f - 1f) * tx * z, (screenCorner.y * 2f - 1f) * ty * z, z);
+            }
+            _canvas.localPosition = p;
+            _canvas.localRotation = Quaternion.LookRotation(p.normalized, Vector3.up);
+        }
         RectTransform _rt;
         CanvasGroup _group;
         AudioSource _audio;
@@ -43,6 +59,7 @@ namespace ChildPOV
         {
             var canvas = UIKit.MakeCanvas("Heart Canvas", transform, offset, new Vector2(200, 200), size / 200f, 110);
             canvas.transform.localRotation = Quaternion.LookRotation(offset.normalized, Vector3.up);
+            _canvas = canvas.transform; _cam = GetComponent<Camera>();
             _group = canvas.gameObject.AddComponent<CanvasGroup>();
             for (int i = 0; i < 5; i++) _tex[i] = UIKit.Picture("heart_" + i);
             _mendedTex = UIKit.Picture("heart_mended");
@@ -95,6 +112,7 @@ namespace ChildPOV
         void Update()
         {
             float dt = Time.deltaTime;
+            if (_canvas) PlaceInCorner();
             _alpha = Mathf.MoveTowards(_alpha, _visible ? 1f : 0f, dt * 1.5f);
             _group.alpha = _alpha * (_stage >= 4 && !Mended ? 0.8f : 1f);
 

@@ -7,7 +7,8 @@ namespace ChildPOV
     /// <summary>
     /// Something the player can use: look at it (keyboard) or point at it (VR) and press E / the trigger.
     /// Needs a collider. A beat set to "Player Interacts" waits until this has been used.
-    /// While it can be used it glows softly (brighter when looked at) and a small bobbing "!" marker floats above it.
+    /// While it can be used a soft ring pulses on the surface around it (brighter when looked at) and a small round
+    /// marker with an arrow bobs above it. Nothing is drawn over the object itself.
     /// </summary>
     public class StoryInteractable : MonoBehaviour
     {
@@ -24,8 +25,8 @@ namespace ChildPOV
         public bool showMarker = true;
         public float markerHeight = 0.3f;
         public Color highlightColor = new Color(1f, 0.85f, 0.35f);
-        [Tooltip("Soft glow around the object while it can be used (stronger when looked at).")]
-        public Color glowColor = new Color(1f, 0.93f, 0.6f);
+        [Tooltip("Colour of the soft ring on the surface around the object while it can be used (brighter when looked at).")]
+        public Color glowColor = new Color(1f, 0.8f, 0.3f);
         public UnityEvent onInteract = new UnityEvent();
 
         public bool WasUsed { get; private set; }
@@ -63,50 +64,48 @@ namespace ChildPOV
         /// <summary>True while the player is pointing at it.</summary>
         public bool Highlighted => _highlighted;
 
-        // ---------- glow: soft see-through shells around each part, pulsing ----------
-        static Material _glowMat;
-        readonly System.Collections.Generic.List<Renderer> _glow = new System.Collections.Generic.List<Renderer>();
+        // ---------- a soft ring on the surface around it, pulsing (never drawn over the object itself) ----------
+        Transform _ring; RawImage _ringImg, _ripple;
+        float _ringSize, _ringDrop;
 
         void BuildGlow()
         {
-            if (_glowMat == null)
-            {
-                _glowMat = new Material(Graphic.defaultGraphicMaterial) { name = "Interact Glow" };
-                _glowMat.renderQueue = 3100;
-            }
+            bool any = false; var b = new Bounds();
             foreach (var r in _renderers)
             {
-                if (r == null || !r.TryGetComponent<MeshFilter>(out var mf) || mf.sharedMesh == null) continue;
-                foreach (float pad in new[] { 0.012f, 0.03f })
-                {
-                    var shell = new GameObject("Glow", typeof(MeshFilter), typeof(MeshRenderer));
-                    shell.transform.SetParent(r.transform, false);
-                    Vector3 ls = r.transform.lossyScale;
-                    shell.transform.localScale = new Vector3(1 + pad * 2 / Mathf.Max(ls.x, 1e-3f), 1 + pad * 2 / Mathf.Max(ls.y, 1e-3f), 1 + pad * 2 / Mathf.Max(ls.z, 1e-3f));
-                    shell.GetComponent<MeshFilter>().sharedMesh = mf.sharedMesh;
-                    var gr = shell.GetComponent<MeshRenderer>();
-                    gr.sharedMaterial = _glowMat;
-                    gr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                    gr.receiveShadows = false;
-                    _glow.Add(gr);
-                }
+                if (r == null || r is ParticleSystemRenderer) continue;
+                if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
             }
+            if (!any) return;
+            _ringSize = Mathf.Max(b.size.x, b.size.z) + 0.12f;
+            _ringDrop = transform.position.y - b.min.y - 0.004f;
+            var go = new GameObject("Tap Ring", typeof(RectTransform));
+            go.transform.SetParent(transform, false);
+            var canvas = go.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.WorldSpace;
+            ((RectTransform)go.transform).sizeDelta = new Vector2(256, 256);
+            _ringImg = UIKit.Picture("Ring", go.transform, UIKit.Picture("floor_ring"), new Vector2(256, 256), Vector2.zero);
+            _ripple = UIKit.Picture("Ripple", go.transform, UIKit.Picture("floor_ring"), new Vector2(256, 256), Vector2.zero);
+            _ring = go.transform;
+            go.SetActive(false);
         }
 
         void UpdateGlow(bool show)
         {
-            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * 4f);
-            float a = show ? (_highlighted ? 0.28f + 0.12f * pulse : 0.1f + 0.1f * pulse) : 0f;
-            for (int i = 0; i < _glow.Count; i++)
-            {
-                var gr = _glow[i];
-                if (gr == null) continue;
-                gr.enabled = a > 0.001f;
-                if (!gr.enabled) continue;
-                gr.GetPropertyBlock(_mpb);
-                _mpb.SetColor("_Color", new Color(glowColor.r, glowColor.g, glowColor.b, a * (i % 2 == 0 ? 1f : 0.55f)));
-                gr.SetPropertyBlock(_mpb);
-            }
+            if (_ring == null) return;
+            if (_ring.gameObject.activeSelf != show) _ring.gameObject.SetActive(show);
+            if (!show) return;
+            // lies flat on whatever it stands on, the same size whatever the object's scale
+            _ring.position = transform.position - Vector3.up * _ringDrop;
+            _ring.rotation = Quaternion.Euler(90f, 0f, 0f);
+            float s = _ringSize / 256f;
+            Vector3 ls = transform.lossyScale;
+            _ring.localScale = new Vector3(s / Mathf.Max(1e-4f, Mathf.Abs(ls.x)), s / Mathf.Max(1e-4f, Mathf.Abs(ls.y)), s / Mathf.Max(1e-4f, Mathf.Abs(ls.z)));
+            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * 3f);
+            _ringImg.color = new Color(glowColor.r, glowColor.g, glowColor.b, _highlighted ? 0.95f : 0.55f + 0.3f * pulse);
+            float rp = (Time.time % 1.8f) / 1.8f;
+            _ripple.rectTransform.localScale = Vector3.one * Mathf.Lerp(1f, 1.35f, rp);
+            _ripple.color = new Color(glowColor.r, glowColor.g, glowColor.b, 0.6f * (1f - rp) * (1f - rp));
         }
 
         void LateUpdate()
@@ -127,6 +126,7 @@ namespace ChildPOV
 
         bool IsHeld() => _cam != null && transform.IsChildOf(_cam.transform.root) && transform.root != transform;
 
+        // A small round dark badge with a gold ring and a white arrow pointing down at the thing to tap.
         void BuildMarker()
         {
             var go = new GameObject("Interact Marker", typeof(RectTransform));
@@ -134,20 +134,12 @@ namespace ChildPOV
             var canvas = go.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
             ((RectTransform)go.transform).sizeDelta = new Vector2(100, 100);
-
-            var diamond = new GameObject("Diamond", typeof(RectTransform)).AddComponent<Image>();
-            diamond.transform.SetParent(go.transform, false);
-            diamond.rectTransform.sizeDelta = new Vector2(64, 64);
-            diamond.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
-            diamond.color = highlightColor; diamond.raycastTarget = false;
-
-            var mark = new GameObject("!", typeof(RectTransform)).AddComponent<Text>();
-            mark.transform.SetParent(go.transform, false);
-            mark.rectTransform.sizeDelta = new Vector2(100, 100);
-            mark.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            mark.text = "!"; mark.fontSize = 64; mark.fontStyle = FontStyle.Bold;
-            mark.alignment = TextAnchor.MiddleCenter; mark.color = new Color(0.12f, 0.1f, 0.08f); mark.raycastTarget = false;
-
+            var disc = UIKit.Picture("Badge", go.transform, UIKit.Picture("disc"), new Vector2(80, 80), Vector2.zero);
+            disc.color = new Color(0.08f, 0.08f, 0.11f, 0.92f);
+            var ring = UIKit.Picture("Ring", go.transform, UIKit.Picture("ring"), new Vector2(80, 80), Vector2.zero);
+            ring.color = highlightColor;
+            var arrow = UIKit.Picture("Arrow", go.transform, UIKit.Picture("chevron"), new Vector2(54, 54), new Vector2(0, -3));
+            arrow.color = Color.white;
             _marker = go.transform;
             _markerGraphics = go.GetComponentsInChildren<Graphic>();
         }

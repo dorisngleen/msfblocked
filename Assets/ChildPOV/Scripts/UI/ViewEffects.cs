@@ -4,7 +4,7 @@ using UnityEngine.UI;
 namespace ChildPOV
 {
     /// <summary>
-    /// The look of the memory, without post-processing: a warm faded wash over everything, soft hazy edges,
+    /// The look of the memory, without post-processing: a faint warm wash, soft dark edges,
     /// a light warm haze in the air and a slight echo on all sounds. The present stays crisp and cool.
     /// Also darkens the view (a dark room) on request. Put it on the camera; the Story Manager drives it.
     /// </summary>
@@ -12,12 +12,12 @@ namespace ChildPOV
     {
         [Header("Memory look")]
         [Tooltip("Warm colour washed over the view in the memory. Alpha = how strong.")]
-        public Color memoryTint = new Color(1f, 0.78f, 0.52f, 0.13f);
+        public Color memoryTint = new Color(1f, 0.85f, 0.7f, 0.06f);
         [Tooltip("Colour of the soft hazy edges in the memory. Alpha = how strong.")]
-        public Color memoryEdges = new Color(1f, 0.93f, 0.8f, 0.6f);
+        public Color memoryEdges = new Color(0f, 0f, 0f, 0.38f);
         [Tooltip("Warm haze in the air in the memory (0 = none).")]
-        [Range(0f, 0.2f)] public float memoryHaze = 0.045f;
-        public Color hazeColor = new Color(0.95f, 0.82f, 0.66f);
+        [Range(0f, 0.2f)] public float memoryHaze = 0.02f;
+        public Color hazeColor = new Color(0.8f, 0.76f, 0.72f);
         [Tooltip("Echo on all sounds in the memory.")]
         public bool memoryEcho = true;
         [Tooltip("Seconds to blend in and out.")]
@@ -56,7 +56,7 @@ namespace ChildPOV
             _peakEdges = UIKit.Picture("Peak Edges (dark)", canvas.transform, _edges.texture, new Vector2(1000, 1000), Vector2.zero);
             _dark = UIKit.Panel("Darkness", canvas.transform, null, Color.clear, new Vector2(1000, 1000), Vector2.zero);
             UIOnTop.Apply(_tint);
-            canvas.sortingOrder = 101;   // under the subtitles, heart and fades
+            canvas.sortingOrder = 99;   // under everything else on screen: subtitles, heart, bell, cards, fades
             Apply();
         }
 
@@ -147,7 +147,7 @@ namespace ChildPOV
                 {
                     float dx = (x + 0.5f) / s * 2 - 1, dy = (y + 0.5f) / s * 2 - 1;
                     float r = Mathf.Sqrt(dx * dx + dy * dy);
-                    float a = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.28f, 0.78f, r));
+                    float a = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.42f, 0.95f, r));
                     px[y * s + x] = new Color32(255, 255, 255, (byte)(a * 255));
                 }
             tex.SetPixels32(px); tex.Apply();

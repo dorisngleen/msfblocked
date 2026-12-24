@@ -30,7 +30,7 @@ namespace ChildPOV
         float _stompUntil;
         float _holdWeight, _angryWeight, _talkWeight, _stompWeight;
         bool _angry;
-        bool _despair, _kneel; float _despairWeight;
+        bool _despair, _kneel, _cry; float _despairWeight;
         float _talkUntil; bool _shouting;
         float _switchAt; int _arms;   // 0 = right hand, 1 = left hand, 2 = both
         float _seed;
@@ -71,7 +71,7 @@ namespace ChildPOV
         void OnDisable()
         {
             UpdateHiddenHand(false);
-            _angry = false; _gesture = null; _talkUntil = 0; _stompUntil = 0; _despair = false; _kneel = false; _despairWeight = 0;
+            _angry = false; _gesture = null; _talkUntil = 0; _stompUntil = 0; _despair = false; _kneel = false; _cry = false; _despairWeight = 0;
             _angryWeight = _talkWeight = _stompWeight = 0;
             if (animator) animator.speed = 1f;
         }
@@ -82,8 +82,9 @@ namespace ChildPOV
             switch (gesture)
             {
                 case "Angry": _angry = true; return true;
-                case "Despair": _despair = true; _kneel = false; _angry = false; return true;
-                case "Kneel": _despair = true; _kneel = true; _angry = false; return true;
+                case "Despair": _despair = true; _kneel = false; _cry = false; _angry = false; return true;
+                case "Cry": _despair = true; _kneel = false; _cry = true; _angry = false; return true;
+                case "Kneel": _despair = true; _kneel = true; _cry = false; _angry = false; return true;
                 case "Stand": _despair = false; return true;
                 case "WipeFace": _length = 1.8f; break;
                 case "Calm": _angry = false; return true;
@@ -319,9 +320,11 @@ namespace ChildPOV
             return headB ? Mathf.Max(0.5f, (headB.position.y - transform.position.y) / 1.55f) : 1f;
         }
 
-        /// <summary>Squats down on his heels, leans over and holds his head in both hands, shoulders shaking a little.</summary>
+        /// <summary>Squats down on his heels, leans over and holds his head in both hands, shoulders shaking a little.
+        /// Cry: the same, but standing where he is, face in his hands, shoulders shaking.</summary>
         void Crouch(float w, float now, Vector3 fwd, Vector3 right, Vector3 up)
         {
+            if (_cry) { Cry(w, now, fwd, right, up); return; }
             var hips = animator.GetBoneTransform(HumanBodyBones.Hips);
             var footL = animator.GetBoneTransform(HumanBodyBones.LeftFoot);
             var footR = animator.GetBoneTransform(HumanBodyBones.RightFoot);
@@ -351,6 +354,22 @@ namespace ChildPOV
             Vector3 face = headB.position + fwd * 0.08f * s + up * 0.03f * s;
             TwoBone(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, face - right * 0.065f * s, -up + fwd * 0.2f - right * 0.7f, w);
             TwoBone(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, face + right * 0.065f * s, -up + fwd * 0.2f + right * 0.7f, w);
+            Aim(HumanBodyBones.LeftHand, HumanBodyBones.LeftMiddleProximal, (up + right * 0.25f + fwd * 0.1f).normalized, w * 0.8f);
+            Aim(HumanBodyBones.RightHand, HumanBodyBones.RightMiddleProximal, (up - right * 0.25f + fwd * 0.1f).normalized, w * 0.8f);
+        }
+
+        void Cry(float w, float now, Vector3 fwd, Vector3 right, Vector3 up)
+        {
+            float s = BodyScale();
+            float sob = Mathf.Sin(now * 5.5f) * 0.5f + Mathf.Sin(now * 9f) * 0.25f;
+            Bend(HumanBodyBones.Spine, right, (14f + 2.5f * sob) * w);
+            Bend(HumanBodyBones.Chest, right, (8f + 1.5f * sob) * w);
+            Bend(HumanBodyBones.Head, right, 24f * w);
+            var headB = animator.GetBoneTransform(HumanBodyBones.Head);
+            if (headB == null) return;
+            Vector3 face = headB.position + fwd * 0.09f * s + up * 0.02f * s + up * 0.006f * sob * s;
+            TwoBone(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, face - right * 0.06f * s, -up + fwd * 0.3f - right * 0.6f, w);
+            TwoBone(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, face + right * 0.06f * s, -up + fwd * 0.3f + right * 0.6f, w);
             Aim(HumanBodyBones.LeftHand, HumanBodyBones.LeftMiddleProximal, (up + right * 0.25f + fwd * 0.1f).normalized, w * 0.8f);
             Aim(HumanBodyBones.RightHand, HumanBodyBones.RightMiddleProximal, (up - right * 0.25f + fwd * 0.1f).normalized, w * 0.8f);
         }

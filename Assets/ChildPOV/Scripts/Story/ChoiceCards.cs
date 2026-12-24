@@ -44,6 +44,7 @@ namespace ChildPOV
             var t = UIKit.Label("Text", canvas.transform, font, fontSize, textColor, TextAnchor.MiddleCenter, new Vector2(560, 300), Vector2.zero);
             t.text = text;
             UIOnTop.Apply(t);   // never hidden inside a wall
+            canvas.sortingOrder = 120;   // above the memory look and the dark room
 
             var it = root.AddComponent<StoryInteractable>();
             it.prompt = prompt; it.showMarker = false; it.holdWhenUsed = false; it.reusable = false; it.onlyWhenStoryAsks = false;
@@ -53,52 +54,91 @@ namespace ChildPOV
             return it;
         }
 
-        /// <summary>Show the cards and wait for a pick. picked gets the option's index.</summary>
+        [Tooltip("The cards stay put while you look around a little (so you can point at each one), and float back in front of you if you look further away than this (degrees).")]
+        public float followAngle = 26f;
+        public string question = "What do you do?";
+
+        /// <summary>Show the cards and wait for a pick. picked gets the option's index.
+        /// A countdown under the default card runs once the cards are fully in; when it runs out the default is picked.</summary>
         public IEnumerator Ask(PlayerRig rig, IList<ChoiceOption> options, float seconds, Action<int> picked, Func<bool> cancelled = null)
         {
             if (options == null || options.Count == 0 || rig == null || rig.head == null) { picked?.Invoke(0); yield break; }
             Transform head = rig.head;
-            Vector3 fwd = head.forward; fwd.y = 0; fwd = fwd.sqrMagnitude < 1e-4f ? Vector3.forward : fwd.normalized;
-            Vector3 right = Vector3.Cross(Vector3.up, fwd);
-            Vector3 centre = head.position + fwd * distance - Vector3.up * below;
+            int def = 0;
+            for (int i = 0; i < options.Count; i++) if (options[i].isDefault) { def = i; break; }
+
+            // everything hangs off one group that follows the view
+            var group = new GameObject("Choice"); Track(group);
+            Vector3 fwd = Flat(head.forward);
+            group.transform.SetPositionAndRotation(head.position + fwd * distance - Vector3.up * below, Quaternion.LookRotation(fwd, Vector3.up));
             var tex = UIKit.Picture("card_paper");
             var cards = new List<StoryInteractable>();
             float spacing = cardWidth + 0.06f;
+            var basePos = new List<Vector3>();
             for (int i = 0; i < options.Count; i++)
             {
                 float x = (i - (options.Count - 1) * 0.5f) * spacing;
-                Vector3 p = centre + right * x;
-                var rot = Quaternion.LookRotation(p - head.position, Vector3.up);
-                var card = MakeCard("Choice: " + options[i].label, options[i].label, options[i].label, p, rot, cardWidth, tex, UIKit.Hand, 92, new Color(0.18f, 0.15f, 0.13f));
+                var card = MakeCard("Choice: " + options[i].label, options[i].label, options[i].label, group.transform.position, group.transform.rotation, cardWidth, tex, UIKit.Hand, 92, new Color(0.18f, 0.15f, 0.13f));
+                card.transform.SetParent(group.transform, false);
+                card.transform.localPosition = new Vector3(x, 0, 0);
+                card.transform.localRotation = Quaternion.Euler(0, Mathf.Atan2(x, distance) * Mathf.Rad2Deg, 0);   // each card turned to face you
                 card.transform.localScale = Vector3.one * 0.01f;
-                cards.Add(card);
+                cards.Add(card); basePos.Add(card.transform.localPosition);
             }
-            // pop in
+
+            // the question above, the countdown under the default card
+            float cardH = cardWidth * 360f / 640f;
+            var top = UIKit.MakeCanvas("Question", group.transform, new Vector3(0, cardH * 0.5f + 0.045f, 0), new Vector2(900, 80), 0.00045f, 120);
+            var q = UIKit.Label("Text", top.transform, UIKit.Bold, 52, Color.white, TextAnchor.MiddleCenter, new Vector2(900, 80), Vector2.zero);
+            q.text = question;
+            var qo = q.gameObject.AddComponent<Outline>(); qo.effectColor = new Color(0, 0, 0, 0.8f); qo.effectDistance = new Vector2(2.5f, -2.5f);
+            UIOnTop.Apply(q); top.sortingOrder = 121;
+            float defX = (def - (options.Count - 1) * 0.5f) * spacing;
+            var timer = UIKit.MakeCanvas("Countdown", group.transform, new Vector3(defX, -cardH * 0.5f - 0.035f, 0), new Vector2(600, 70), cardWidth / 600f, 120);
+            timer.transform.localRotation = Quaternion.Euler(0, Mathf.Atan2(defX, distance) * Mathf.Rad2Deg, 0);
+            var track = UIKit.Panel("Track", timer.transform, UIKit.Rounded, new Color(0.08f, 0.08f, 0.11f, 0.85f), new Vector2(420, 26), new Vector2(-60, 0), sliced: true);
+            var fill = UIKit.Panel("Fill", timer.transform, UIKit.Rounded, new Color(1f, 0.8f, 0.3f), new Vector2(412, 18), new Vector2(-60, 0), sliced: true);
+            fill.rectTransform.pivot = new Vector2(0f, 0.5f); fill.rectTransform.anchoredPosition = new Vector2(-60 - 206, 0);
+            var num = UIKit.Label("Seconds", timer.transform, UIKit.Bold, 44, Color.white, TextAnchor.MiddleLeft, new Vector2(110, 70), new Vector2(225, 0));
+            var no = num.gameObject.AddComponent<Outline>(); no.effectColor = new Color(0, 0, 0, 0.8f); no.effectDistance = new Vector2(2, -2);
+            UIOnTop.Apply(num); timer.sortingOrder = 121;
+            float total = seconds > 0 ? seconds : 10f;
+            num.text = Mathf.CeilToInt(total).ToString();
+            var timerGroup = timer.gameObject.AddComponent<CanvasGroup>(); timerGroup.alpha = 0f;
+
+            // pop in (the countdown waits until the cards are fully there)
             for (float t = 0; t < 0.35f; t += Time.deltaTime)
             {
                 float s = Mathf.SmoothStep(0.01f, 1f, t / 0.35f);
                 foreach (var c in cards) if (c) c.transform.localScale = Vector3.one * s;
+                Follow(group.transform, head);
                 yield return null;
             }
             foreach (var c in cards) if (c) c.transform.localScale = Vector3.one;
+            timerGroup.alpha = 1f;
 
             int chosen = -1;
-            float timer = 0f;
-            var basePos = new List<Vector3>(); foreach (var c in cards) basePos.Add(c.transform.position);
+            float timer01 = 0f, left = total;
             while (chosen < 0)
             {
-                timer += Time.deltaTime;
+                left -= Time.deltaTime;
+                timer01 = Mathf.Clamp01(left / total);
+                fill.rectTransform.sizeDelta = new Vector2(Mathf.Max(18f, 412f * timer01), 18);
+                num.text = Mathf.Max(0, Mathf.CeilToInt(left)).ToString();
+                fill.color = left < 3f ? Color.Lerp(new Color(1f, 0.8f, 0.3f), new Color(1f, 0.55f, 0.45f), 0.5f + 0.5f * Mathf.Sin(Time.time * 8f)) : new Color(1f, 0.8f, 0.3f);
+                Follow(group.transform, head);
                 for (int i = 0; i < cards.Count; i++)
                 {
                     if (cards[i] == null) continue;
-                    cards[i].transform.position = basePos[i] + Vector3.up * Mathf.Sin(Time.time * 1.6f + i) * 0.008f;
+                    cards[i].transform.localPosition = basePos[i] + Vector3.up * Mathf.Sin(Time.time * 1.6f + i) * 0.006f;
                     float target = cards[i].Highlighted ? 1.12f : 1f;   // the card you point at grows a little
                     cards[i].transform.localScale = Vector3.one * Mathf.MoveTowards(cards[i].transform.localScale.x, target, Time.deltaTime * 1.5f);
                     if (cards[i].WasUsed) chosen = i;
                 }
-                if ((seconds > 0 && timer >= seconds) || (cancelled != null && cancelled())) chosen = 0;   // froze: nothing picked
+                if (left <= 0f || (cancelled != null && cancelled())) chosen = def;   // froze: the default happens
                 yield return null;
             }
+            timerGroup.alpha = 0f; q.enabled = false;
             // the picked card stays a moment, the others fall away
             for (float t = 0; t < 0.5f; t += Time.deltaTime)
             {
@@ -110,8 +150,23 @@ namespace ChildPOV
                 }
                 yield return null;
             }
-            foreach (var c in cards) if (c) Destroy(c.gameObject);
+            Destroy(group);
             picked?.Invoke(chosen);
+        }
+
+        static Vector3 Flat(Vector3 v) { v.y = 0; return v.sqrMagnitude < 1e-4f ? Vector3.forward : v.normalized; }
+
+        /// <summary>Stay put while the player looks around a little; float back in front if they look further away. Height follows the eyes.</summary>
+        void Follow(Transform group, Transform head)
+        {
+            Vector3 to = Flat(group.position - head.position);
+            Vector3 look = Flat(head.forward);
+            float off = Vector3.Angle(to, look);
+            Vector3 dir = to;
+            if (off > followAngle) dir = Vector3.Slerp(to, look, Mathf.Clamp01(Time.deltaTime * 3f * (off - followAngle) / 10f));
+            Vector3 want = head.position + dir * distance - Vector3.up * below;
+            group.position = Vector3.Lerp(group.position, new Vector3(want.x, Mathf.Lerp(group.position.y, want.y, Time.deltaTime * 3f), want.z), 0.5f);
+            group.rotation = Quaternion.LookRotation(dir, Vector3.up);
         }
     }
 }

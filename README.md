@@ -82,18 +82,20 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 | # | Beat | What the player does |
 |---|------|----------------------|
 | 1 | Present day, as a teenager (eyes at 1.5 m): packing in the emptied flat, the old shoes on a packing box, facing the kitchen. To your right, older grey-haired Daddy at the main door tells you to hurry | Pick up the old shoes (**E** / trigger) |
-| 2 | The screen goes white: "2013, I was little". Memory (child height): the fight starts, watched from the hallway holding the yellow plush. Then two cards: **Keep watching** or **Hide in my room** | Pick a card (8 s, then you freeze and keep watching) |
+| 2 | The screen goes white: "2013, I was little". Memory (child height): the fight starts, watched from the hallway holding the yellow plush. Then two cards: **Keep watching** or **Hide in my room** | Pick a card (10 s countdown under the default card, then **Keep watching** happens) |
 | 2b | *Keep watching:* the fight gets louder, they mention you | Watch |
-| 3 | *Keep watching:* Daddy shoves Mommy, she stomps out and slams the side door. Then the empathy bell | Watch, then tap the bell |
-| 3b | *Hide:* in your dark bedroom with the door shut, hugging the plush. The shouting comes through the wall, muffled. The door slams. Then the empathy bell | Listen, then tap the bell |
-| 3c | *Keep watching:* Daddy crouches with his head in his hands, sees you, wipes his face and stands | Watch |
-| 3d | *Hide:* you peek out of your door and see the same. Then the empathy bell (hiding) | Watch, then tap the bell |
-| 4 | The plush drops. Daddy takes your hand and pulls you to the main door (you walk at his left side) | Pulled along, rumble |
+| 3 | *Keep watching:* Daddy shoves Mommy, she stomps out. "Mummy... where you going?" She ignores you and slams the side door. Then the empathy bell | Watch, then tap the bell |
+| 3a | *Hide:* you walk slowly to your room and into the corner by the wardrobe. The door stays open | Carried along |
+| 3b | *Hide:* you kneel in the dark corner hugging the plush. The shouting comes in through the open door, muffled. Then it goes quiet. Then the empathy bell | Listen, then tap the bell |
+| 3c | *Keep watching:* Daddy stays in his spot, face in his hands, crying. "Daddy...?" He looks up and wipes his face | Watch |
+| 3d | *Hide:* you come back to your door. Mummy stomps past you. "Mummy... where you going?" She ignores you and slams the side door | Carried along, watch |
+| 3e | *Hide:* Daddy is crying in the living room. "Daddy...?" He looks up and wipes his face. Then the empathy bell (hiding) | Watch, then tap the bell |
+| 4 | The plush drops. Daddy walks over: "Let's go." He takes your hand and pulls you to the main door (you walk at his left side) | Pulled along, rumble |
 | 5 | Shoes at the main door. Daddy: "Quickly, wear your shoes." Then two cards: **Ask Daddy for help** or **Try it myself** | Use your shoes, then pick a card |
-| 5a | *Ask:* "Daddy... help me tie?" "No time! Do it yourself, quickly!" / *Myself:* "I can do it... I big boy already." | Listen |
+| 5a | *Ask:* "Daddy... help me tie?" "No time! Do it yourself, quickly!" / *Myself:* "I can do it... I big already." | Listen |
 | 5b | Daddy steps outside. You kneel and fumble at the laces and only tangle them. He shouts at you to hurry. Then the empathy bell | Watch, then tap the bell |
 | 6 | Dragged down the corridor, a shoe slips off: "Daddy... you and Mummy angry at me?" | Pulled along |
-| 7 | In the lift, Daddy vents about Mommy. Then two cards: **Stay quiet** or **Say sorry** | Pick a card (8 s, then you stay quiet) |
+| 7 | In the lift, Daddy vents about Mommy. Then two cards: **Stay quiet** or **Say sorry** | Pick a card (10 s countdown, then you stay quiet) |
 | 7a | *Sorry:* "Sorry, Daddy. I tie faster next time." / *Quiet:* "I don't want to make Daddy angry." Then the empathy bell | Listen, then tap the bell |
 | 7c | White: "What I needed to hear". Back at the shoes, Daddy kneels down to your height: "I'm sorry I shouted. It's not your fault. Okay?" The heart is mended with plasters, the cracks still show | Listen |
 | 8 | Everything goes white, then you're back in the emptied flat as a teenager, holding the old shoes. You sigh and put them down | Nothing, just watch |
@@ -113,7 +115,7 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 
 **Empathy guide:** a beat's **Empathy Guide** text makes a golden bell appear near the middle of the view when the beat ends. The story waits until it's tapped (point and pull the trigger, or look and press E); after 5 seconds a prompt says to tap it. The card shows the words, and **Continue** appears after 3 seconds. Bell settings are on the **Story** object > **Empathy Bell** (added when you press Play).
 
-**Daddy crouching:** the cues **Despair** (crouch, head in his hands, shoulders shaking), **Kneel** (down at the child's height, gentle), **Stand** and **WipeFace** are animator triggers that the code poses by itself, like Angry and Shout.
+**Daddy crying:** the cues **Cry** (standing where he is, face in his hands, shoulders shaking), **Despair** (crouch, head in his hands), **Kneel** (down at the child's height, gentle), **Stand** and **WipeFace** are animator triggers that the code poses by itself, like Angry and Shout.
 
 **Layout:** the main door (to the corridor and lift) is on the west wall between the living room and the kitchen. The side door on the east end of the hallway is the one Mommy storms out of.
 
