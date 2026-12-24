@@ -58,7 +58,7 @@ namespace ChildPOV
             _name = UIKit.Label("Speaker Name", parent, UIKit.Bold, 30, Color.white, TextAnchor.MiddleCenter, new Vector2(maxWidth, 40), Vector2.zero);
             _name.horizontalOverflow = HorizontalWrapMode.Overflow;
             _arrow = UIKit.Panel("Arrow (speaker out of view)", parent, UIKit.Triangle, Color.white, new Vector2(30, 30), Vector2.zero);
-            _thoughtOutline = label.gameObject.GetComponent<Outline>() ?? label.gameObject.AddComponent<Outline>();
+            _thoughtOutline = UIKit.GetOrAdd<Outline>(label.gameObject);
             _thoughtOutline.effectColor = new Color(0, 0, 0, 0.85f); _thoughtOutline.effectDistance = new Vector2(2.5f, -2.5f);
             _thoughtOutline.enabled = false;
             UIOnTop.Apply(label);

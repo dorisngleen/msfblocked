@@ -70,7 +70,7 @@ namespace ChildPOV
                 var listener = FindListener();
                 if (listener)
                 {
-                    _reverb = listener.GetComponent<AudioReverbFilter>() ?? listener.gameObject.AddComponent<AudioReverbFilter>();
+                    _reverb = UIKit.GetOrAdd<AudioReverbFilter>(listener.gameObject);
                     _reverb.reverbPreset = AudioReverbPreset.Hallway;
                 }
             }

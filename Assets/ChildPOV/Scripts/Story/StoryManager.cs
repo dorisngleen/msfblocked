@@ -90,18 +90,18 @@ namespace ChildPOV
             GetComponentsInChildren(true, Beats);
             if (childVoice == null) { childVoice = gameObject.AddComponent<AudioSource>(); childVoice.spatialBlend = 0f; childVoice.playOnAwake = false; }
             if (sfx == null) { sfx = gameObject.AddComponent<AudioSource>(); sfx.spatialBlend = 0f; sfx.playOnAwake = false; }
-            _choiceCards = GetComponent<ChoiceCards>() ?? gameObject.AddComponent<ChoiceCards>();
-            _bell = GetComponent<EmpathyBell>() ?? gameObject.AddComponent<EmpathyBell>();
+            _choiceCards = UIKit.GetOrAdd<ChoiceCards>(gameObject);
+            _bell = UIKit.GetOrAdd<EmpathyBell>(gameObject);
             if (player && player.head)
             {
-                if (view == null) view = player.head.GetComponent<ViewEffects>() ?? player.head.gameObject.AddComponent<ViewEffects>();
-                if (heart == null) heart = player.head.GetComponent<HeartMeter>() ?? player.head.gameObject.AddComponent<HeartMeter>();
+                if (view == null) view = UIKit.GetOrAdd<ViewEffects>(player.head.gameObject);
+                if (heart == null) heart = UIKit.GetOrAdd<HeartMeter>(player.head.gameObject);
             }
             if (player) { _movement = player.GetComponent<PlayerMovement>(); _interactor = player.GetComponent<PlayerInteractor>(); _hands = player.GetComponent<ChildHands>(); }
             _interactables = FindObjectsByType<StoryInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             if (player)
             {
-                _comfort = player.GetComponent<ComfortActions>() ?? player.gameObject.AddComponent<ComfortActions>();
+                _comfort = UIKit.GetOrAdd<ComfortActions>(player.gameObject);
                 _comfort.Setup(player, this);
             }
             foreach (var a in actors) if (a) _reachOut.Add(MakeReachOut(a));

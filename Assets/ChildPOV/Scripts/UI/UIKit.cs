@@ -9,6 +9,12 @@ namespace ChildPOV
     /// </summary>
     public static class UIKit
     {
+        /// <summary>The component if it's there, otherwise a new one. (Not `GetComponent() ?? AddComponent()`: Unity's missing-component placeholder isn't C# null, so ?? never adds it.)</summary>
+        public static T GetOrAdd<T>(GameObject go) where T : Component
+        {
+            return go.TryGetComponent<T>(out var c) ? c : go.AddComponent<T>();
+        }
+
         static Font _regular, _bold, _italic, _hand;
         public static Font Regular => _regular ? _regular : (_regular = LoadFont("Fonts/AtkinsonHyperlegible-Regular"));
         public static Font Bold => _bold ? _bold : (_bold = LoadFont("Fonts/AtkinsonHyperlegible-Bold"));
