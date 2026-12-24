@@ -24,7 +24,11 @@ namespace ChildPOV
         public float blendSeconds = 1.2f;
 
         Image _tint, _dark;
-        RawImage _edges, _peakEdges;
+        RawImage _edges, _peakEdges, _tears;
+        float _tearAmt, _tearTarget;
+
+        /// <summary>Teary eyes: soft blurry bright edges that swim a little.</summary>
+        public void SetTears(bool on) { _tearTarget = on ? 1f : 0f; }
         float _peak, _peakUntil;
 
         /// <summary>The shouting peaks: the edges of the view go dark for a moment.</summary>
@@ -54,6 +58,7 @@ namespace ChildPOV
             _tint = UIKit.Panel("Memory Tint", canvas.transform, null, Color.clear, new Vector2(1000, 1000), Vector2.zero);
             _edges = UIKit.Picture("Memory Edges", canvas.transform, EdgeTexture(), new Vector2(1000, 1000), Vector2.zero);
             _peakEdges = UIKit.Picture("Peak Edges (dark)", canvas.transform, _edges.texture, new Vector2(1000, 1000), Vector2.zero);
+            _tears = UIKit.Picture("Teary Edges", canvas.transform, _edges.texture, new Vector2(1000, 1000), Vector2.zero);
             _dark = UIKit.Panel("Darkness", canvas.transform, null, Color.clear, new Vector2(1000, 1000), Vector2.zero);
             UIOnTop.Apply(_tint);
             canvas.sortingOrder = 99;   // under everything else on screen: subtitles, heart, bell, cards, fades
@@ -95,6 +100,7 @@ namespace ChildPOV
             float step = Time.deltaTime / Mathf.Max(0.01f, blendSeconds);
             _memory = Mathf.MoveTowards(_memory, _memoryTarget, step);
             _darkness = Mathf.MoveTowards(_darkness, _darkTarget, step);
+            _tearAmt = Mathf.MoveTowards(_tearAmt, _tearTarget, Time.deltaTime * 0.7f);
             _peak = Mathf.MoveTowards(_peak, Time.time < _peakUntil ? 1f : 0f, Time.deltaTime * (Time.time < _peakUntil ? 3f : 0.8f));
             FitToView();
             Apply();
@@ -107,6 +113,15 @@ namespace ChildPOV
             var e = memoryEdges; e.a *= _memory; _edges.color = e;
             _dark.color = new Color(0, 0, 0, _darkness * 0.92f);
             _peakEdges.color = new Color(0.05f, 0.02f, 0.02f, 0.85f * _peak);
+            if (_tears)
+            {
+                // the tears swim: the bright soft edge breathes in and out and drifts a little
+                float sw = Mathf.Sin(Time.time * 1.7f) * 0.5f + Mathf.Sin(Time.time * 2.9f) * 0.3f;
+                _tears.color = new Color(0.86f, 0.92f, 1f, _tearAmt * (0.5f + 0.12f * sw));
+                _tears.rectTransform.localScale = Vector3.one * (0.92f - 0.04f * sw);
+                _tears.rectTransform.anchoredPosition = new Vector2(Mathf.Sin(Time.time * 0.9f) * 12f, Mathf.Sin(Time.time * 1.3f) * 8f - 20f);
+                _tears.enabled = _tearAmt > 0.001f;
+            }
             _tint.enabled = t.a > 0.001f; _edges.enabled = e.a > 0.001f; _dark.enabled = _darkness > 0.001f; _peakEdges.enabled = _peak > 0.001f;
 
             if (!_fogSaved)

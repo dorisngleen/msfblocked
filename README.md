@@ -85,8 +85,8 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 | 2 | The screen goes white: "2013, I was little". Memory (child height): the fight starts, watched from the hallway holding the yellow plush. Then two cards: **Keep watching** or **Hide in my room** | Pick a card (10 s countdown under the default card, then **Keep watching** happens) |
 | 2b | *Keep watching:* the fight gets louder, they mention you | Watch |
 | 3 | *Keep watching:* Daddy shoves Mommy, she stomps out. "Mummy... where you going?" She ignores you and slams the side door. Then the empathy bell | Watch, then tap the bell |
-| 3a | *Hide:* you walk slowly to your room and into the corner by the wardrobe. The door stays open | Carried along |
-| 3b | *Hide:* you kneel in the dark corner hugging the plush. The shouting comes in through the open door, muffled. Then it goes quiet. Then the empathy bell | Listen, then tap the bell |
+| 3a | *Hide:* crying, you walk slowly to your room, wiping your eyes, to the corner by the wardrobe. The door stays open | Carried along |
+| 3b | *Hide:* you sit on the floor in the dark corner, facing the open door, still crying, hugging the plush. The shouting comes in through the open door, muffled. Then it goes quiet. Then the empathy bell | Listen, then tap the bell |
 | 3c | *Keep watching:* Daddy stays in his spot, face in his hands, crying. "Daddy...?" He looks up and wipes his face | Watch |
 | 3d | *Hide:* you come back to your door. Mummy stomps past you. "Mummy... where you going?" She ignores you and slams the side door | Carried along, watch |
 | 3e | *Hide:* Daddy is crying in the living room. "Daddy...?" He looks up and wipes his face. Then the empathy bell (hiding) | Watch, then tap the bell |
@@ -177,4 +177,8 @@ In the fight beats (each beat's **Comfort Actions** tick) the child can do what 
 - **Stop at any time:** hold both grip buttons for 2 seconds (or press Esc). The screen goes dark with "Stopped. Take a moment...", then goes back to the title after 8 seconds.
 - **Back to the title by itself:** 12 seconds after the last card; 20 seconds after the headset is taken off; or after 90 seconds of the headset not moving at all (for example, a visitor walked away while the empathy bell was waiting).
 - Untick **Auto Restart** while you're building, if the restarts get in the way.
+
+**Crying (3a, 3b):** each beat's **Crying** tick plays sobbing and shaky breathing, blurs the edges of the view with tears, and sends little shudders to the controllers. On a keyboard the hands come up to wipe the eyes and the view bobs gently while walking. The sobbing is made up in code as a placeholder: drop the real recording into **Sob Clip** on **Child Crying** (added to the player by itself).
+
+**The heart** sits in the bottom left corner, in the same style as the empathy bell: a dark circle with a gold ring. Pictures: `Resources/UI/heart_0..4` and `heart_mended` (with plasters).
 

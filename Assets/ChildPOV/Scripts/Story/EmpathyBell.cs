@@ -124,9 +124,12 @@ namespace ChildPOV
             disc = UIKit.Picture("Button", canvas.transform, UIKit.Picture("disc"), new Vector2(200, 200), new Vector2(0, 30));
             var ring = UIKit.Picture("Gold Ring", canvas.transform, UIKit.Picture("ring"), new Vector2(200, 200), new Vector2(0, 30));
             ring.color = gold;
-            swing = UIKit.Rect("Swing", canvas.transform, new Vector2(120, 120), new Vector2(0, 30 + 48));
-            swing.pivot = new Vector2(0.5f, 1f);   // swings from the top
-            var pic = UIKit.Picture("Bell Icon", swing, UIKit.Picture("bell_icon"), new Vector2(110, 110), new Vector2(0, -58));
+            // the bell hangs from its top: the swing's pivot is at the top, and the icon fills the swing exactly,
+            // so the icon's centre is the circle's centre (y = 30)
+            swing = UIKit.Rect("Swing", canvas.transform, new Vector2(110, 110), Vector2.zero);
+            swing.pivot = new Vector2(0.5f, 1f);
+            swing.anchoredPosition = new Vector2(0, 30 + 55);
+            var pic = UIKit.Picture("Bell Icon", swing, UIKit.Picture("bell_icon"), new Vector2(110, 110), Vector2.zero);
             pic.color = Color.white;
             var label = UIKit.Label("Label", canvas.transform, UIKit.Bold, 34, Color.white, TextAnchor.MiddleCenter, new Vector2(400, 50), new Vector2(0, -115));
             label.text = title;

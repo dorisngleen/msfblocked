@@ -51,6 +51,7 @@ namespace ChildPOV
         ChoiceCards _choiceCards;
         EmpathyBell _bell;
         ComfortActions _comfort;
+        ChildCrying _crying;
         readonly List<StoryInteractable> _reachOut = new List<StoryInteractable>();
         bool _earsCovered;
         float _peakUntil;
@@ -103,6 +104,8 @@ namespace ChildPOV
             {
                 _comfort = UIKit.GetOrAdd<ComfortActions>(player.gameObject);
                 _comfort.Setup(player, this);
+                _crying = UIKit.GetOrAdd<ChildCrying>(player.gameObject);
+                _crying.Setup(player, view);
             }
             foreach (var a in actors) if (a) _reachOut.Add(MakeReachOut(a));
             _begin = new InputAction("Begin", InputActionType.Button);
@@ -185,6 +188,7 @@ namespace ChildPOV
             if (subtitles) subtitles.Hide();
             if (_interactor) _interactor.SetHint(null);
             SetComfort(false, null);
+            if (_crying) _crying.SetCrying(false);
             StopPull();
             AudioListener.volume = 1f;
             _run = StartCoroutine(RunFrom(Mathf.Clamp(fromBeat, 0, Mathf.Max(0, Beats.Count - 1))));
@@ -200,6 +204,7 @@ namespace ChildPOV
             if (subtitles) subtitles.Hide();
             if (_interactor) _interactor.SetHint(null);
             SetComfort(false, null);
+            if (_crying) _crying.SetCrying(false);
             StopPull();
             if (heart) heart.Show(false);
             if (fader) { StartCoroutine(fader.FadeOut(0.5f)); if (!string.IsNullOrEmpty(message)) fader.ShowCard(message); }
@@ -328,6 +333,7 @@ namespace ChildPOV
             foreach (var it in _interactables) if (it) it.Available = !it.onlyWhenStoryAsks || (it == beat.interactTarget && offerNow);
             if (_interactor) _interactor.SetHint(null);
             SetComfort(beat.comfortActions, beat);
+            if (_crying) _crying.SetCrying(beat.crying);
             if (!string.IsNullOrEmpty(beat.comfortHint)) StartBeatRoutine(HintFor(beat.comfortHint, 7f));
             beat.onBeatStart.Invoke();
             _lookBeat = beat;

@@ -37,7 +37,7 @@ namespace ChildPOV
         public static void Apply(Component root)
         {
             if (root == null) return;
-            var canvas = root.GetComponentInParent<Canvas>();
+            var canvas = root.GetComponentInParent<Canvas>(true);   // true: also while the object is still switched off (cards and bells are built switched off)
             if (canvas) canvas.sortingOrder = Mathf.Max(canvas.sortingOrder, 100);
             var scope = canvas ? canvas.transform : root.transform;
             foreach (var g in scope.GetComponentsInChildren<Graphic>(true)) g.material = Material;

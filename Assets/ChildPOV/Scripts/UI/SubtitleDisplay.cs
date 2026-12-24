@@ -87,7 +87,7 @@ namespace ChildPOV
                 label.color = muffled ? new Color(0.85f, 0.85f, 0.85f, 0.75f) : Color.white;
                 _thoughtOutline.enabled = false;
             }
-            _name.text = named ? NameFor(who).ToUpperInvariant() + (muffled ? "  ·  through the wall" : "") : "";
+            _name.text = named ? NameFor(who).ToUpperInvariant() + (muffled ? "  ·  from outside" : "") : "";
             _name.color = ColorFor(who);
             _name.enabled = named;
             if (background) { background.color = panelColor; background.enabled = !thought; }

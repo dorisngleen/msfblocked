@@ -60,6 +60,8 @@ namespace ChildPOV
         public bool CoveringEars { get; set; }
         /// <summary>Keyboard view: both hands held in to the chest, hugging the plush.</summary>
         public bool Hugging { get; set; }
+        /// <summary>Keyboard view: both hands come up to wipe the eyes (crying).</summary>
+        public bool WipingEyes { get; set; }
         Transform _reachTarget; float _reachUntil;
         /// <summary>The right hand reaches out towards someone for a moment (keyboard view; in VR the player reaches).</summary>
         public void ReachTowards(Transform who, float seconds) { _reachTarget = who; _reachUntil = Time.time + seconds; }
@@ -109,13 +111,13 @@ namespace ChildPOV
             _l.Pose("open");
             Place(_l.root, vr ? Tracked("Left Hand") : null, head, desktopLeft);
 
-            if (!vr && _puller == null && (CoveringEars || Hugging))
+            if (!vr && _puller == null && (CoveringEars || Hugging || WipingEyes))
             {
                 // keyboard view: hands over the ears, or held in to the chest
-                Vector3 l = CoveringEars ? new Vector3(-0.1f, 0.0f, 0.02f) : new Vector3(-0.07f, -0.3f, 0.2f);
-                Vector3 r = new Vector3(-l.x, l.y, l.z);
-                Quaternion rl = CoveringEars ? Quaternion.Euler(-70f, 90f, 0) : Quaternion.Euler(10f, 60f, 0);
-                Quaternion rr = CoveringEars ? Quaternion.Euler(-70f, -90f, 0) : Quaternion.Euler(10f, -60f, 0);
+                Vector3 l = CoveringEars ? new Vector3(-0.1f, 0.0f, 0.02f) : WipingEyes ? new Vector3(-0.04f, -0.03f + 0.012f * Mathf.Sin(Time.time * 9f), 0.09f) : new Vector3(-0.07f, -0.3f, 0.2f);
+                Vector3 r = new Vector3(-l.x, WipingEyes ? -0.03f + 0.012f * Mathf.Sin(Time.time * 9f + 1.5f) : l.y, l.z);
+                Quaternion rl = CoveringEars ? Quaternion.Euler(-70f, 90f, 0) : WipingEyes ? Quaternion.Euler(-80f, 150f, 0) : Quaternion.Euler(10f, 60f, 0);
+                Quaternion rr = CoveringEars ? Quaternion.Euler(-70f, -90f, 0) : WipingEyes ? Quaternion.Euler(-80f, -150f, 0) : Quaternion.Euler(10f, -60f, 0);
                 _l.Pose(Hugging ? "hold" : "open"); _r.Pose(Hugging ? "hold" : "open");
                 _l.root.localPosition = Vector3.Lerp(_l.root.localPosition, l, Time.deltaTime * 8f); _l.root.localRotation = rl;
                 if (_r.root.parent != head) _r.root.SetParent(head, false);
