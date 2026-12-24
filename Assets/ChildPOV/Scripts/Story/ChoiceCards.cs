@@ -57,8 +57,8 @@ namespace ChildPOV
         [Tooltip("The cards stay put while you look around a little (so you can point at each one), and float back in front of you if you look further away than this (degrees).")]
         public float followAngle = 26f;
         public string question = "What do you do?";
-        [Tooltip("Small words on the card that happens if the countdown runs out.")]
-        public string defaultNote = "(if time runs out)";
+        [Tooltip("Optional small words on the card that happens if the countdown runs out (empty: none).")]
+        public string defaultNote = "";
 
         /// <summary>Show the cards and wait for a pick. picked gets the option's index.
         /// A countdown under the default card runs once the cards are fully in; when it runs out the default is picked.</summary>

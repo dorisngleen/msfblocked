@@ -258,7 +258,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 100007}
-  - component: {fileID: 300506}
+  - component: {fileID: 300509}
   m_Layer: 0
   m_Name: Apartment
   m_TagString: Untagged
@@ -17528,12 +17528,12 @@ MonoBehaviour:
       m_Name: Head Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: d041c2ca-0443-48d2-8f80-b0f3239720a5
+      m_Id: 782f1ee4-2275-4ff4-8aaa-001970b00b8f
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: d30e9afc-b838-4d40-a022-ec5cfc24a2e1
+        m_Id: 9e2bc414-700d-4d8a-9969-30ca4359f5b2
         m_Path: <XRHMD>/centerEyePosition
         m_Interactions: 
         m_Processors: 
@@ -17548,12 +17548,12 @@ MonoBehaviour:
       m_Name: Head Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: e782fb6a-477b-4366-9317-617836b704da
+      m_Id: 95167439-93fc-49c7-9c0b-bcbc18c5529f
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 17c60f2d-449c-4364-bf5e-c5da71e71f3f
+        m_Id: e9dfe8da-f428-4267-bc7a-e2afecbe80c4
         m_Path: <XRHMD>/centerEyeRotation
         m_Interactions: 
         m_Processors: 
@@ -17568,7 +17568,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: f4ff5195-0870-4b68-86cd-62367cac93ce
+      m_Id: 40cd3d58-901e-4c3a-8ef9-f7a7249d8960
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -17578,7 +17578,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 0b4e504f-aaaf-425e-9777-bcb61cd214b7
+    m_Id: 1348f7ab-6b7a-442a-9d78-1abc109f322f
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17587,7 +17587,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 7dadd03f-063a-4537-8878-9e87bed48418
+    m_Id: 359dfe25-8897-414f-b3f9-48cf96cf6c45
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17645,12 +17645,12 @@ MonoBehaviour:
       m_Name: Left Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: 743f81ea-00ef-4432-a6d2-a9c9ed4a48de
+      m_Id: bec3c7ec-61ae-4cd7-a921-1df0779e653a
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 7de529cc-ef9d-4a7c-b7d0-4600be027505
+        m_Id: 61e0fc5d-cc77-401e-a331-5231fcb3c51c
         m_Path: <XRController>{LeftHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -17665,12 +17665,12 @@ MonoBehaviour:
       m_Name: Left Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 1a56338c-5962-4c19-bf8b-1f2c73a4f0b7
+      m_Id: efba4099-8b46-4455-a1e1-a80b948f719e
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 5d8ec62b-8171-46b9-81ba-2e5439b16d75
+        m_Id: 4d1ab622-52e0-41db-a241-49fad8ef852f
         m_Path: <XRController>{LeftHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -17685,7 +17685,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: f8bab61b-dde2-40b8-8779-fc4547e1d0b5
+      m_Id: 4e75a9e3-13ca-4556-bea6-53b167b7b224
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -17695,7 +17695,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: ccf964a1-2e02-4c7d-a01b-76897667e034
+    m_Id: 9762a657-9d99-41da-89ed-3cfc0a015542
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17704,7 +17704,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: f0e901ce-3cf5-4389-bf3a-6ceee291d924
+    m_Id: b6e0d8aa-798e-4516-99ce-aea36004f9ef
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17762,12 +17762,12 @@ MonoBehaviour:
       m_Name: Right Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: c203822f-4954-42f4-86d5-7d6f1aa2311e
+      m_Id: f585c1ff-a960-401a-ab9d-32b78829c849
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 2fdafa2b-2acb-4257-9278-b07b4ef81684
+        m_Id: aac6c2c8-0f7f-4a0c-aa82-49a4c6c59fdf
         m_Path: <XRController>{RightHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -17782,12 +17782,12 @@ MonoBehaviour:
       m_Name: Right Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: d48fc2e7-a2bd-429a-9b76-d7f5b08383e1
+      m_Id: 7949004d-abdd-48d4-a081-6aef3f0520d7
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: d1e458fa-29a1-4649-bfd8-abb3d5683bd2
+        m_Id: ed23cb11-0f41-4335-a88e-ae2d25271975
         m_Path: <XRController>{RightHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -17802,7 +17802,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: ee786b2f-7dbc-441f-bb07-cb878cdaa31b
+      m_Id: 09e0f7c8-8f20-4efc-98b7-ac7df8fb3ff7
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -17812,7 +17812,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 45a7b0b5-dbd1-4635-b6a7-afdd7db3c2af
+    m_Id: 784a8907-4011-4e1b-bf94-951f68401594
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17821,7 +17821,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 73510ce4-1425-4c2a-b68f-4a8ab919b49a
+    m_Id: 029a100f-e96e-4144-b7b5-bf2f52a47c24
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17879,8 +17879,8 @@ MonoBehaviour:
   handOffset: {x: 0, y: -0.04, z: 0.07}
   desktopOffset: {x: 0.14, y: -0.3, z: 0.35}
   putDownSpot: {fileID: 100565}
-  putDownDelay: 3.4
-  putDownSeconds: 1.8
+  putDownDelay: 0.3
+  putDownSeconds: 1.6
 --- !u!114 &100804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17893,7 +17893,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 484e2a273ea22ec5cb913c21f24166f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryInteractable
-  prompt: "Pick up your old shoes"
+  prompt: "Pick up the box"
   holdWhenUsed: 1
   reusable: 0
   onlyWhenStoryAsks: 1
@@ -19978,7 +19978,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100924}
   - component: {fileID: 100925}
-  - component: {fileID: 300505}
+  - component: {fileID: 300508}
   m_Layer: 0
   m_Name: Story
   m_TagString: Untagged
@@ -20002,28 +20002,29 @@ Transform:
   - {fileID: 300458}
   - {fileID: 100927}
   - {fileID: 300461}
-  - {fileID: 300464}
   - {fileID: 100930}
-  - {fileID: 300467}
+  - {fileID: 300464}
   - {fileID: 100933}
+  - {fileID: 300467}
   - {fileID: 300470}
   - {fileID: 300473}
   - {fileID: 300476}
   - {fileID: 300479}
-  - {fileID: 300482}
   - {fileID: 100936}
   - {fileID: 100939}
+  - {fileID: 300482}
   - {fileID: 300485}
   - {fileID: 300488}
-  - {fileID: 300491}
   - {fileID: 100942}
   - {fileID: 100945}
+  - {fileID: 300491}
   - {fileID: 300494}
-  - {fileID: 300497}
   - {fileID: 100948}
+  - {fileID: 300497}
   - {fileID: 300500}
-  - {fileID: 100951}
   - {fileID: 300503}
+  - {fileID: 100951}
+  - {fileID: 300506}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &100925
@@ -20105,7 +20106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
   storyboardPanel: 1
-  description: "Now a teenager, I pack at our table facing the kitchen. There is an old shoebox. I open it: my old pink shoes, a bit dirty, still tied."
+  description: "Now a teenager, I pack in the emptied flat, at our table facing the kitchen. There is an old shoebox. I open it: my old pink shoes, a bit dirty, still tied."
   playerMove: 1
   playerAnchor: {fileID: 100874}
   fadeToAnchorFirst: 0
@@ -20151,17 +20152,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
   - actor: {fileID: 100862}
-    action: 0
-    target: {fileID: 100896}
-    animTrigger: 
-    delay: 0
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100862}
-    action: 4
+    action: 5
     target: {fileID: 0}
     animTrigger: 
     delay: 0
@@ -21846,7 +21837,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
   storyboardPanel: 8
-  description: "Everything goes white, and I am a teenager again in the emptied flat, holding my old shoes. I sigh and put them down. Plays by itself."
+  description: "Everything goes white, and I am a teenager again in the emptied flat, holding the box with my old shoes. I look down at them."
   playerMove: 1
   playerAnchor: {fileID: 100874}
   fadeToAnchorFirst: 0
@@ -21892,7 +21883,17 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
   - actor: {fileID: 100862}
-    action: 5
+    action: 0
+    target: {fileID: 100896}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 4
     target: {fileID: 0}
     animTrigger: 
     delay: 0
@@ -21901,26 +21902,16 @@ MonoBehaviour:
     onCueDone:
       m_PersistentCalls:
         m_Calls: []
-  lines:
-  - speaker: 0
-    text: "(sigh)"
-    clip: {fileID: 0}
-    placeholderSeconds: 1.6
-    delayBefore: 2
-    holdAfter: 0.5
-    rumble: 0
-    thought: 0
-    hurt: 0
-    mendsHeart: 0
+  lines: []
   advanceWhen: 1
   playerActionBeforeDialogue: 0
-  seconds: 1.5
+  seconds: 3
   grabTarget: {fileID: 0}
   interactTarget: {fileID: 0}
   interactHint: 
   hintAfterSeconds: 0
   faceOnArrive: {fileID: 0}
-  desktopLookAt: {fileID: 100565}
+  desktopLookAt: {fileID: 100544}
   lookDownThreshold: 0.65
   lookDownHoldSeconds: 1.2
   reachPoint: {fileID: 0}
@@ -22051,7 +22042,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 100629}
         m_TargetAssemblyTypeName: ChildPOV.SwingDoor, ChildPOV.Runtime
-        m_MethodName: SnapClosed
+        m_MethodName: SnapOpen
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -22112,18 +22103,6 @@ MonoBehaviour:
       - m_Target: {fileID: 100803}
         m_TargetAssemblyTypeName: ChildPOV.StoryProp, ChildPOV.Runtime
         m_MethodName: Hold
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 100803}
-        m_TargetAssemblyTypeName: ChildPOV.StoryProp, ChildPOV.Runtime
-        m_MethodName: PutDownSlowly
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -30459,7 +30438,7 @@ GameObject:
   - component: {fileID: 300461}
   - component: {fileID: 300462}
   m_Layer: 0
-  m_Name: 01b Packing - Daddy calls
+  m_Name: 01b Packing - picking up the box
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30478,7 +30457,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
   storyboardPanel: 1
-  description: "Older, grey-haired Daddy calls from the main door, to my right: hurry up."
+  description: "I pick up the box with my old shoes in it, and everything goes white."
   playerMove: 0
   playerAnchor: {fileID: 100874}
   fadeToAnchorFirst: 0
@@ -30514,17 +30493,7 @@ MonoBehaviour:
   empathyGuide: 
   actorCues:
   - actor: {fileID: 100862}
-    action: 0
-    target: {fileID: 100896}
-    animTrigger: 
-    delay: 0
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100862}
-    action: 4
+    action: 5
     target: {fileID: 0}
     animTrigger: 
     delay: 0
@@ -30533,31 +30502,21 @@ MonoBehaviour:
     onCueDone:
       m_PersistentCalls:
         m_Calls: []
-  lines:
-  - speaker: 1
-    text: "Eh, faster leh! Movers are here liao.."
-    clip: {fileID: 0}
-    placeholderSeconds: 2.7
-    delayBefore: 0.8
-    holdAfter: 0.5
-    rumble: 0
-    thought: 0
-    hurt: 0
-    mendsHeart: 0
-  advanceWhen: 0
-  playerActionBeforeDialogue: 0
+  lines: []
+  advanceWhen: 6
+  playerActionBeforeDialogue: 1
   seconds: 3
   grabTarget: {fileID: 0}
-  interactTarget: {fileID: 0}
-  interactHint: 
+  interactTarget: {fileID: 100804}
+  interactHint: "Pull the trigger to pick up the box"
   hintAfterSeconds: 0
   faceOnArrive: {fileID: 0}
-  desktopLookAt: {fileID: 300435}
+  desktopLookAt: {fileID: 0}
   lookDownThreshold: 0.65
   lookDownHoldSeconds: 1.2
   reachPoint: {fileID: 0}
   reachRadius: 0.6
-  fallbackTimeout: 30
+  fallbackTimeout: 40
   onBeatStart:
     m_PersistentCalls:
       m_Calls: []
@@ -30575,7 +30534,7 @@ GameObject:
   - component: {fileID: 300464}
   - component: {fileID: 300465}
   m_Layer: 0
-  m_Name: 01c Packing - picking up the old shoes
+  m_Name: 02b Memory - the fight (I keep watching)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30588,112 +30547,6 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 300463}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
-  storyboardPanel: 1
-  description: "I look back at my old shoes and pick them up."
-  playerMove: 0
-  playerAnchor: {fileID: 100874}
-  fadeToAnchorFirst: 0
-  glidePath: []
-  glideSpeed: 1.1
-  glideDelay: 0.5
-  pulledBy: {fileID: 0}
-  pullDistance: 0.55
-  eyeHeight: 1.5
-  allowWalking: 1
-  roamRadius: 2
-  stayBlack: 0
-  fadeSecondsOverride: 0
-  cards: []
-  cardSeconds: 5
-  flashback: 0
-  armTugRumble: 0
-  tugHand: 1
-  tugStrength: 0.6
-  beatSound: {fileID: 0}
-  whiteFlash: 0
-  flashCard: 
-  darkness: 0
-  muffleVoices: 0
-  showHeart: 0
-  heartAtStart: -1
-  cardsWaitForUse: 0
-  onlyIfChoice: 
-  choiceKey: 
-  choices: []
-  choiceSeconds: 10
-  choiceEchoes: []
-  empathyGuide: 
-  actorCues:
-  - actor: {fileID: 100862}
-    action: 0
-    target: {fileID: 100896}
-    animTrigger: 
-    delay: 0
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  - actor: {fileID: 100862}
-    action: 4
-    target: {fileID: 0}
-    animTrigger: 
-    delay: 0
-    speed: 0
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
-  lines: []
-  advanceWhen: 6
-  playerActionBeforeDialogue: 1
-  seconds: 3
-  grabTarget: {fileID: 0}
-  interactTarget: {fileID: 100804}
-  interactHint: "Pick up your old shoes"
-  hintAfterSeconds: 0
-  faceOnArrive: {fileID: 0}
-  desktopLookAt: {fileID: 0}
-  lookDownThreshold: 0.65
-  lookDownHoldSeconds: 1.2
-  reachPoint: {fileID: 0}
-  reachRadius: 0.6
-  fallbackTimeout: 40
-  onBeatStart:
-    m_PersistentCalls:
-      m_Calls: []
-  onBeatEnd:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!1 &300466
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 300467}
-  - component: {fileID: 300468}
-  m_Layer: 0
-  m_Name: 02b Memory - the fight (I keep watching)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &300468
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300466}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -30886,7 +30739,7 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &300469
+--- !u!1 &300466
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -30894,8 +30747,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 300470}
-  - component: {fileID: 300471}
+  - component: {fileID: 300467}
+  - component: {fileID: 300468}
   m_Layer: 0
   m_Name: 03a Walking to my room
   m_TagString: Untagged
@@ -30903,13 +30756,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &300471
+--- !u!114 &300468
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300469}
+  m_GameObject: {fileID: 300466}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -31038,7 +30891,7 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &300472
+--- !u!1 &300469
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -31046,8 +30899,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 300473}
-  - component: {fileID: 300474}
+  - component: {fileID: 300470}
+  - component: {fileID: 300471}
   m_Layer: 0
   m_Name: 03b Hiding in my room
   m_TagString: Untagged
@@ -31055,13 +30908,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &300474
+--- !u!114 &300471
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300472}
+  m_GameObject: {fileID: 300469}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -31248,7 +31101,7 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &300475
+--- !u!1 &300472
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -31256,8 +31109,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 300476}
-  - component: {fileID: 300477}
+  - component: {fileID: 300473}
+  - component: {fileID: 300474}
   m_Layer: 0
   m_Name: 03c Daddy cries (I watched)
   m_TagString: Untagged
@@ -31265,13 +31118,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &300477
+--- !u!114 &300474
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300475}
+  m_GameObject: {fileID: 300472}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -31404,7 +31257,7 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &300478
+--- !u!1 &300475
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -31412,8 +31265,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 300479}
-  - component: {fileID: 300480}
+  - component: {fileID: 300476}
+  - component: {fileID: 300477}
   m_Layer: 0
   m_Name: 03d Coming out of my room (I hid)
   m_TagString: Untagged
@@ -31421,13 +31274,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &300480
+--- !u!114 &300477
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300478}
+  m_GameObject: {fileID: 300475}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -31588,7 +31441,7 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &300481
+--- !u!1 &300478
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -31596,8 +31449,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 300482}
-  - component: {fileID: 300483}
+  - component: {fileID: 300479}
+  - component: {fileID: 300480}
   m_Layer: 0
   m_Name: 03e Mummy storms off, Daddy cries (I hid)
   m_TagString: Untagged
@@ -31605,13 +31458,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &300483
+--- !u!114 &300480
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300481}
+  m_GameObject: {fileID: 300478}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -31846,7 +31699,7 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &300484
+--- !u!1 &300481
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -31854,8 +31707,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 300485}
-  - component: {fileID: 300486}
+  - component: {fileID: 300482}
+  - component: {fileID: 300483}
   m_Layer: 0
   m_Name: 05a Asking Daddy for help
   m_TagString: Untagged
@@ -31863,13 +31716,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &300486
+--- !u!114 &300483
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300484}
+  m_GameObject: {fileID: 300481}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -31960,7 +31813,7 @@ MonoBehaviour:
   interactHint: 
   hintAfterSeconds: 0
   faceOnArrive: {fileID: 0}
-  desktopLookAt: {fileID: 0}
+  desktopLookAt: {fileID: 300435}
   lookDownThreshold: 0.65
   lookDownHoldSeconds: 1.2
   reachPoint: {fileID: 0}
@@ -31972,7 +31825,7 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &300487
+--- !u!1 &300484
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -31980,8 +31833,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 300488}
-  - component: {fileID: 300489}
+  - component: {fileID: 300485}
+  - component: {fileID: 300486}
   m_Layer: 0
   m_Name: 05a Trying it myself
   m_TagString: Untagged
@@ -31989,13 +31842,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &300489
+--- !u!114 &300486
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300487}
+  m_GameObject: {fileID: 300484}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -32088,7 +31941,7 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &300490
+--- !u!1 &300487
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -32096,8 +31949,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 300491}
-  - component: {fileID: 300492}
+  - component: {fileID: 300488}
+  - component: {fileID: 300489}
   m_Layer: 0
   m_Name: 05b Tying the laces (it gets worse)
   m_TagString: Untagged
@@ -32105,13 +31958,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &300492
+--- !u!114 &300489
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300490}
+  m_GameObject: {fileID: 300487}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -32269,7 +32122,7 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &300493
+--- !u!1 &300490
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -32277,8 +32130,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 300494}
-  - component: {fileID: 300495}
+  - component: {fileID: 300491}
+  - component: {fileID: 300492}
   m_Layer: 0
   m_Name: 07a In the lift (I say sorry)
   m_TagString: Untagged
@@ -32286,13 +32139,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &300495
+--- !u!114 &300492
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300493}
+  m_GameObject: {fileID: 300490}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -32365,16 +32218,6 @@ MonoBehaviour:
     thought: 0
     hurt: 0.06
     mendsHeart: 0
-  - speaker: 1
-    text: "..."
-    clip: {fileID: 0}
-    placeholderSeconds: 1.6
-    delayBefore: 0.6
-    holdAfter: 0.5
-    rumble: 0
-    thought: 0
-    hurt: 0
-    mendsHeart: 0
   advanceWhen: 0
   playerActionBeforeDialogue: 0
   seconds: 3
@@ -32391,11 +32234,23 @@ MonoBehaviour:
   fallbackTimeout: 30
   onBeatStart:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 100862}
+        m_TargetAssemblyTypeName: ChildPOV.StoryActor, ChildPOV.Runtime
+        m_MethodName: StopSpeaking
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &300496
+--- !u!1 &300493
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -32403,8 +32258,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 300497}
-  - component: {fileID: 300498}
+  - component: {fileID: 300494}
+  - component: {fileID: 300495}
   m_Layer: 0
   m_Name: 07a In the lift (I stay quiet)
   m_TagString: Untagged
@@ -32412,13 +32267,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &300498
+--- !u!114 &300495
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300496}
+  m_GameObject: {fileID: 300493}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -32507,6 +32362,144 @@ MonoBehaviour:
   fallbackTimeout: 30
   onBeatStart:
     m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 100862}
+        m_TargetAssemblyTypeName: ChildPOV.StoryActor, ChildPOV.Runtime
+        m_MethodName: StopSpeaking
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onBeatEnd:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &300496
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 300497}
+  - component: {fileID: 300498}
+  m_Layer: 0
+  m_Name: 08a Daddy calls (present day)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &300498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
+  storyboardPanel: 8
+  description: "Older, grey-haired Daddy calls from the main door, to my right: hurry up."
+  playerMove: 0
+  playerAnchor: {fileID: 100874}
+  fadeToAnchorFirst: 0
+  glidePath: []
+  glideSpeed: 1.1
+  glideDelay: 0.5
+  pulledBy: {fileID: 0}
+  pullDistance: 0.55
+  eyeHeight: 1.5
+  allowWalking: 0
+  roamRadius: 0
+  stayBlack: 0
+  fadeSecondsOverride: 0
+  cards: []
+  cardSeconds: 5
+  flashback: 0
+  armTugRumble: 0
+  tugHand: 1
+  tugStrength: 0.6
+  beatSound: {fileID: 0}
+  whiteFlash: 0
+  flashCard: 
+  darkness: 0
+  muffleVoices: 0
+  showHeart: 0
+  heartAtStart: -1
+  cardsWaitForUse: 0
+  onlyIfChoice: 
+  choiceKey: 
+  choices: []
+  choiceSeconds: 10
+  choiceEchoes: []
+  empathyGuide: 
+  actorCues:
+  - actor: {fileID: 100862}
+    action: 7
+    target: {fileID: 100896}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 4
+    target: {fileID: 0}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 2
+    target: {fileID: 0}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  lines:
+  - speaker: 1
+    text: "Eh, faster leh! Movers are here liao.."
+    clip: {fileID: 0}
+    placeholderSeconds: 2.7
+    delayBefore: 0.6
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0
+    mendsHeart: 0
+  advanceWhen: 0
+  playerActionBeforeDialogue: 0
+  seconds: 3
+  grabTarget: {fileID: 0}
+  interactTarget: {fileID: 0}
+  interactHint: 
+  hintAfterSeconds: 0
+  faceOnArrive: {fileID: 0}
+  desktopLookAt: {fileID: 300435}
+  lookDownThreshold: 0.65
+  lookDownHoldSeconds: 1.2
+  reachPoint: {fileID: 0}
+  reachRadius: 0.6
+  fallbackTimeout: 30
+  onBeatStart:
+    m_PersistentCalls:
       m_Calls: []
   onBeatEnd:
     m_PersistentCalls:
@@ -32522,7 +32515,7 @@ GameObject:
   - component: {fileID: 300500}
   - component: {fileID: 300501}
   m_Layer: 0
-  m_Name: 08b What I chose
+  m_Name: 08b Putting the box down (present day)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -34839,6 +34832,149 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
   storyboardPanel: 8
+  description: "I put the box down and sigh. Then straight to black."
+  playerMove: 0
+  playerAnchor: {fileID: 100874}
+  fadeToAnchorFirst: 0
+  glidePath: []
+  glideSpeed: 1.1
+  glideDelay: 0.5
+  pulledBy: {fileID: 0}
+  pullDistance: 0.55
+  eyeHeight: 1.5
+  allowWalking: 0
+  roamRadius: 0
+  stayBlack: 0
+  fadeSecondsOverride: 0
+  cards: []
+  cardSeconds: 5
+  flashback: 0
+  armTugRumble: 0
+  tugHand: 1
+  tugStrength: 0.6
+  beatSound: {fileID: 0}
+  whiteFlash: 0
+  flashCard: 
+  darkness: 0
+  muffleVoices: 0
+  showHeart: 0
+  heartAtStart: -1
+  cardsWaitForUse: 0
+  onlyIfChoice: 
+  choiceKey: 
+  choices: []
+  choiceSeconds: 10
+  choiceEchoes: []
+  empathyGuide: 
+  actorCues:
+  - actor: {fileID: 100862}
+    action: 7
+    target: {fileID: 100896}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 4
+    target: {fileID: 0}
+    animTrigger: 
+    delay: 0
+    speed: 0
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  lines:
+  - speaker: 0
+    text: "(sigh)"
+    clip: {fileID: 0}
+    placeholderSeconds: 1.6
+    delayBefore: 0.9
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0
+    mendsHeart: 0
+  advanceWhen: 1
+  playerActionBeforeDialogue: 0
+  seconds: 1
+  grabTarget: {fileID: 0}
+  interactTarget: {fileID: 0}
+  interactHint: 
+  hintAfterSeconds: 0
+  faceOnArrive: {fileID: 0}
+  desktopLookAt: {fileID: 100565}
+  lookDownThreshold: 0.65
+  lookDownHoldSeconds: 1.2
+  reachPoint: {fileID: 0}
+  reachRadius: 0.6
+  fallbackTimeout: 30
+  onBeatStart:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 100803}
+        m_TargetAssemblyTypeName: ChildPOV.StoryProp, ChildPOV.Runtime
+        m_MethodName: PutDownSlowly
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onBeatEnd:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &300502
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 300503}
+  - component: {fileID: 300504}
+  m_Layer: 0
+  m_Name: 08c What I chose
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &300503
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300502}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 100924}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &300504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
+  storyboardPanel: 8
   description: "On black: a look back at what I chose."
   playerMove: 0
   playerAnchor: {fileID: 0}
@@ -34901,7 +35037,7 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!1 &300502
+--- !u!1 &300505
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -34909,8 +35045,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 300503}
-  - component: {fileID: 300504}
+  - component: {fileID: 300506}
+  - component: {fileID: 300507}
   m_Layer: 0
   m_Name: 10 For parents
   m_TagString: Untagged
@@ -34918,13 +35054,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &300503
+--- !u!4 &300506
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300502}
+  m_GameObject: {fileID: 300505}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -34933,13 +35069,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 100924}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &300504
+--- !u!114 &300507
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 300502}
+  m_GameObject: {fileID: 300505}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45b7b9fb89c36fd458cfa58490c9cad1, type: 3}
@@ -35004,7 +35140,7 @@ MonoBehaviour:
   onBeatEnd:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &300505
+--- !u!114 &300508
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -35025,7 +35161,7 @@ MonoBehaviour:
   holdToStopSeconds: 2
   stoppedMessage: "Stopped.\n\nTake a moment. Take a deep breath.\nYou can take the headset off whenever you're ready."
   stoppedSeconds: 8
---- !u!114 &300506
+--- !u!114 &300509
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

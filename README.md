@@ -23,7 +23,7 @@ This repo is a **working greybox**. The rooms are simple low-poly blocks, and Mo
 | Stop at any time | **Esc** | Hold **both grips** for 2 seconds |
 | Testing only | **N** skip beat, **1-9** jump to a beat, **R** restart | |
 
-D is part of WASD walking, so "next" is on Space instead. The number keys jump to the first nine beats in hierarchy order: **1** = title, **2** = 1 (open the box), **3** = 1b (Daddy calls), **4** = 1c (pick up the shoes), **5** = 2 (fight), **6** = 2b, **7** = 3 (push), **8** = 3a, **9** = 3b (hiding). For later beats, set **Start Beat** on the Story Manager (counting from 0).
+D is part of WASD walking, so "next" is on Space instead. The number keys jump to the first nine beats in hierarchy order: **1** = title, **2** = 1 (open the box), **3** = 1b (pick up the box), **4** = 2 (fight), **5** = 2b, **6** = 3 (push), **7** = 3a, **8** = 3b (hiding), **9** = 3c. For later beats, set **Start Beat** on the Story Manager (counting from 0).
 
 During the fight, Mommy storming out, being pulled along and the last scene the player can't walk, only look around. At the shoes and in the lift they can move a little inside a small circle around their spot. Each beat's **Allow Walking** and **Roam Radius** set this (0 = walk anywhere).
 
@@ -78,9 +78,8 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 
 | # | Beat | What the player does |
 |---|------|----------------------|
-| 1 | Present day, as a teenager (eyes at 1.5 m): packing in the emptied flat at the table, facing the kitchen. There is an old shoebox. Open it: your old pink shoes, faded, a bit dirty, still tied in bows. Daddy (older, grey hair, a different shirt) waits at the main door | Open the box (**E** / trigger) |
-| 1b | You turn to Daddy's face, on your right: "Eh, faster leh! Movers are here liao.." | Listen |
-| 1c | Back to the box | Pick up the old shoes (**E** / trigger) |
+| 1 | Present day, as a teenager (eyes at 1.5 m): packing in the emptied flat at the table, facing the kitchen. There is an old shoebox. Open it: your old pink shoes, faded, a bit dirty, still tied in bows. Daddy isn't here yet | Open the box (**E** / trigger) |
+| 1b | Pick up the box: everything goes white | Pick up the box (**E** / trigger) |
 | 2 | The screen goes white: "2013, I was little". Memory (child height): the fight starts, watched from the hallway holding the yellow plush. Then two cards: **Keep watching** or **Hide in my room** | Pick a card (10 s countdown under the default card, then **Keep watching** happens) |
 | 2b | *Keep watching:* the fight gets louder, they mention you | Watch |
 | 3 | *Keep watching:* Daddy shoves Mommy, she stomps out. Daddy stops where he is, face in his hands. "Mummy... where you going?" She ignores you and slams the side door. Then the empathy bell | Watch, then tap the bell |
@@ -91,19 +90,21 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 | 3e | *Hide:* look anywhere. Mummy stomps off: "Mummy... where you going?" She ignores you and slams the side door. Daddy stands in his spot, face in his hands. "Daddy...?" He looks up and wipes his face. Then the empathy bell | Watch, then tap the bell |
 | 4 | The plush drops. Daddy walks over. "Go where...?" "Don't ask so much. Come." He takes your hand and pulls you to the main door (you walk at his left side) | Pulled along, rumble |
 | 5 | Shoes at the main door. Daddy: "Quickly, wear your shoes." Then two cards: **Ask Daddy for help** or **Try it myself** | Use your shoes, then pick a card |
-| 5a | *Ask:* "Daddy... help me tie?" "No time! Do it yourself, quickly!" / *Myself:* "I can do it... I big already." | Listen |
+| 5a | *Ask:* "Daddy... help me tie?" (the view goes up to Daddy's face) "No time! Do it yourself, quickly!" Then back down to the shoes / *Myself:* "I can do it... I big already." | Listen |
 | 5b | Daddy steps outside. You kneel and fumble at the laces and only tangle them. He shouts at you to hurry. Then the empathy bell | Watch, then tap the bell |
 | 6 | Dragged down the corridor, a shoe slips off: "Daddy! I haven't wear!" "Daddy... why are you and Mummy fighting?" | Pulled along |
 | 7 | At the lift you stand side by side, Daddy on your right. In the lift he presses the button, then turns to you, right in front of you (the view goes to his face), and vents about Mommy. Then two cards: **Stay quiet** or **Say sorry** | Pick a card (10 s countdown, then you stay quiet) |
-| 7a | *Sorry:* "Okay... sorry..." / *Quiet:* "I don't want to make Daddy angry." Then the empathy bell | Listen, then tap the bell |
-| 8 | Everything goes white, then you're back in the emptied flat as a teenager, holding the old shoes. You sigh and put them down, and it goes straight to black | Nothing, just watch |
-| 8b | On black, one card looking back at what you chose (each beat's **Choice Echoes**, e.g. "You hid. You still heard everything.") | Read |
+| 7a | *Sorry:* "Okay... sorry..." / *Quiet:* "I don't want to make Daddy angry." Daddy says nothing either way. Then the empathy bell | Listen, then tap the bell |
+| 8 | Everything goes white, then you're back in the emptied flat as a teenager, holding the box with your old shoes, looking down at them | Nothing, just watch |
+| 8a | You turn to Daddy's face, by the main door on your right (older, grey hair, a different shirt): "Eh, faster leh! Movers are here liao.." | Listen |
+| 8b | You put the box down and sigh. Straight to black | Nothing, just watch |
+| 8c | On black, one card looking back at what you chose (each beat's **Choice Echoes**, e.g. "You hid. You still heard everything.") | Read |
 | 9 | End cards | Read |
 | 10 | For parents: one thing to do after a fight, then **support contact (placeholder: replace "[SUPPORT CONTACT - to be confirmed by MSF]" in this beat's Cards)** | Read |
 
 **Branches:** a beat with **Only If Choice** (e.g. `fight=hide`) only plays if that was picked. A beat with a **Choice Key** and **Choices** shows the handwritten cards at its end; each choice has a label, a value and how much it hurts the heart. Jumping straight to a branch beat to test follows the first choice.
 
-**Choice cards** always come up where you're looking, also when you're looking down at your shoes or up at Daddy (up to 65 degrees, **Max Pitch** on **Choice Cards**). The cards sit a little below the middle of the view, so they never cover what you're looking at (like Daddy's face). The countdown is always at the bottom, in the middle, and the card that happens if it runs out says "(if time runs out)". They stay put while you look around a little, so you can point at each one, and come closer (and smaller, so they look the same) if a wall, the floor or the shoes would be in the way.
+**Choice cards** always come up where you're looking, also when you're looking down at your shoes or up at Daddy (up to 65 degrees, **Max Pitch** on **Choice Cards**). The cards sit a little below the middle of the view, so they never cover what you're looking at (like Daddy's face). The countdown is always at the bottom, in the middle; when it runs out the default card is picked. They stay put while you look around a little, so you can point at each one, and come closer (and smaller, so they look the same) if a wall, the floor or the shoes would be in the way.
 
 **The child's heart:** the heart in the top left corner (camera > **Heart Meter**) cracks as the fight goes on: each line has a **Hurt** amount (0.1 is about one crack), each choice too. It never heals by itself. It beats, faster the more it hurts, with a heartbeat sound and a pulse in the controllers. Beats with **Show Heart** show it; **Heart At Start** resets it (beat 2 sets it to whole).
 
