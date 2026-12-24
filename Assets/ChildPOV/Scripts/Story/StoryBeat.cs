@@ -134,6 +134,8 @@ namespace ChildPOV
 
         [Tooltip("Cards wait for the player to pull the trigger (or press E / Space) instead of moving on by themselves (the title).")]
         public bool cardsWaitForUse = false;
+        [Tooltip("Show one of the full screens instead of cards: the start screen, the warning, the end message (with this beat's Choice Echoes under it) or what parents can do. The words are on the Story Manager's Story Screens.")]
+        public ScreenKind screen = ScreenKind.None;
 
         [Header("Branches")]
         [Tooltip("Only play this beat if an earlier choice was this, e.g. 'fight=hide'. Empty = always plays.")]

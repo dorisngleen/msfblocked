@@ -48,6 +48,7 @@ namespace ChildPOV
 
         bool _skip, _skipLine;
         readonly Dictionary<string, string> _choices = new Dictionary<string, string>();
+        StoryScreens _screens;
         ChoiceCards _choiceCards;
         EmpathyBell _bell;
         float _peakUntil;
@@ -88,6 +89,7 @@ namespace ChildPOV
             if (sfx == null) { sfx = gameObject.AddComponent<AudioSource>(); sfx.spatialBlend = 0f; sfx.playOnAwake = false; }
             _choiceCards = UIKit.GetOrAdd<ChoiceCards>(gameObject);
             _bell = UIKit.GetOrAdd<EmpathyBell>(gameObject);
+            _screens = UIKit.GetOrAdd<StoryScreens>(gameObject);
             if (player && player.head)
             {
                 if (view == null) view = UIKit.GetOrAdd<ViewEffects>(player.head.gameObject);
@@ -276,6 +278,15 @@ namespace ChildPOV
 
             var cardList = new List<string>();
             string echo = EchoText(beat);
+            if (beat.screen != ScreenKind.None && _screens && player && player.head)
+            {
+                // a full screen (start, warning, end): on black, the echoes go under the end message
+                if (fader && !_black) yield return fader.FadeOut(fs);
+                _black = true;
+                if (fader) fader.HideCard();
+                yield return _screens.Show(beat.screen, player.head, echo, beat.cardSeconds, () => _skip);
+                echo = null;
+            }
             if (!string.IsNullOrEmpty(echo)) cardList.Add(echo);
             if (beat.cards != null) cardList.AddRange(beat.cards);
             if (cardList.Count > 0)
@@ -297,7 +308,7 @@ namespace ChildPOV
                     yield return new WaitForSeconds(0.4f);
                 }
             }
-            else if (_black && !beat.stayBlack && fader)
+            else if (_black && !beat.stayBlack && fader && beat.screen == ScreenKind.None)
             {
                 if (white) StartCoroutine(SoundDip(1f, fadeSeconds * 2f));
                 yield return fader.FadeIn(white ? fadeSeconds * 2f : fadeSeconds);

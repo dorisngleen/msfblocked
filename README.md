@@ -1,4 +1,4 @@
-# Child's POV VR (Unity starter)
+# In My Little Shoes
 
 A VR experience from a child's point of view on moving day, while their parents fight. It follows the 9-panel storyboard.
 
@@ -23,7 +23,7 @@ This repo is a **working greybox**. The rooms are simple low-poly blocks, and Mo
 | Stop at any time | **Esc** | Hold **both grips** for 2 seconds |
 | Testing only | **N** skip beat, **1-9** jump to a beat, **R** restart | |
 
-D is part of WASD walking, so "next" is on Space instead. The number keys jump to the first nine beats in hierarchy order: **1** = title, **2** = 1 (open the box), **3** = 1b (pick up the box), **4** = 2 (fight), **5** = 2b, **6** = 3 (push), **7** = 3a, **8** = 3b (hiding), **9** = 3c. For later beats, set **Start Beat** on the Story Manager (counting from 0).
+D is part of WASD walking, so "next" is on Space instead. The number keys jump to the first nine beats in hierarchy order: **1** = start screen, **2** = before you begin, **3** = 1 (open the box), **4** = 1b (pick up the box), **5** = 2 (fight), **6** = 2b, **7** = 3 (push), **8** = 3a, **9** = 3b (hiding). For later beats, set **Start Beat** on the Story Manager (counting from 0).
 
 During the fight, Mommy storming out, being pulled along and the last scene the player can't walk, only look around. At the shoes and in the lift they can move a little inside a small circle around their spot. Each beat's **Allow Walking** and **Roam Radius** set this (0 = walk anywhere).
 
@@ -59,7 +59,7 @@ During the fight, Mommy storming out, being pulled along and the last scene the 
 
 **Shoes and laces:** the child's shoes are rounded, with soles, toe caps and eyelets. Before 5b the laces are untied, their ends lying on the floor. In 5b you glide down to kneel at the shoes, both arms reach down to the shoes and the laces of the two shoes end up knotted together (the pieces are under **Tangled Laces (both shoes knotted together)**). **Child Shoes (main door)** has a **Shoe Fumble** component: **Seconds** is how long the fumbling lasts.
 
-**Moving day:** the present day is an emptied flat. The moving boxes, rolled carpets, the packing box and the old shoes box are under **Moving Day (present day only)**, and all the furniture (plus the pink shoes by the door) is under **Furniture (memory only)**. Beats 1 and 8 show the boxes and hide the furniture; beat 2 swaps back. The dining table is in both (**Dining Table (present day too)**), with the old shoes on it.
+**Moving day:** the present day is an emptied flat. The moving boxes, rolled carpets, the packing box and the old shoes box are under **Moving Day (present day only)**, and all the furniture (plus the red shoes by the door) is under **Furniture (memory only)**. Beats 1 and 8 show the boxes and hide the furniture; beat 2 swaps back. The dining table is in both (**Dining Table (present day too)**), with the old shoes on it.
 
 **On screen:** the interaction prompt ("Pull the trigger to pick up the old shoes", worded for the headset; E still works on a keyboard) is top middle, subtitles are bottom middle. Both follow your view in VR and on a monitor, and always draw on top of the scene so walls and people never hide them (shader `ChildPOV/UI Always On Top`, material `Resources/UIOnTop`).
 
@@ -78,16 +78,19 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 
 | # | Beat | What the player does |
 |---|------|----------------------|
-| 1 | Present day, as a teenager (eyes at 1.5 m): packing in the emptied flat at the table, facing the kitchen. There is an old shoebox. Open it: your old pink shoes, faded, a bit dirty, still tied in bows. Daddy isn't here yet | Open the box (**E** / trigger) |
+| 00 | The start screen: the logo, "A story through a child's eyes" and **Begin** | Point at Begin and pull the trigger |
+| 00b | Before you begin: what you will see, that it's okay to stop, and how to stop | Point at **I'm ready** and pull the trigger |
+| 1 | Present day, as a teenager (eyes at 1.5 m): packing in the emptied flat at the table, facing the kitchen. There is an old shoebox. Open it: your old red shoes, faded, a bit dirty, still tied in bows. Daddy isn't here yet | Open the box (**E** / trigger) |
 | 1b | Pick up the box: everything goes white | Pick up the box (**E** / trigger) |
 | 2 | The screen goes white: "2013, I was little". Memory (child height): the fight starts, watched from the hallway holding the yellow plush. Then two cards: **Keep watching** or **Hide in my room** | Pick a card (10 s countdown under the default card, then **Keep watching** happens) |
 | 2b | *Keep watching:* the fight gets louder, they mention you | Watch |
 | 3 | *Keep watching:* Daddy shoves Mommy, she stomps out. Daddy stops where he is, face in his hands. "Mummy... where you going?" She ignores you and slams the side door. Then the empathy bell | Watch, then tap the bell |
 | 3a | *Hide:* you walk slowly to your room, to the corner by the wardrobe. The door stays open | Carried along |
 | 3b | *Hide:* you sit on the floor in the dark corner, facing the open door, hugging the plush. "I'm so scared..." The shouting comes in through the open door, muffled. Then it goes quiet. Then the empathy bell | Listen, then tap the bell |
-| 3c | *Keep watching:* Daddy stays in his spot, face in his hands, crying. "Daddy...?" He looks up and wipes his face | Watch |
-| 3d | *Hide:* it goes quiet. "Is it finish...?" You come out of your room, back to where you were watching from | Carried along |
-| 3e | *Hide:* look anywhere. Mummy stomps off: "Mummy... where you going?" She ignores you and slams the side door. Daddy stands in his spot, face in his hands. "Daddy...?" He looks up and wipes his face. Then the empathy bell | Watch, then tap the bell |
+| 3c | *Keep watching:* the view turns to Daddy, in his spot, face in his hands, crying. "Daddy...?" He looks up and wipes his face | Watch |
+| 3d | *Hide:* it goes quiet. "Is it finish...?" You come out of your room, back to where you were watching from, facing Mummy and Daddy | Carried along |
+| 3e | *Hide:* look anywhere. Mummy stomps off: "Mummy... where you going?" She ignores you and slams the side door | Watch |
+| 3f | *Hide:* the view turns to Daddy, in his spot, face in his hands. "Daddy...?" He looks up and wipes his face. Then the empathy bell | Watch, then tap the bell |
 | 4 | The plush drops. Daddy walks over. "Go where...?" "Don't ask so much. Come." He takes your hand and pulls you to the main door (you walk at his left side) | Pulled along, rumble |
 | 5 | Shoes at the main door. Daddy: "Quickly, wear your shoes." Then two cards: **Ask Daddy for help** or **Try it myself** | Use your shoes, then pick a card |
 | 5a | *Ask:* "Daddy... help me tie?" (the view goes up to Daddy's face) "No time! Do it yourself, quickly!" Then back down to the shoes / *Myself:* "I can do it... I big already." | Listen |
@@ -95,12 +98,12 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 | 6 | Dragged down the corridor, a shoe slips off: "Daddy! I haven't wear!" "Daddy... why are you and Mummy fighting?" | Pulled along |
 | 7 | At the lift you stand side by side, Daddy on your right. In the lift he presses the button, then turns to you, right in front of you (the view goes to his face), and vents about Mommy. Then two cards: **Stay quiet** or **Say sorry** | Pick a card (10 s countdown, then you stay quiet) |
 | 7a | *Sorry:* "Okay... sorry..." / *Quiet:* "I don't want to make Daddy angry." Daddy says nothing either way. Then the empathy bell | Listen, then tap the bell |
-| 8 | Everything goes white, then you're back in the emptied flat as a teenager, holding the box with your old shoes, looking down at them | Nothing, just watch |
-| 8a | You turn to Daddy's face, by the main door on your right (older, grey hair, a different shirt): "Eh, faster leh! Movers are here liao.." | Listen |
-| 8b | You put the box down and sigh. Straight to black | Nothing, just watch |
-| 8c | On black, one card looking back at what you chose (each beat's **Choice Echoes**, e.g. "You hid. You still heard everything.") | Read |
+| 8 | Everything goes white, then you're back in the emptied flat as a teenager, already facing Daddy at the main door, holding the box with your old shoes and looking down at it | Nothing, just watch |
+| 8a | You look up at Daddy's face (older, grey hair, a different shirt): "Eh, faster leh! Movers are here liao.." | Listen |
+| 8b | You put the box down on a moving box in front of you and sigh. Straight to black. The view only tilts up and down in the ending, it never turns | Nothing, just watch |
+| 8c | The end screen: the whole heart, "Too little to explain. Not too little to feel.", and under it one line for each thing you chose (this beat's **Choice Echoes**, e.g. "You hid. You still heard everything.") | Read |
 | 9 | End cards | Read |
-| 10 | For parents: one thing to do after a fight, then **support contact (placeholder: replace "[SUPPORT CONTACT - to be confirmed by MSF]" in this beat's Cards)** | Read |
+| 10 | The For parents screen: "After a fight", three tips, then the **support contact (placeholder: replace "[MSF support contact goes here]" in Story Screens > Support Contact)** | Read |
 
 **Branches:** a beat with **Only If Choice** (e.g. `fight=hide`) only plays if that was picked. A beat with a **Choice Key** and **Choices** shows the handwritten cards at its end; each choice has a label, a value and how much it hurts the heart. Jumping straight to a branch beat to test follows the first choice.
 
@@ -165,7 +168,8 @@ All of the project's own work is inside `Assets/ChildPOV`. You can copy that fol
 
 **Event Mode** (on the Story object) runs the experience one visitor after another, with nobody at the keyboard:
 
-- It starts on a **title** and a short **content note**. Each waits for a trigger pull (beat **00**, **Cards Wait For Use**). The title text is a working title: change it in beat 00's **Cards**.
+- It starts on the **start screen** (beat **00**) and **Before you begin** (beat **00b**). Each waits for the visitor to point at its button (**Begin**, **I'm ready**) and pull the trigger. On a computer, aim the centre dot at the button and click or press E.
+- **The screens:** a beat's **Screen** setting shows one of four full screens instead of cards: Start, Warning, End Message (8c) and For Parents (10). Every word on them is in the Inspector on **Story > Story Screens** (added when you press Play; add it to the Story object yourself to edit the words before that). The logo is `Resources/UI/logo.png`, the start picture `screen_start_bg.png`, the icons `icon_sound/heart/stop.png`: replace a file with one of the same name to change it.
 - **Stop at any time:** hold both grip buttons for 2 seconds (or press Esc). The screen goes dark with "Stopped. Take a moment...", then goes back to the title after 8 seconds.
 - **Back to the title by itself:** 12 seconds after the last card; 20 seconds after the headset is taken off; or after 90 seconds of the headset not moving at all (for example, a visitor walked away while the empathy bell was waiting).
 - Untick **Auto Restart** while you're building, if the restarts get in the way.
