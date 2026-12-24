@@ -43,7 +43,9 @@ namespace ChildPOV
         public bool isDefault = false;
     }
 
-    public enum CueAction { SnapTo, WalkTo, FacePlayer, AnimTrigger, Show, Hide, Shove }
+    /// <summary>StartAt: puts the actor on the waypoint only if they aren't already there (jumping in to test, or more than half a metre away).
+    /// Use it to start a beat where the last one left off, so nobody snaps back or turns around twice.</summary>
+    public enum CueAction { SnapTo, WalkTo, FacePlayer, AnimTrigger, Show, Hide, Shove, StartAt }
 
     [Serializable]
     public class ActorCue
@@ -130,12 +132,6 @@ namespace ChildPOV
         [Tooltip("Set the heart to this at the start of the beat (0 = whole). -1 = keep it as it is.")]
         public float heartAtStart = -1f;
 
-        [Tooltip("The child can cover their ears, hug the plush and reach out to Mummy or Daddy during this beat.")]
-        public bool comfortActions = false;
-        [Tooltip("The child is crying: sobbing, teary edges, wiping their eyes.")]
-        public bool crying = false;
-        [Tooltip("Shown at the top of the view for a few seconds when the beat starts (e.g. how to cover your ears).")]
-        public string comfortHint;
         [Tooltip("Cards wait for the player to pull the trigger (or press E / Space) instead of moving on by themselves (the title).")]
         public bool cardsWaitForUse = false;
 

@@ -1,12 +1,15 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 namespace ChildPOV
 {
     /// <summary>
-    /// The empathy guide. After some moments a small golden bell appears near the middle of the view,
-    /// swinging and glowing. The story waits until the player taps it (point and pull the trigger, or look and press E).
+    /// The empathy guide. When a beat ends, a small golden bell appears in the top right corner of the view
+    /// (opposite the heart) and stays there as the player looks around, swinging and glowing.
+    /// The story waits until the player taps it: in a headset, point at it and pull the trigger;
+    /// on a computer, click anywhere or press E / Space / Enter while it shows.
     /// If they haven't after a few seconds, a prompt tells them to. Tapping opens a card with a few words for parents;
     /// "Continue" closes it and the story carries on. The words are each beat's Empathy Guide.
     /// The Story Manager adds this by itself.
@@ -19,8 +22,11 @@ namespace ChildPOV
         public string tapPrompt = "Tap the bell to read the empathy guide";
         [Tooltip("Seconds the card shows before Continue appears.")]
         public float readSeconds = 3f;
-        [Tooltip("How far in front of the eyes the bell floats (m).")]
-        public float bellDistance = 0.7f;
+        [Tooltip("Headset: where the bell sits, relative to the eyes (m). Right, up, forward: the top right of the view, in from the edge so it stays sharp and easy to point at.")]
+        public Vector3 headsetOffset = new Vector3(0.3f, 0.14f, 0.7f);
+        [Tooltip("Computer: where the centre of the bell sits on the screen (0..1 from the bottom left).")]
+        public Vector2 screenCorner = new Vector2(0.88f, 0.76f);
+        public string desktopPrompt = "Click or press E to read the empathy guide";
         [Tooltip("Bell size (m).")]
         public float bellSize = 0.1f;
         [Tooltip("Card width (m).")]
@@ -28,6 +34,7 @@ namespace ChildPOV
         public Color gold = new Color(1f, 0.8f, 0.3f);
 
         AudioSource _audio;
+        InputAction _tap;
         float _cardHalfHeight = 0.17f;
         AudioClip _ding;
 
@@ -36,6 +43,27 @@ namespace ChildPOV
             _audio = gameObject.AddComponent<AudioSource>();
             _audio.playOnAwake = false; _audio.spatialBlend = 0f; _audio.bypassReverbZones = true;
             _ding = MakeDing();
+            // on a computer the centre dot can't reach the corner, so any click or E / Space / Enter taps the bell
+            _tap = new InputAction("Tap Bell", InputActionType.Button);
+            _tap.AddBinding("<Mouse>/leftButton"); _tap.AddBinding("<Keyboard>/e"); _tap.AddBinding("<Keyboard>/space"); _tap.AddBinding("<Keyboard>/enter");
+        }
+
+        void OnDisable() => _tap?.Disable();
+
+        static bool Headset => UnityEngine.XR.XRSettings.isDeviceActive;
+
+        /// <summary>Top right corner: a fixed spot in a headset; on a monitor, the same corner of the screen whatever its shape.</summary>
+        void PlaceInCorner(Transform bell, Transform head)
+        {
+            Vector3 p = headsetOffset;
+            var cam = head.GetComponent<Camera>();
+            if (!Headset && cam)
+            {
+                float z = headsetOffset.z, ty = Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad), tx = ty * cam.aspect;
+                p = new Vector3((screenCorner.x * 2f - 1f) * tx * z, (screenCorner.y * 2f - 1f) * ty * z, z);
+            }
+            bell.localPosition = p;
+            bell.localRotation = Quaternion.LookRotation(p.normalized, Vector3.up);
         }
 
         public IEnumerator Run(PlayerRig rig, PlayerInteractor interactor, string text, System.Func<bool> cancelled = null)
@@ -45,7 +73,9 @@ namespace ChildPOV
 
             // ---- the bell ----
             var bell = MakeBell(out var swing, out var glow, out var ripple, out var disc);
-            PlaceInView(bell.transform, head, bellDistance, 0.16f, -0.03f);
+            bell.transform.SetParent(head, false);
+            PlaceInCorner(bell.transform, head);
+            _tap.Enable();
             _audio.PlayOneShot(_ding, 0.6f);
             float t = 0f, nextDing = 4f;
             bool prompted = false;
@@ -54,10 +84,8 @@ namespace ChildPOV
             while (!bell.WasUsed && !(cancelled != null && cancelled()))
             {
                 t += Time.deltaTime;
-                // keep it in view: if the player looks well away, it floats back in front of them
-                Vector3 to = bell.transform.position - head.position;
-                if (Vector3.Angle(head.forward, to) > 38f || to.magnitude > 1.6f) PlaceInView(bell.transform, head, bellDistance, 0.16f, -0.03f, smooth: true);
-                bell.transform.rotation = Quaternion.LookRotation(bell.transform.position - head.position, Vector3.up);
+                PlaceInCorner(bell.transform, head);   // fixed to the view (and follows a window resize)
+                if (!Headset && _tap.WasPressedThisFrame()) { bell.Interact(); break; }
                 // the bell rings in little bursts (swing, then rest), faster once the prompt is up
                 float period = prompted ? 1.6f : 2.6f, ph = (t % period) / period;
                 float ring = ph < 0.45f ? Mathf.Sin(ph / 0.45f * Mathf.PI * 4f) * (1f - ph / 0.45f) : 0f;
@@ -73,11 +101,12 @@ namespace ChildPOV
                 if (!prompted && t >= promptAfter)
                 {
                     prompted = true;
-                    if (interactor) interactor.SetHint(tapPrompt);
+                    if (interactor) interactor.SetHint(Headset ? tapPrompt : desktopPrompt);
                 }
                 if (t >= nextDing) { nextDing = t + (prompted ? 3f : 5f); _audio.PlayOneShot(_ding, 0.45f); }
                 yield return null;
             }
+            _tap.Disable();
             if (interactor) interactor.SetHint(null);
             Destroy(bell.gameObject);
 
@@ -102,14 +131,6 @@ namespace ChildPOV
             Destroy(next.gameObject);
             for (float s = 0; s < 0.3f; s += Time.deltaTime) { group.alpha = 1f - s / 0.3f; yield return null; }
             Destroy(card);
-        }
-
-        static void PlaceInView(Transform t, Transform head, float dist, float right, float up, bool smooth = false)
-        {
-            Vector3 fwd = head.forward; fwd.y = Mathf.Clamp(fwd.y, -0.5f, 0.3f); fwd.Normalize();
-            Vector3 r = Vector3.Cross(Vector3.up, fwd).normalized;
-            Vector3 p = head.position + fwd * dist + r * right + Vector3.up * up;
-            t.position = smooth ? Vector3.Lerp(t.position, p, Time.deltaTime * 4f) : p;
         }
 
         // A round dark button with a thin gold ring and a white bell, a soft glow behind it and a ripple going out.

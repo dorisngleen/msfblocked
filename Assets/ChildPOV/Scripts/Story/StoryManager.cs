@@ -50,15 +50,10 @@ namespace ChildPOV
         readonly Dictionary<string, string> _choices = new Dictionary<string, string>();
         ChoiceCards _choiceCards;
         EmpathyBell _bell;
-        ComfortActions _comfort;
-        ChildCrying _crying;
-        readonly List<StoryInteractable> _reachOut = new List<StoryInteractable>();
-        bool _earsCovered;
         float _peakUntil;
         InputAction _begin;
 
-        /// <summary>The player covered or uncovered their ears (from Comfort Actions).</summary>
-        public void SetEarsCovered(bool on) { _earsCovered = on; }
+
 
         /// <summary>What the player chose for a choice key (e.g. "fight"), or null.</summary>
         public string Choice(string key) => key != null && _choices.TryGetValue(key, out var v) ? v : null;
@@ -100,14 +95,6 @@ namespace ChildPOV
             }
             if (player) { _movement = player.GetComponent<PlayerMovement>(); _interactor = player.GetComponent<PlayerInteractor>(); _hands = player.GetComponent<ChildHands>(); }
             _interactables = FindObjectsByType<StoryInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-            if (player)
-            {
-                _comfort = UIKit.GetOrAdd<ComfortActions>(player.gameObject);
-                _comfort.Setup(player, this);
-                _crying = UIKit.GetOrAdd<ChildCrying>(player.gameObject);
-                _crying.Setup(player, view);
-            }
-            foreach (var a in actors) if (a) _reachOut.Add(MakeReachOut(a));
             _begin = new InputAction("Begin", InputActionType.Button);
             _begin.AddBinding("<Keyboard>/space"); _begin.AddBinding("<Keyboard>/e"); _begin.AddBinding("<Keyboard>/enter"); _begin.AddBinding("<Mouse>/leftButton");
             _begin.AddBinding("<XRController>{RightHand}/{TriggerButton}"); _begin.AddBinding("<XRController>{LeftHand}/{TriggerButton}");
@@ -121,52 +108,6 @@ namespace ChildPOV
 
         void OnEnable() { _nextLine?.Enable(); _begin?.Enable(); }
         void OnDisable() { _nextLine?.Disable(); _begin?.Disable(); }
-
-        // Reaching out to Mummy or Daddy: point at them and pull the trigger. Nobody notices.
-        StoryInteractable MakeReachOut(StoryActor a)
-        {
-            var go = new GameObject("Reach Out (comfort)");
-            go.SetActive(false);
-            go.transform.SetParent(a.transform, false);
-            var col = go.AddComponent<BoxCollider>(); col.isTrigger = true; col.size = new Vector3(0.55f, 1.6f, 0.55f); col.center = new Vector3(0, 0.85f, 0);
-            var it = go.AddComponent<StoryInteractable>();
-            string name = a.who == Speaker.Mommy ? "Mummy" : "Daddy";
-            it.prompt = "Reach out to " + name; it.showMarker = false; it.reusable = true; it.onlyWhenStoryAsks = false; it.maxDistance = 3f;
-            it.Available = false;
-            it.onInteract.AddListener(() => StartCoroutine(ReachOut(it, a, name)));
-            go.SetActive(true);
-            return it;
-        }
-
-        IEnumerator ReachOut(StoryInteractable it, StoryActor a, string name)
-        {
-            it.Available = false;
-            if (_hands) _hands.ReachTowards(a.transform, 1.4f);
-            if (subtitles) subtitles.ShowAside(name + "...?", 2.2f);
-            Haptics.Pulse(HandSide.Right, 0.15f, 0.15f);
-            yield return new WaitForSeconds(1.6f);
-            if (heart) heart.Hurt(0.03f);   // they didn't hear
-            yield return new WaitForSeconds(2.4f);
-            var b = Current;
-            it.Available = b != null && b.comfortActions && _comfortOpen;
-        }
-        bool _comfortOpen;
-
-        void SetComfort(bool on, StoryBeat beat)
-        {
-            _comfortOpen = on;
-            if (_comfort) _comfort.NewBeat(on);
-            foreach (var it in _reachOut) if (it) it.Available = on && it.transform.parent.gameObject.activeInHierarchy;
-        }
-
-        IEnumerator HintFor(string text, float seconds)
-        {
-            if (_interactor == null || string.IsNullOrEmpty(text)) yield break;
-            yield return new WaitForSeconds(1.2f);
-            if (string.IsNullOrEmpty(_interactor.Hint)) _interactor.SetHint(text);
-            yield return new WaitForSeconds(seconds);
-            if (_interactor.Hint == text) _interactor.SetHint(null);
-        }
 
         /// <summary>Cut the current subtitle short and go to the next line.</summary>
         public void NextLine() => _skipLine = true;
@@ -187,8 +128,6 @@ namespace ChildPOV
             ChoiceCards.ClearAll();
             if (subtitles) subtitles.Hide();
             if (_interactor) _interactor.SetHint(null);
-            SetComfort(false, null);
-            if (_crying) _crying.SetCrying(false);
             StopPull();
             AudioListener.volume = 1f;
             _run = StartCoroutine(RunFrom(Mathf.Clamp(fromBeat, 0, Mathf.Max(0, Beats.Count - 1))));
@@ -203,8 +142,6 @@ namespace ChildPOV
             ChoiceCards.ClearAll();
             if (subtitles) subtitles.Hide();
             if (_interactor) _interactor.SetHint(null);
-            SetComfort(false, null);
-            if (_crying) _crying.SetCrying(false);
             StopPull();
             if (heart) heart.Show(false);
             if (fader) { StartCoroutine(fader.FadeOut(0.5f)); if (!string.IsNullOrEmpty(message)) fader.ShowCard(message); }
@@ -332,9 +269,6 @@ namespace ChildPOV
             bool offerNow = beat.playerActionBeforeDialogue || beat.lines.Count == 0;
             foreach (var it in _interactables) if (it) it.Available = !it.onlyWhenStoryAsks || (it == beat.interactTarget && offerNow);
             if (_interactor) _interactor.SetHint(null);
-            SetComfort(beat.comfortActions, beat);
-            if (_crying) _crying.SetCrying(beat.crying);
-            if (!string.IsNullOrEmpty(beat.comfortHint)) StartBeatRoutine(HintFor(beat.comfortHint, 7f));
             beat.onBeatStart.Invoke();
             _lookBeat = beat;
             if (beat.desktopLookAt) StartBeatRoutine(LookAtWhileBeat(beat, beat.desktopLookAt));
@@ -392,7 +326,6 @@ namespace ChildPOV
 
             while (running.Count > 0 && !_skip) yield return null;
             while (ShoeFumble.AnyFumbling && !_skip) yield return null;   // the child is still fighting with the laces
-            SetComfort(false, beat);
 
             // Before a choice or a bell, everything that moves the player or turns their view stops,
             // so they can look at and point at the cards freely.
@@ -463,6 +396,10 @@ namespace ChildPOV
             switch (cue.action)
             {
                 case CueAction.SnapTo: a.gameObject.SetActive(true); a.SnapTo(cue.target); break;
+                case CueAction.StartAt:
+                    if (cue.target && (!a.gameObject.activeSelf || Vector3.Distance(Flat(a.transform.position), Flat(cue.target.position)) > 0.5f)) a.SnapTo(cue.target);
+                    a.gameObject.SetActive(true);
+                    break;
                 case CueAction.WalkTo:
                     a.gameObject.SetActive(true);
                     a.Trigger(cue.animTrigger);
@@ -636,7 +573,7 @@ namespace ChildPOV
         void LateUpdate()
         {
             bool peak = Time.time < _peakUntil;
-            float want = _beatMuffled ? 650f : _earsCovered ? 900f : peak ? 1400f : 22000f;
+            float want = _beatMuffled ? 650f : peak ? 1400f : 22000f;
             if (Mathf.Abs(want - _muffleNow) > 1f) ApplyMuffle();
         }
         float _muffleNow = 22000f;
@@ -644,7 +581,7 @@ namespace ChildPOV
         void ApplyMuffle()
         {
             bool peak = Time.time < _peakUntil;
-            _muffleNow = _beatMuffled ? 650f : _earsCovered ? 900f : peak ? 1400f : 22000f;
+            _muffleNow = _beatMuffled ? 650f : peak ? 1400f : 22000f;
             bool on = _muffleNow < 20000f;
             foreach (var a in actors)
             {
@@ -656,13 +593,15 @@ namespace ChildPOV
             }
         }
 
+        static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0f, v.z);
+
         void SnapActorsToFirstPositions(StoryBeat beat)
         {
             // When jumping straight to a beat, put each actor where this beat expects them to start.
             bool leading = true;
             foreach (var cue in beat.actorCues)
             {
-                if (cue.actor && cue.target && cue.action == CueAction.SnapTo) cue.actor.SnapTo(cue.target);
+                if (cue.actor && cue.target && (cue.action == CueAction.SnapTo || cue.action == CueAction.StartAt)) cue.actor.SnapTo(cue.target);
                 // Show / Hide right at the start of the beat happen while it's still black too.
                 if (cue.delay > 0f || cue.action == CueAction.WalkTo || cue.action == CueAction.Shove || cue.action == CueAction.FacePlayer) leading = false;
                 if (leading && cue.actor && cue.action == CueAction.Show) cue.actor.gameObject.SetActive(true);
@@ -675,7 +614,7 @@ namespace ChildPOV
             foreach (var cue in beat.actorCues)
             {
                 if (cue.actor == null) continue;
-                if ((cue.action == CueAction.WalkTo || cue.action == CueAction.SnapTo || cue.action == CueAction.Shove) && cue.target) { cue.actor.gameObject.SetActive(true); cue.actor.SnapTo(cue.target); }
+                if ((cue.action == CueAction.WalkTo || cue.action == CueAction.SnapTo || cue.action == CueAction.StartAt || cue.action == CueAction.Shove) && cue.target) { cue.actor.gameObject.SetActive(true); cue.actor.SnapTo(cue.target); }
                 if (cue.action == CueAction.Hide) cue.actor.gameObject.SetActive(false);
                 if (cue.action == CueAction.Show) cue.actor.gameObject.SetActive(true);
             }
