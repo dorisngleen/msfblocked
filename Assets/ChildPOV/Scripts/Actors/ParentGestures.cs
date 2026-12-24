@@ -18,6 +18,8 @@ namespace ChildPOV
         public Animator animator;
         [Tooltip("While set, the left arm reaches for this (Daddy holding the child's hand while pulling them along).")]
         public Transform holdTarget;
+        [Tooltip("While holding, hide this character's own left hand (the child's hands show a bigger hand closed round theirs instead).")]
+        public bool hideHoldingHand;
         [Tooltip("How wide the mouth opens when talking. 0 = doesn't move, 1 = twice as tall.")]
         [Range(0f, 2f)] public float mouthOpen = 0.55f;
         [Tooltip("How big the arm movements are while speaking angrily.")]
@@ -46,8 +48,28 @@ namespace ChildPOV
                 }
         }
 
+        Transform _hiddenHand; Vector3 _handScale;
+        void UpdateHiddenHand(bool hide)
+        {
+            if (hide)
+            {
+                if (_hiddenHand == null && animator && animator.isHuman)
+                {
+                    _hiddenHand = animator.GetBoneTransform(HumanBodyBones.LeftHand);
+                    if (_hiddenHand) _handScale = _hiddenHand.localScale;
+                }
+                if (_hiddenHand) _hiddenHand.localScale = _handScale * 0.001f;   // collapses the hand mesh into the wrist
+            }
+            else if (_hiddenHand)
+            {
+                _hiddenHand.localScale = _handScale;
+                _hiddenHand = null;
+            }
+        }
+
         void OnDisable()
         {
+            UpdateHiddenHand(false);
             _angry = false; _gesture = null; _talkUntil = 0; _stompUntil = 0;
             _angryWeight = _talkWeight = _stompWeight = 0;
             if (animator) animator.speed = 1f;
@@ -158,6 +180,7 @@ namespace ChildPOV
             }
 
             // ---- holding the child's hand ----
+            UpdateHiddenHand(hideHoldingHand && holdTarget && _holdWeight > 0.3f);
             if (_holdWeight > 0f && holdTarget)
             {
                 var shoulder = animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);
