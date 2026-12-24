@@ -37,6 +37,21 @@ namespace ChildPOV
             }
         }
 
+        /// <summary>The middle of the holding hand's palm (between the wrist and the finger roots), where the child's hand goes.</summary>
+        public Vector3 HoldingPalmPosition
+        {
+            get
+            {
+                var h = HoldingHand;
+                if (h == null) return HoldingHandPosition;
+                var finger = animator.GetBoneTransform(HumanBodyBones.LeftMiddleProximal);
+                if (finger) return Vector3.Lerp(h.position, finger.position, 0.6f);
+                var elbow = animator.GetBoneTransform(HumanBodyBones.LeftLowerArm);
+                Vector3 along = elbow ? (h.position - elbow.position).normalized : -transform.up;
+                return h.position + along * 0.06f;
+            }
+        }
+
         static readonly int SpeedHash = Animator.StringToHash("Speed");
         bool _hasSpeed;
 

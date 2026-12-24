@@ -55,9 +55,9 @@ During the fight, Mommy storming out, being pulled along and the last scene the 
 
 **Arriving in a beat:** while the screen is black, everyone is put in place and doors snap open or shut, so nobody is seen sliding into position. A beat's **Face On Arrive** turns the player to face something (beat 1 faces Daddy at the door). The **Interact Hint** and the **!** only appear after that beat's dialogue, unless **Player Action Before Dialogue** is ticked.
 
-**Shoes and laces:** the child's shoes have laces. **Child Shoes (main door)** has a **Shoe Fumble** component: **Seconds** is how long the fumbling lasts. The tangle pieces are under **Tangled Laces**.
+**Shoes and laces:** the child's shoes are rounded, with soles, toe caps, eyelets and laces. In 5b both arms reach down to the shoes and the laces of the two shoes end up knotted together (the pieces are under **Tangled Laces (both shoes knotted together)**). **Child Shoes (main door)** has a **Shoe Fumble** component: **Seconds** is how long the fumbling lasts. The tangle pieces are under **Tangled Laces**.
 
-**Moving day:** the present day is an emptied flat. The moving boxes, rolled carpets, the packing box and the old shoes box are under **Moving Day (present day only)**, and all the furniture (plus the pink shoes by the door) is under **Furniture (memory only)**. Beats 1 and 8 show the boxes and hide the furniture; beat 2 swaps back.
+**Moving day:** the present day is an emptied flat. The moving boxes, rolled carpets, the packing box and the old shoes box are under **Moving Day (present day only)**, and all the furniture (plus the pink shoes by the door) is under **Furniture (memory only)**. Beats 1 and 8 show the boxes and hide the furniture; beat 2 swaps back. The dining table is in both (**Dining Table (present day too)**), with the old shoes on it.
 
 **On screen:** the interaction prompt ("Pull the trigger to pick up the old shoes", worded for the headset; E still works on a keyboard) is top middle, subtitles are bottom middle. Both follow your view in VR and on a monitor, and always draw on top of the scene so walls and people never hide them (shader `ChildPOV/UI Always On Top`, material `Resources/UIOnTop`).
 
