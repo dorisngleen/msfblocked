@@ -16,8 +16,11 @@ namespace ChildPOV
         public Vector3 offset = new Vector3(-0.3f, 0.19f, 0.6f);
         [Tooltip("On a monitor: where the heart sits on screen (0-1 from the bottom left corner).")]
         public Vector2 screenCorner = new Vector2(0.08f, 0.86f);
-        [Tooltip("The feeling written next to the heart, for each stage (calm, 1, 2, 3 cracks, broken).")]
-        public string[] feelingWords = { "okay", "worried", "scared", "so scared", "heartbroken" };
+        [Tooltip("The small line above the feeling, for each stage (calm, 1, 2, 3 cracks, broken). Leave one empty to show the feeling on its own.")]
+        public string[] feelingLeads = { "I feel...", "I feel...", "I feel...", "I feel...", "" };
+        [Tooltip("The feeling written big next to the heart, for each stage (calm, 1, 2, 3 cracks, broken).")]
+        public string[] feelingWords = { "safe", "worried", "scared", "very scared", "My heart hurts" };
+        public string mendedLead = "I feel...";
         public string mendedWord = "a bit better";
         [Tooltip("Width of the heart (m).")]
         public float size = 0.075f;
@@ -33,7 +36,7 @@ namespace ChildPOV
         public float Hurt01 { get; private set; }
         public bool Mended { get; private set; }
 
-        RawImage _img;
+        RawImage _img; Text _lead;
         Text _word;
         Transform _canvas; Camera _cam;
 
@@ -47,7 +50,7 @@ namespace ChildPOV
                 p = new Vector3((screenCorner.x * 2f - 1f) * tx * z, (screenCorner.y * 2f - 1f) * ty * z, z);
             }
             _canvas.localPosition = p;
-            _canvas.localRotation = Quaternion.LookRotation(p.normalized, Vector3.up);
+            _canvas.localRotation = Quaternion.identity;   // flat to the view and upright, even in the corner
         }
         RectTransform _rt;
         CanvasGroup _group;
@@ -61,16 +64,23 @@ namespace ChildPOV
 
         void Awake()
         {
-            var canvas = UIKit.MakeCanvas("Heart Canvas", transform, offset, new Vector2(520, 200), size / 200f, 110);
-            canvas.transform.localRotation = Quaternion.LookRotation(offset.normalized, Vector3.up);
+            var canvas = UIKit.MakeCanvas("Heart Canvas", transform, offset, new Vector2(1000, 200), size / 200f, 110);
+            canvas.transform.localRotation = Quaternion.identity;
             _canvas = canvas.transform; _cam = GetComponent<Camera>();
             _group = canvas.gameObject.AddComponent<CanvasGroup>();
             for (int i = 0; i < 5; i++) _tex[i] = UIKit.Picture("heart_" + i);
             _mendedTex = UIKit.Picture("heart_mended");
             _img = UIKit.Picture("Heart", canvas.transform, _tex[0], new Vector2(200, 200), Vector2.zero);
             // the feeling, handwritten next to the heart (the heart sits at the canvas's centre; the word hangs off to its right)
-            _word = UIKit.Label("Feeling", canvas.transform, UIKit.Hand, 64, new Color(1f, 0.96f, 0.9f), TextAnchor.MiddleLeft, new Vector2(320, 100), new Vector2(105 + 160, -10));
-            var wo = _word.gameObject.AddComponent<Outline>(); wo.effectColor = new Color(0.15f, 0.08f, 0.1f, 0.85f); wo.effectDistance = new Vector2(2.5f, -2.5f);
+            // "I feel..." small on top, the feeling big under it, so it reads as the player's own feelings
+            _lead = UIKit.Label("I feel", canvas.transform, UIKit.Hand, 52, new Color(1f, 0.96f, 0.9f, 0.85f), TextAnchor.MiddleLeft, new Vector2(400, 66), new Vector2(115 + 200, 42));
+            _word = UIKit.Label("Feeling", canvas.transform, UIKit.Hand, 84, new Color(1f, 0.96f, 0.9f), TextAnchor.MiddleLeft, new Vector2(400, 100), new Vector2(115 + 200, -26));
+            _word.horizontalOverflow = HorizontalWrapMode.Overflow;
+            foreach (var l in new[] { _lead, _word })
+            {
+                var wo = l.gameObject.AddComponent<Outline>(); wo.effectColor = new Color(0.15f, 0.08f, 0.1f, 0.85f); wo.effectDistance = new Vector2(2.5f, -2.5f);
+                UIOnTop.Apply(l);
+            }
             _rt = _img.rectTransform;
             UIOnTop.Apply(_img);
             _audio = gameObject.AddComponent<AudioSource>();
@@ -98,7 +108,7 @@ namespace ChildPOV
         public void Soothe(float amount) { Hurt01 = Mathf.Max(StageFloor(_stage), Hurt01 - amount); }
 
         /// <summary>The ending: the heart is mended with plasters, but the cracks still show.</summary>
-        public void Mend() { Mended = true; _img.texture = _mendedTex; if (_word) _word.text = mendedWord; _pulse = 1f; Hurt01 = Mathf.Min(Hurt01, 0.2f); }
+        public void Mend() { Mended = true; _img.texture = _mendedTex; ShowFeeling(mendedLead, mendedWord); _pulse = 1f; Hurt01 = Mathf.Min(Hurt01, 0.2f); }
 
         int StageFor(float h) => h >= stageAt.w ? 4 : h >= stageAt.z ? 3 : h >= stageAt.y ? 2 : h >= stageAt.x ? 1 : 0;
         float StageFloor(int s) => s <= 0 ? 0f : s == 1 ? stageAt.x : s == 2 ? stageAt.y : s == 3 ? stageAt.z : stageAt.w;
@@ -107,7 +117,17 @@ namespace ChildPOV
         {
             _stage = s;
             if (_img && !Mended) _img.texture = _tex[Mathf.Clamp(s, 0, 4)];
-            if (_word && !Mended && feelingWords != null && feelingWords.Length > 0) _word.text = feelingWords[Mathf.Clamp(s, 0, feelingWords.Length - 1)];
+            if (!Mended && feelingWords != null && feelingWords.Length > 0)
+                ShowFeeling(feelingLeads != null && feelingLeads.Length > 0 ? feelingLeads[Mathf.Clamp(s, 0, feelingLeads.Length - 1)] : "",
+                            feelingWords[Mathf.Clamp(s, 0, feelingWords.Length - 1)]);
+        }
+
+        void ShowFeeling(string lead, string word)
+        {
+            bool hasLead = !string.IsNullOrEmpty(lead);
+            if (_lead) { _lead.text = lead ?? ""; _lead.enabled = hasLead; }
+            // on its own, the feeling sits level with the heart
+            if (_word) { _word.text = word; _word.rectTransform.anchoredPosition = new Vector2(115 + 200, hasLead ? -26 : 0); }
         }
 
         void Crack(int s)

@@ -79,7 +79,7 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 | # | Beat | What the player does |
 |---|------|----------------------|
 | 1 | Present day, as a teenager (eyes at 1.5 m): packing in the emptied flat at the table, facing the kitchen. There is an old shoebox. Open it: your old pink shoes, faded, a bit dirty, still tied in bows. Daddy (older, grey hair, a different shirt) waits at the main door | Open the box (**E** / trigger) |
-| 1b | You turn to Daddy on your right: "Eh, faster leh! Movers are here liao.." | Listen |
+| 1b | You turn to Daddy's face, on your right: "Eh, faster leh! Movers are here liao.." | Listen |
 | 1c | Back to the box | Pick up the old shoes (**E** / trigger) |
 | 2 | The screen goes white: "2013, I was little". Memory (child height): the fight starts, watched from the hallway holding the yellow plush. Then two cards: **Keep watching** or **Hide in my room** | Pick a card (10 s countdown under the default card, then **Keep watching** happens) |
 | 2b | *Keep watching:* the fight gets louder, they mention you | Watch |
@@ -89,19 +89,21 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 | 3c | *Keep watching:* Daddy stays in his spot, face in his hands, crying. "Daddy...?" He looks up and wipes his face | Watch |
 | 3d | *Hide:* it goes quiet. "Is it finish...?" You come out of your room, back to where you were watching from | Carried along |
 | 3e | *Hide:* look anywhere. Mummy stomps off: "Mummy... where you going?" She ignores you and slams the side door. Daddy stands in his spot, face in his hands. "Daddy...?" He looks up and wipes his face. Then the empathy bell | Watch, then tap the bell |
-| 4 | The plush drops. Daddy walks over: "Let's go." He takes your hand and pulls you to the main door (you walk at his left side) | Pulled along, rumble |
+| 4 | The plush drops. Daddy walks over. "Go where...?" "Don't ask so much. Come." He takes your hand and pulls you to the main door (you walk at his left side) | Pulled along, rumble |
 | 5 | Shoes at the main door. Daddy: "Quickly, wear your shoes." Then two cards: **Ask Daddy for help** or **Try it myself** | Use your shoes, then pick a card |
 | 5a | *Ask:* "Daddy... help me tie?" "No time! Do it yourself, quickly!" / *Myself:* "I can do it... I big already." | Listen |
 | 5b | Daddy steps outside. You kneel and fumble at the laces and only tangle them. He shouts at you to hurry. Then the empathy bell | Watch, then tap the bell |
 | 6 | Dragged down the corridor, a shoe slips off: "Daddy! I haven't wear!" "Daddy... why are you and Mummy fighting?" | Pulled along |
 | 7 | In the lift, Daddy vents about Mommy. Then two cards: **Stay quiet** or **Say sorry** | Pick a card (10 s countdown, then you stay quiet) |
-| 7a | *Sorry:* "Sorry, Daddy. I tie faster next time." / *Quiet:* "I don't want to make Daddy angry." Then the empathy bell | Listen, then tap the bell |
-| 8 | Everything goes white, then you're back in the emptied flat as a teenager, holding the old shoes. You sigh and put them down | Nothing, just watch |
+| 7a | *Sorry:* "Okay... sorry..." / *Quiet:* "I don't want to make Daddy angry." Then the empathy bell | Listen, then tap the bell |
+| 8 | Everything goes white, then you're back in the emptied flat as a teenager, holding the old shoes. You sigh and put them down, and it goes straight to black | Nothing, just watch |
 | 8b | On black, one card looking back at what you chose (each beat's **Choice Echoes**, e.g. "You hid. You still heard everything.") | Read |
 | 9 | End cards | Read |
 | 10 | For parents: one thing to do after a fight, then **support contact (placeholder: replace "[SUPPORT CONTACT - to be confirmed by MSF]" in this beat's Cards)** | Read |
 
 **Branches:** a beat with **Only If Choice** (e.g. `fight=hide`) only plays if that was picked. A beat with a **Choice Key** and **Choices** shows the handwritten cards at its end; each choice has a label, a value and how much it hurts the heart. Jumping straight to a branch beat to test follows the first choice.
+
+**Choice cards** always come up where you're looking, also when you're looking down at your shoes or up at Daddy (up to 65 degrees, **Max Pitch** on **Choice Cards**). They stay put while you look around a little, so you can point at each one, and come closer (and smaller, so they look the same) if a wall, the floor or the shoes would be in the way.
 
 **The child's heart:** the heart in the top left corner (camera > **Heart Meter**) cracks as the fight goes on: each line has a **Hurt** amount (0.1 is about one crack), each choice too. It never heals by itself. It beats, faster the more it hurts, with a heartbeat sound and a pulse in the controllers. Beats with **Show Heart** show it; **Heart At Start** resets it (beat 2 sets it to whole).
 
@@ -111,7 +113,7 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 
 **Flashback look:** going into the memory, the sound fades and the screen goes white with a beat's **Flash Card** text (handwritten), then the memory is warm and faded with soft hazy edges and a slight echo (camera > **View Effects**; tune Memory Tint, Memory Edges, Memory Haze). Coming back (beat 8) also goes through white. **Darkness** on a beat darkens the view (the bedroom), **Muffle Voices** makes Mommy and Daddy sound like they're through a wall.
 
-**Empathy guide:** a beat's **Empathy Guide** text makes a golden bell appear in the top right corner of the view when the beat ends (opposite the heart). It stays in that corner as you look around. The story waits until it's tapped: in the headset, point at it and pull the trigger; on a computer, click anywhere or press E, Space or Enter. After 5 seconds a prompt at the top says how. Where it sits: **Empathy Bell** > **Headset Offset** and **Screen Corner**. The card shows the words, and **Continue** appears after 3 seconds. Bell settings are on the **Story** object > **Empathy Bell** (added when you press Play).
+**Empathy guide:** a beat's **Empathy Guide** text makes a golden bell appear up and to the right of where you're looking when the beat ends. It then stays still in the room so you can aim at it; if you turn away until it's out of sight, it glides back into view. Point at it and pull the trigger (on a computer, aim the centre dot at it and click or press E). While you point at it, its ring turns white and it says "Pull the trigger". After 5 seconds a prompt at the top says to tap it. Where it appears: **Empathy Bell** > **Appear Offset**. The card shows the words, and **Continue** appears after 3 seconds. Bell settings are on the **Story** object > **Empathy Bell** (added when you press Play).
 
 **Daddy crying:** the cues **Cry** (standing where he is, face in his hands, shoulders shaking), **Despair** (crouch, head in his hands), **Kneel** (down at the child's height, gentle), **Stand** and **WipeFace** are animator triggers that the code poses by itself, like Angry and Shout.
 
@@ -167,5 +169,5 @@ All of the project's own work is inside `Assets/ChildPOV`. You can copy that fol
 - **Back to the title by itself:** 12 seconds after the last card; 20 seconds after the headset is taken off; or after 90 seconds of the headset not moving at all (for example, a visitor walked away while the empathy bell was waiting).
 - Untick **Auto Restart** while you're building, if the restarts get in the way.
 
-**The heart** sits in the top left corner, so it doesn't look like a button: a flat red heart with a little face and a handwritten feeling word next to it (okay, worried, scared, so scared, heartbroken). Words are on **Heart Meter** > **Feeling Words**. Pictures: `Resources/UI/heart_0..4` and `heart_mended`.
+**The heart** sits in the top left corner, flat to the view, so it doesn't look like a button: a red heart with a little face, and next to it "I feel..." with the feeling written big under it (safe, worried, scared, very scared). When it breaks it just says "My heart hurts". The words are on **Heart Meter** > **Feeling Leads** and **Feeling Words** (leave a lead empty to show the word on its own). Pictures: `Resources/UI/heart_0..4` and `heart_mended`.
 

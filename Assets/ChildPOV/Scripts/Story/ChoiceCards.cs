@@ -67,10 +67,10 @@ namespace ChildPOV
             int def = 0;
             for (int i = 0; i < options.Count; i++) if (options[i].isDefault) { def = i; break; }
 
-            // everything hangs off one group that follows the view
+            // everything hangs off one group that follows the view, up or down too
             var group = new GameObject("Choice"); Track(group);
-            Vector3 fwd = Flat(head.forward);
-            group.transform.SetPositionAndRotation(head.position + fwd * distance - Vector3.up * below, Quaternion.LookRotation(fwd, Vector3.up));
+            _dir = Gaze(head); _dist = distance;
+            group.transform.SetPositionAndRotation(head.position + _dir * distance, Quaternion.LookRotation(_dir, Vector3.up));
             var tex = UIKit.Picture("card_paper");
             var cards = new List<StoryInteractable>();
             float spacing = cardWidth + 0.06f;
@@ -154,19 +154,43 @@ namespace ChildPOV
             picked?.Invoke(chosen);
         }
 
-        static Vector3 Flat(Vector3 v) { v.y = 0; return v.sqrMagnitude < 1e-4f ? Vector3.forward : v.normalized; }
+        [Tooltip("How far up or down the cards may go to stay in view (degrees). Looking further down or up still shows them, near the edge of the view.")]
+        public float maxPitch = 65f;
 
-        /// <summary>Stay put while the player looks around a little; float back in front if they look further away. Height follows the eyes.</summary>
+        Vector3 _dir; float _dist;
+
+        /// <summary>Where the player is looking, with the cards a little below the middle of the view, kept within maxPitch.</summary>
+        Vector3 Gaze(Transform head)
+        {
+            Vector3 f = head.forward;
+            float yaw = Mathf.Atan2(f.x, f.z) * Mathf.Rad2Deg;
+            float pitch = Mathf.Asin(Mathf.Clamp(f.y, -1f, 1f)) * Mathf.Rad2Deg - Mathf.Atan2(below, distance) * Mathf.Rad2Deg;
+            if (new Vector2(f.x, f.z).sqrMagnitude < 1e-4f) yaw = head.eulerAngles.y;   // straight up or down: use the head's turn
+            pitch = Mathf.Clamp(pitch, -maxPitch, maxPitch);
+            return Quaternion.Euler(-pitch, yaw, 0f) * Vector3.forward;
+        }
+
+        /// <summary>Stay put while the player looks around a little; float back into view (left, right, up or down) if they look further away.
+        /// The cards come closer, and shrink to match, if a wall, the floor or the shoes would be in the way, so they can always be pointed at.</summary>
         void Follow(Transform group, Transform head)
         {
-            Vector3 to = Flat(group.position - head.position);
-            Vector3 look = Flat(head.forward);
-            float off = Vector3.Angle(to, look);
-            Vector3 dir = to;
-            if (off > followAngle) dir = Vector3.Slerp(to, look, Mathf.Clamp01(Time.deltaTime * 3f * (off - followAngle) / 10f));
-            Vector3 want = head.position + dir * distance - Vector3.up * below;
-            group.position = Vector3.Lerp(group.position, new Vector3(want.x, Mathf.Lerp(group.position.y, want.y, Time.deltaTime * 3f), want.z), 0.5f);
-            group.rotation = Quaternion.LookRotation(dir, Vector3.up);
+            Vector3 look = Gaze(head);
+            float off = Vector3.Angle(_dir, look);
+            if (off > followAngle) _dir = Vector3.Slerp(_dir, look, Mathf.Clamp01(Time.deltaTime * 3f * (off - followAngle) / 10f)).normalized;
+            Quaternion rot = Quaternion.LookRotation(_dir, Vector3.up);   // facing the eyes, no roll: upright and readable
+            // check the middle and both ends of the row, at full distance
+            float half = cardWidth + 0.03f, d = distance;
+            foreach (float x in new[] { 0f, -half, half })
+            {
+                Vector3 p = head.position + rot * new Vector3(x, 0f, distance);
+                Vector3 to = p - head.position; float len = to.magnitude;
+                if (Physics.Raycast(head.position, to / len, out var hit, len + 0.1f, ~0, QueryTriggerInteraction.Ignore))
+                    d = Mathf.Min(d, Mathf.Max(0.3f, (hit.distance - 0.08f) * distance / len));
+            }
+            _dist = Mathf.Lerp(_dist, d, d < _dist ? 1f : Time.deltaTime * 3f);   // come in at once, go back out gently
+            group.position = head.position + _dir * _dist;
+            group.rotation = rot;
+            group.localScale = Vector3.one * (_dist / distance);   // same size in view at any distance
         }
     }
 }
