@@ -25,6 +25,13 @@ namespace ChildPOV
         public Color gold = new Color(1f, 0.796f, 0.278f);
         public Color cream = new Color(0.965f, 0.937f, 0.894f);
 
+        [Header("Voiceovers (optional: drag a recording in and it plays when that screen shows)")]
+        public AudioClip startVoice;
+        public AudioClip warningVoice;
+        public AudioClip endMessageVoice;
+        public AudioClip forParentsVoice;
+        [Range(0f, 1f)] public float voiceVolume = 1f;
+
         [Header("Start")]
         public string tagline = "A story through a child's eyes";
         public string beginLabel = "Begin";
@@ -83,6 +90,16 @@ namespace ChildPOV
             }
             foreach (var g in _fade) { _alpha.Add(g.color.a); UIOnTop.Apply(g); }
 
+            AudioClip voice = kind == ScreenKind.Start ? startVoice : kind == ScreenKind.Warning ? warningVoice
+                            : kind == ScreenKind.EndMessage ? endMessageVoice : forParentsVoice;
+            AudioSource src = null;
+            if (voice)
+            {
+                src = gameObject.GetComponent<AudioSource>();
+                if (src == null) { src = gameObject.AddComponent<AudioSource>(); src.playOnAwake = false; src.spatialBlend = 0f; }
+                src.clip = voice; src.volume = voiceVolume; src.Play();
+                seconds = Mathf.Max(seconds, voice.length + 1.5f);   // the timed screens stay up until the voice has finished
+            }
             yield return FadeAll(0f, 1f, 0.6f);
             if (button)
             {
@@ -103,7 +120,9 @@ namespace ChildPOV
                 float t = 0f;
                 while (t < seconds && !(skip != null && skip())) { t += Time.deltaTime; yield return null; }
             }
+            if (src && src.isPlaying && (skip != null && skip())) src.Stop();
             yield return FadeAll(1f, 0f, 0.5f);
+            if (src && src.isPlaying && src.clip == voice) src.Stop();
             Destroy(root);
         }
 
@@ -155,7 +174,7 @@ namespace ChildPOV
             pill.pixelsPerUnitMultiplier = 0.45f;   // fully round ends
             Words("Text", bc.transform, UIKit.Bold, 40, new Color(0.1f, 0.09f, 0.07f), TextAnchor.MiddleCenter, size, Vector2.zero, label);
             var it = b.AddComponent<StoryInteractable>();
-            it.prompt = label; it.showMarker = false; it.holdWhenUsed = false; it.reusable = false; it.onlyWhenStoryAsks = false;
+            it.prompt = label; it.showMarker = false; it.showPrompt = false; it.holdWhenUsed = false; it.reusable = false; it.onlyWhenStoryAsks = false;
             it.maxDistance = 4f;
             b.SetActive(true);
             it.Available = false;

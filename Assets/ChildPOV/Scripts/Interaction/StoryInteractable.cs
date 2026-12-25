@@ -23,6 +23,8 @@ namespace ChildPOV
         public float maxDistance = 2.2f;
         [Tooltip("Show the floating '!' marker above it while it can be used.")]
         public bool showMarker = true;
+        [Tooltip("Show 'Pull the trigger to ...' at the top of the view while it's pointed at. Off for the screen buttons, which say it themselves.")]
+        public bool showPrompt = true;
         public float markerHeight = 0.3f;
         public Color highlightColor = new Color(1f, 0.85f, 0.35f);
         [Tooltip("Colour of the soft ring on the surface around the object while it can be used (brighter when looked at).")]

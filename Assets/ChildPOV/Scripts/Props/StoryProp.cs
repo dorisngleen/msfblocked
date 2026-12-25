@@ -24,12 +24,12 @@ namespace ChildPOV
         public float putDownSeconds = 1.6f;
 
         Vector3 _startPos; Quaternion _startRot; Transform _startParent;
-        Rigidbody _rb; XRBaseInteractable _grab;
+        Rigidbody _rb; XRBaseInteractable _grab; bool _startKinematic;
 
         void Awake()
         {
             _startPos = transform.position; _startRot = transform.rotation; _startParent = transform.parent;
-            _rb = GetComponent<Rigidbody>(); _grab = GetComponent<XRBaseInteractable>();
+            _rb = GetComponent<Rigidbody>(); _startKinematic = _rb && _rb.isKinematic; _grab = GetComponent<XRBaseInteractable>();
         }
 
         public void Hold()
@@ -85,7 +85,7 @@ namespace ChildPOV
             ReleaseGrab();
             transform.SetParent(_startParent, false);
             transform.SetPositionAndRotation(_startPos, _startRot);
-            if (_rb) { _rb.isKinematic = false; _rb.linearVelocity = Vector3.zero; _rb.angularVelocity = Vector3.zero; }
+            if (_rb) { _rb.isKinematic = _startKinematic; if (!_startKinematic) { _rb.linearVelocity = Vector3.zero; _rb.angularVelocity = Vector3.zero; } }
         }
 
         void ReleaseGrab()
