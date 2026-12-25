@@ -30,6 +30,8 @@ namespace ChildPOV
         public bool mendsHeart = false;
         [Tooltip("Turn the view to this when the line starts (e.g. Daddy's face, or the shoe left behind). After the last line the view goes back to the beat's Desktop Look At, or is free again.")]
         public Transform lookAt;
+        [Tooltip("Turn to Look At the long way round, to the right (clockwise), instead of the shortest way. Desktop only: the view can't be turned in a headset.")]
+        public bool turnClockwise;
     }
 
     [Serializable]

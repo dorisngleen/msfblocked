@@ -491,7 +491,7 @@ namespace ChildPOV
             foreach (var line in beat.lines)
             {
                 if (_skip) break;
-                if (line.lookAt) { LookForLine(beat, line.lookAt); lineLooks = true; }
+                if (line.lookAt) { LookForLine(beat, line.lookAt); lineLooks = true; if (line.turnClockwise && player) player.StartCoroutine(player.TurnClockwiseTo(line.lookAt.position)); }
                 if (line.delayBefore > 0) yield return new WaitForSeconds(line.delayBefore);
                 bool hasText = !string.IsNullOrEmpty(line.text);
                 bool parent = line.speaker == Speaker.Daddy || line.speaker == Speaker.Mommy;

@@ -395,6 +395,7 @@ Transform:
   - {fileID: 100103}
   - {fileID: 100108}
   - {fileID: 100113}
+  - {fileID: 609014006}
   m_Father: {fileID: 100007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &100012
@@ -17389,12 +17390,12 @@ MonoBehaviour:
       m_Name: Head Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: 8d3399e6-ec9d-4c9a-8f12-ff2f3cd103a0
+      m_Id: 3c95ecd8-1069-4253-9b8e-1cab8a3269b1
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: bb8abcb9-19b1-48e2-9f69-714caa499fb7
+        m_Id: da5e1ce1-9acf-47e7-81e2-4f085005f688
         m_Path: <XRHMD>/centerEyePosition
         m_Interactions: 
         m_Processors: 
@@ -17409,12 +17410,12 @@ MonoBehaviour:
       m_Name: Head Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 486b2230-b00b-4c79-8530-fed97e334546
+      m_Id: f1c79872-31fb-475b-8bb9-5036c1742cac
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: d5be15df-be1d-4ae9-b28b-86560b1d7104
+        m_Id: cb39a4c6-a2f2-4c74-9d4f-93347d40b008
         m_Path: <XRHMD>/centerEyeRotation
         m_Interactions: 
         m_Processors: 
@@ -17429,7 +17430,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: 5b52318f-62c1-44c4-ae5f-eb587aed7aa2
+      m_Id: 7ad37261-71c8-4c60-a88b-11a522c3e135
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -17439,7 +17440,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 1f130a3c-3643-47c1-bb23-19243656c010
+    m_Id: 1086c8c4-1231-4788-9d30-051bed3d6108
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17448,7 +17449,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 6eea3e93-c87f-4b9c-ab77-519f607bbe26
+    m_Id: 359e5b8d-9e67-4cdc-a467-62f5a4eb1dda
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17506,12 +17507,12 @@ MonoBehaviour:
       m_Name: Left Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: f541570a-5800-4129-892c-af62fe6ac590
+      m_Id: 2f5bf3f8-20fc-4ee2-9121-0f83ca5bc235
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 64784825-e739-4c0f-8e13-3c19f75bad07
+        m_Id: 72b8c606-6e81-49bf-a94c-bc8375117eef
         m_Path: <XRController>{LeftHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -17526,12 +17527,12 @@ MonoBehaviour:
       m_Name: Left Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 7363572e-c0f8-4df2-92c4-b6395be7717e
+      m_Id: c3a58d58-6189-4790-a5e7-d70a9b2e2064
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: f4a302dc-44ab-4b26-ba59-8600a99b5f72
+        m_Id: 9df11f98-fc47-4da0-842f-ac44b39dec61
         m_Path: <XRController>{LeftHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -17546,7 +17547,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: f766b5af-ee1a-4e36-981d-d9e8b6acb336
+      m_Id: bc7612f0-5080-4284-bab2-a5a3a6f01493
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -17556,7 +17557,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: fe2ae46b-4257-4b01-bf57-887957c04384
+    m_Id: ac690d9f-c400-437a-93ff-a7451adc35fe
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17565,7 +17566,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 7f891b5c-0561-475b-857a-1d978f4fb4b5
+    m_Id: 9cba5431-3eab-4e65-938c-df95942232ed
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17623,12 +17624,12 @@ MonoBehaviour:
       m_Name: Right Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: d5eef717-0811-452f-81c3-ebfee82e9a45
+      m_Id: 141bbd3e-c03a-46cd-8dc1-6852d265fd5c
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 54a0ad4a-2bd3-4881-abf6-ffb5de9674b7
+        m_Id: ca3843ad-6dd9-472b-9909-64996e1d0626
         m_Path: <XRController>{RightHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -17643,12 +17644,12 @@ MonoBehaviour:
       m_Name: Right Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: aa8bba5d-60d8-44e9-a82e-e8a88bb24881
+      m_Id: 8287c651-0bdd-459d-826a-7af6ca27e2d6
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 485bd9a6-109e-41a4-a35e-f57ae929da49
+        m_Id: 088d9686-196f-462e-aa40-294bebf9a74a
         m_Path: <XRController>{RightHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -17663,7 +17664,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: c241034a-02f7-4e5c-b928-4a4931cdc5a0
+      m_Id: 4754ac20-98ef-46e1-88a1-28b320c9d331
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -17673,7 +17674,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 3fe13d14-bacb-4d23-b888-76ac037b90b3
+    m_Id: 1ed0010c-cec9-47fb-907a-18fc78934361
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17682,7 +17683,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: fc34a9fd-2b29-4723-95a3-6ab5cdd0f7a8
+    m_Id: a8d7c124-1745-4620-8c9f-4e4c7f74f66f
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -18151,7 +18152,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100823}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.8}
+  m_LocalPosition: {x: 0, y: -0.3694, z: 0.8}
   m_LocalScale: {x: 0.0006, y: 0.0006, z: 0.0006}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -18366,7 +18367,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100834}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.8}
+  m_LocalPosition: {x: 0, y: 0.374, z: 0.8}
   m_LocalScale: {x: 0.0006, y: 0.0006, z: 0.0006}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -19060,6 +19061,7 @@ Transform:
   - {fileID: 300452}
   - {fileID: 300454}
   - {fileID: 100906}
+  - {fileID: 585402537}
   - {fileID: 100908}
   - {fileID: 100910}
   - {fileID: 300456}
@@ -19072,6 +19074,7 @@ Transform:
   - {fileID: 100918}
   - {fileID: 100920}
   - {fileID: 100922}
+  - {fileID: 442027632}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &100873
@@ -20048,7 +20051,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 0
-    text: Okay... I'm almost done packing.
+    text: "Okay... I'm almost done packing."
     clip: {fileID: 0}
     placeholderSeconds: 1.9
     delayBefore: 1
@@ -20058,8 +20061,9 @@ MonoBehaviour:
     hurt: 0
     mendsHeart: 0
     lookAt: {fileID: 581102482}
+    turnClockwise: 0
   - speaker: 0
-    text: Eh? What's this?
+    text: "Eh? What's this?"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.8
@@ -20069,6 +20073,7 @@ MonoBehaviour:
     hurt: 0
     mendsHeart: 0
     lookAt: {fileID: 300033}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 300033}
   advanceWhen: 6
@@ -20444,7 +20449,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 0
-    text: Why Mummy and Daddy so loud?
+    text: "Why Mummy and Daddy so loud?"
     clip: {fileID: 0}
     placeholderSeconds: 2.3
     delayBefore: 1
@@ -20454,8 +20459,9 @@ MonoBehaviour:
     hurt: 0.04
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 2
-    text: Where do you always go, why are you always out?
+    text: "Where do you always go, why are you always out?"
     clip: {fileID: 0}
     placeholderSeconds: 3.8
     delayBefore: 0.3
@@ -20465,9 +20471,9 @@ MonoBehaviour:
     hurt: 0.05
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 1
-    text: I'm outside trying to put food on the table and caring for our bloody family
-      lah!
+    text: "I'm outside trying to put food on the table and caring for our bloody family lah!"
     clip: {fileID: 0}
     placeholderSeconds: 6.1
     delayBefore: 0.2
@@ -20477,6 +20483,7 @@ MonoBehaviour:
     hurt: 0.06
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 300456}
   advanceWhen: 0
@@ -20885,6 +20892,16 @@ MonoBehaviour:
     waitUntilDone: 1
     onCueDone:
       m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100869}
+    action: 1
+    target: {fileID: 442027632}
+    animTrigger: 
+    delay: 0
+    speed: 2
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 100535}
           m_TargetAssemblyTypeName: ChildPOV.SwingDoor, ChildPOV.Runtime
@@ -20910,7 +20927,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 2
-    text: I CAN'T STAND YOU!
+    text: "I CAN'T STAND YOU!"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 1.6
@@ -20919,9 +20936,10 @@ MonoBehaviour:
     thought: 0
     hurt: 0.12
     mendsHeart: 0
-    lookAt: {fileID: 0}
+    lookAt: {fileID: 431266170}
+    turnClockwise: 0
   - speaker: 0
-    text: Mummy... where you going?
+    text: "Mummy... where you going?"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.6
@@ -20931,6 +20949,7 @@ MonoBehaviour:
     hurt: 0.06
     mendsHeart: 0
     lookAt: {fileID: 431266170}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 0}
   advanceWhen: 0
@@ -21106,7 +21125,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 1
-    text: Let's go.
+    text: "Let's go."
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 1.2
@@ -21116,8 +21135,9 @@ MonoBehaviour:
     hurt: 0.02
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 0
-    text: Go where...?
+    text: "Go where...?"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.4
@@ -21127,8 +21147,9 @@ MonoBehaviour:
     hurt: 0.02
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 1
-    text: Don't ask so much. Come.
+    text: "Don't ask so much. Come."
     clip: {fileID: 0}
     placeholderSeconds: 1.9
     delayBefore: 0.3
@@ -21138,6 +21159,7 @@ MonoBehaviour:
     hurt: 0.05
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 0}
   advanceWhen: 0
@@ -21297,7 +21319,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 1
-    text: Quickly, wear your shoes.
+    text: "Quickly, wear your shoes."
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.3
@@ -21307,6 +21329,7 @@ MonoBehaviour:
     hurt: 0.02
     mendsHeart: 0
     lookAt: {fileID: 300435}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 0}
   advanceWhen: 6
@@ -21339,7 +21362,7 @@ GameObject:
   - component: {fileID: 100942}
   - component: {fileID: 100943}
   m_Layer: 0
-  m_Name: 06 Dragged to the lift
+  m_Name: 06 Dragged out
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21373,16 +21396,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
   storyboardPanel: 6
-  description: Daddy drags me out by the hand. My shoes stay at the door, still tangled.
-    I ask why he and Mummy are fighting.
+  description: "Daddy drags me out by the hand. My shoes stay at the door, still tangled. I look back at them, then turn round to Daddy: \"Shhh!\" Straight into the lift."
   playerMove: 3
   playerAnchor: {fileID: 100884}
   fadeToAnchorFirst: 0
   glidePath:
   - {fileID: 100886}
   - {fileID: 100888}
-  - {fileID: 100890}
-  - {fileID: 100892}
   glideSpeed: 1.2
   glideDelay: 0.8
   pulledBy: {fileID: 100862}
@@ -21438,7 +21458,7 @@ MonoBehaviour:
         m_Calls: []
   - actor: {fileID: 100862}
     action: 1
-    target: {fileID: 100906}
+    target: {fileID: 585402537}
     animTrigger: 
     delay: 0.4
     speed: 1.3
@@ -21446,19 +21466,9 @@ MonoBehaviour:
     onCueDone:
       m_PersistentCalls:
         m_Calls: []
-  - actor: {fileID: 100862}
-    action: 1
-    target: {fileID: 100908}
-    animTrigger: 
-    delay: 0
-    speed: 1.3
-    waitUntilDone: 1
-    onCueDone:
-      m_PersistentCalls:
-        m_Calls: []
   lines:
   - speaker: 0
-    text: Daddy! I haven't wear!
+    text: "Daddy! I haven't wear!"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 1.6
@@ -21468,8 +21478,9 @@ MonoBehaviour:
     hurt: 0.05
     mendsHeart: 0
     lookAt: {fileID: 100567}
+    turnClockwise: 0
   - speaker: 1
-    text: Shhh! Keep quiet!
+    text: "Shhh! Keep quiet!"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.3
@@ -21479,17 +21490,7 @@ MonoBehaviour:
     hurt: 0.05
     mendsHeart: 0
     lookAt: {fileID: 300435}
-  - speaker: 0
-    text: Daddy... why are you and Mummy fighting?
-    clip: {fileID: 0}
-    placeholderSeconds: 2.7
-    delayBefore: 1.2
-    holdAfter: 0.5
-    rumble: 0
-    thought: 0
-    hurt: 0.04
-    mendsHeart: 0
-    lookAt: {fileID: 300435}
+    turnClockwise: 1
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 0}
   advanceWhen: 0
@@ -21692,19 +21693,32 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
   lines:
+  - speaker: 0
+    text: "Daddy... why are you and Mummy fighting?"
+    clip: {fileID: 0}
+    placeholderSeconds: 2.7
+    delayBefore: 1
+    holdAfter: 0.5
+    rumble: 0
+    thought: 0
+    hurt: 0.04
+    mendsHeart: 0
+    lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 1
-    text: WHO SAYS WE'RE FIGHTING
+    text: "WHO SAYS WE'RE FIGHTING"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
-    delayBefore: 0.8
+    delayBefore: 0.4
     holdAfter: 0.5
     rumble: 0
     thought: 0
     hurt: 0.08
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 1
-    text: She's always arguing with me about so many pointless things..
+    text: "She's always arguing with me about so many pointless things.."
     clip: {fileID: 0}
     placeholderSeconds: 3.8
     delayBefore: 0.4
@@ -21714,6 +21728,7 @@ MonoBehaviour:
     hurt: 0.06
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 300435}
   advanceWhen: 1
@@ -32365,7 +32380,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 0
-    text: Oh....
+    text: "Oh...."
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.5
@@ -32375,6 +32390,7 @@ MonoBehaviour:
     hurt: 0
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 100544}
   advanceWhen: 6
@@ -32541,8 +32557,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 2
-    text: Walao, you can't even pick your own kid up from school... what kind of
-      husband are you??
+    text: "Walao, you can't even pick your own kid up from school... what kind of husband are you??"
     clip: {fileID: 0}
     placeholderSeconds: 6.5
     delayBefore: 0.2
@@ -32552,8 +32567,9 @@ MonoBehaviour:
     hurt: 0.08
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 0
-    text: They said... me?
+    text: "They said... me?"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.2
@@ -32563,8 +32579,9 @@ MonoBehaviour:
     hurt: 0.06
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 1
-    text: It was one bloody time, stop bringing it up leh!
+    text: "It was one bloody time, stop bringing it up leh!"
     clip: {fileID: 0}
     placeholderSeconds: 3.8
     delayBefore: 0.2
@@ -32574,8 +32591,9 @@ MonoBehaviour:
     hurt: 0.06
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 1
-    text: STOP PRETENDING TO BE THE VICTIM! YOU NEVER ONCE OFFERED TO HELP!
+    text: "STOP PRETENDING TO BE THE VICTIM! YOU NEVER ONCE OFFERED TO HELP!"
     clip: {fileID: 0}
     placeholderSeconds: 4.6
     delayBefore: 0.2
@@ -32585,8 +32603,9 @@ MonoBehaviour:
     hurt: 0.1
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 2
-    text: IT'S ALWAYS EVERYONE'S FAULT BUT YOURS! YOU NEVER ADMIT IT'S YOUR FAULT!
+    text: "IT'S ALWAYS EVERYONE'S FAULT BUT YOURS! YOU NEVER ADMIT IT'S YOUR FAULT!"
     clip: {fileID: 0}
     placeholderSeconds: 4.6
     delayBefore: 0.2
@@ -32596,8 +32615,9 @@ MonoBehaviour:
     hurt: 0.1
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 0
-    text: Stop... please stop...
+    text: "Stop... please stop..."
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.3
@@ -32607,8 +32627,9 @@ MonoBehaviour:
     hurt: 0.05
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 0
-    text: I be good. I promise.
+    text: "I be good. I promise."
     clip: {fileID: 0}
     placeholderSeconds: 1.9
     delayBefore: 0.4
@@ -32618,6 +32639,7 @@ MonoBehaviour:
     hurt: 0.03
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 0}
   advanceWhen: 0
@@ -32770,7 +32792,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 0
-    text: Too loud... I don't like it.
+    text: "Too loud... I don't like it."
     clip: {fileID: 0}
     placeholderSeconds: 2.3
     delayBefore: 1
@@ -32780,6 +32802,7 @@ MonoBehaviour:
     hurt: 0.05
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 300450}
   advanceWhen: 0
@@ -32956,8 +32979,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 2
-    text: Walao, you can't even pick your own kid up from school... what kind of
-      husband are you??
+    text: "Walao, you can't even pick your own kid up from school... what kind of husband are you??"
     clip: {fileID: 0}
     placeholderSeconds: 6.5
     delayBefore: 1.2
@@ -32967,8 +32989,9 @@ MonoBehaviour:
     hurt: 0.08
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 0
-    text: They said... me?
+    text: "They said... me?"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.2
@@ -32978,8 +33001,9 @@ MonoBehaviour:
     hurt: 0.06
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 1
-    text: STOP PRETENDING TO BE THE VICTIM! YOU NEVER ONCE OFFERED TO HELP!
+    text: "STOP PRETENDING TO BE THE VICTIM! YOU NEVER ONCE OFFERED TO HELP!"
     clip: {fileID: 0}
     placeholderSeconds: 4.6
     delayBefore: 0.3
@@ -32989,8 +33013,9 @@ MonoBehaviour:
     hurt: 0.08
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 0
-    text: I'm so scared...
+    text: "I'm so scared..."
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.4
@@ -33000,8 +33025,9 @@ MonoBehaviour:
     hurt: 0
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 0
-    text: Finish already...?
+    text: "Finish already...?"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 2.5
@@ -33011,6 +33037,7 @@ MonoBehaviour:
     hurt: 0
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 300452}
   advanceWhen: 0
@@ -33202,7 +33229,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 0
-    text: Daddy...?
+    text: "Daddy...?"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 1.8
@@ -33212,6 +33239,7 @@ MonoBehaviour:
     hurt: 0.03
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 300435}
   advanceWhen: 0
@@ -33384,7 +33412,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 0
-    text: Is it finish...?
+    text: "Is it finish...?"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 1.5
@@ -33394,6 +33422,7 @@ MonoBehaviour:
     hurt: 0
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 300456}
   advanceWhen: 0
@@ -33675,6 +33704,16 @@ MonoBehaviour:
     waitUntilDone: 1
     onCueDone:
       m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100869}
+    action: 1
+    target: {fileID: 442027632}
+    animTrigger: 
+    delay: 0
+    speed: 2
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 100535}
           m_TargetAssemblyTypeName: ChildPOV.SwingDoor, ChildPOV.Runtime
@@ -33700,7 +33739,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 2
-    text: I CAN'T STAND YOU!
+    text: "I CAN'T STAND YOU!"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 1.6
@@ -33709,9 +33748,10 @@ MonoBehaviour:
     thought: 0
     hurt: 0.12
     mendsHeart: 0
-    lookAt: {fileID: 0}
+    lookAt: {fileID: 431266170}
+    turnClockwise: 0
   - speaker: 0
-    text: Mummy... where you going?
+    text: "Mummy... where you going?"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.6
@@ -33721,6 +33761,7 @@ MonoBehaviour:
     hurt: 0.06
     mendsHeart: 0
     lookAt: {fileID: 431266170}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 300456}
   advanceWhen: 0
@@ -33901,7 +33942,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 0
-    text: Daddy...?
+    text: "Daddy...?"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 1.8
@@ -33911,6 +33952,7 @@ MonoBehaviour:
     hurt: 0.03
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 300435}
   advanceWhen: 0
@@ -34037,7 +34079,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 0
-    text: Daddy... help me tie?
+    text: "Daddy... help me tie?"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.3
@@ -34047,8 +34089,9 @@ MonoBehaviour:
     hurt: 0
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 1
-    text: No time! Do it yourself, quickly!
+    text: "No time! Do it yourself, quickly!"
     clip: {fileID: 0}
     placeholderSeconds: 2.3
     delayBefore: 0.4
@@ -34058,6 +34101,7 @@ MonoBehaviour:
     hurt: 0.08
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 300435}
   advanceWhen: 0
@@ -34184,7 +34228,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 0
-    text: I can do it... I big already.
+    text: "I can do it... I big already."
     clip: {fileID: 0}
     placeholderSeconds: 2.7
     delayBefore: 0.3
@@ -34194,6 +34238,7 @@ MonoBehaviour:
     hurt: 0
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 0}
   advanceWhen: 0
@@ -34344,7 +34389,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 0
-    text: Bunny ears... then... then...
+    text: "Bunny ears... then... then..."
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.8
@@ -34354,8 +34399,9 @@ MonoBehaviour:
     hurt: 0
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 1
-    text: Faster...
+    text: "Faster..."
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.6
@@ -34365,8 +34411,9 @@ MonoBehaviour:
     hurt: 0.04
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   - speaker: 1
-    text: HURRY UP!
+    text: "HURRY UP!"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.8
@@ -34376,8 +34423,9 @@ MonoBehaviour:
     hurt: 0.12
     mendsHeart: 0
     lookAt: {fileID: 300435}
+    turnClockwise: 0
   - speaker: 0
-    text: I trying! I trying...
+    text: "I trying! I trying..."
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.2
@@ -34387,6 +34435,7 @@ MonoBehaviour:
     hurt: 0.04
     mendsHeart: 0
     lookAt: {fileID: 300428}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 300428}
   advanceWhen: 1
@@ -34540,7 +34589,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 0
-    text: Okay... sorry...
+    text: "Okay... sorry..."
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.4
@@ -34550,6 +34599,7 @@ MonoBehaviour:
     hurt: 0.06
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 300435}
   advanceWhen: 0
@@ -34690,7 +34740,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 0
-    text: I don't want to make Daddy angry.
+    text: "I don't want to make Daddy angry."
     clip: {fileID: 0}
     placeholderSeconds: 2.7
     delayBefore: 0.4
@@ -34700,6 +34750,7 @@ MonoBehaviour:
     hurt: 0.05
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 300435}
   advanceWhen: 0
@@ -34849,7 +34900,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 1
-    text: Eh, faster leh! Movers are here liao..
+    text: "Eh, faster leh! Movers are here liao.."
     clip: {fileID: 0}
     placeholderSeconds: 2.7
     delayBefore: 0.6
@@ -34859,6 +34910,7 @@ MonoBehaviour:
     hurt: 0
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 300435}
   advanceWhen: 0
@@ -34986,7 +35038,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 0
-    text: (sigh)
+    text: "(sigh)"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.9
@@ -34996,6 +35048,7 @@ MonoBehaviour:
     hurt: 0
     mendsHeart: 0
     lookAt: {fileID: 0}
+    turnClockwise: 0
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 100565}
   advanceWhen: 1
@@ -35172,13 +35225,7 @@ MonoBehaviour:
   headsetOffSeconds: 20
   stillSeconds: 90
   holdToStopSeconds: 2
-  stoppedMessage: 'Stopped.
-
-
-    Take a moment. Take a deep breath.
-
-    You can
-    take the headset off whenever you''re ready.'
+  stoppedMessage: "Stopped.\n\nTake a moment. Take a deep breath.\nYou can take the headset off whenever you're ready."
   stoppedSeconds: 8
 --- !u!114 &300524
 MonoBehaviour:
@@ -35702,28 +35749,44 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 100859}
     m_Modifications:
-    - target: {fileID: 307318828372753173, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_Name
-      value: Hair (dark, memory)
-      objectReference: {fileID: 0}
-    - target: {fileID: 2041483497750148643, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: 100c1db2623e5f004d0ec66b36f04bc9, type: 2}
-    - target: {fileID: 2041483497750148643, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_ApplyRootMotion
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2252693341556562624, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: a1ebfcbb07b25219f99741dc9006dda3, type: 2}
-    - target: {fileID: 3626430853438140692, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_Name
-      value: Model (Minimal Poly)
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3980115917439720076, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_IsActive
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
@@ -35738,49 +35801,33 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 1.19048
       objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalPosition.x
+    - target: {fileID: 3626430853438140692, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_Name
+      value: Model (Minimal Poly)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2041483497750148643, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 100c1db2623e5f004d0ec66b36f04bc9, type: 2}
+    - target: {fileID: 2041483497750148643, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
+    - target: {fileID: 2252693341556562624, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: a1ebfcbb07b25219f99741dc9006dda3, type: 2}
+    - target: {fileID: 307318828372753173, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_Name
+      value: Hair (dark, memory)
       objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
+    - target: {fileID: 3980115917439720076, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
+    m_AddedGameObjects: 
     - targetCorrespondingSourceObject: {fileID: 4504991534813187668, guid: 087c658005d534e9d820022711ea696d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2942902672321489729}
@@ -35794,14 +35841,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4504991582505916778}
     m_Modifications:
-    - target: {fileID: 2566096142497378288, guid: 7264da192c7a24e42aeeaec67b19b328, type: 3}
-      propertyPath: m_Name
-      value: Hair (grey, present day)
-      objectReference: {fileID: 0}
-    - target: {fileID: 2566096142497378288, guid: 7264da192c7a24e42aeeaec67b19b328, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2942902743917802826, guid: 7264da192c7a24e42aeeaec67b19b328, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -35842,8 +35881,16 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2566096142497378288, guid: 7264da192c7a24e42aeeaec67b19b328, type: 3}
+      propertyPath: m_Name
+      value: Hair (grey, present day)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2566096142497378288, guid: 7264da192c7a24e42aeeaec67b19b328, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4079248237446417957, guid: 7264da192c7a24e42aeeaec67b19b328, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 02b7d372b02d1138583936e3926cd95f, type: 2}
     m_RemovedComponents: []
@@ -35859,22 +35906,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 100866}
     m_Modifications:
-    - target: {fileID: 569859581733943510, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
-      propertyPath: m_Name
-      value: Model (Minimal Poly)
-      objectReference: {fileID: 0}
-    - target: {fileID: 1324823746263520099, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.13287
-      objectReference: {fileID: 0}
-    - target: {fileID: 1324823746263520099, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.13287
-      objectReference: {fileID: 0}
-    - target: {fileID: 1324823746263520099, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.13287
-      objectReference: {fileID: 0}
     - target: {fileID: 1324823746263520099, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -35914,6 +35945,22 @@ PrefabInstance:
     - target: {fileID: 1324823746263520099, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1324823746263520099, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.13287
+      objectReference: {fileID: 0}
+    - target: {fileID: 1324823746263520099, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.13287
+      objectReference: {fileID: 0}
+    - target: {fileID: 1324823746263520099, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.13287
+      objectReference: {fileID: 0}
+    - target: {fileID: 569859581733943510, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
+      propertyPath: m_Name
+      value: Model (Minimal Poly)
       objectReference: {fileID: 0}
     - target: {fileID: 5891605252934721829, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
       propertyPath: m_Controller
@@ -35968,6 +36015,664 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
   m_PrefabInstance: {fileID: 100861302590}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &458198086
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 609014006}
+  m_Layer: 0
+  m_Name: Room behind the side door
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &609014006
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 458198086}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 504562524}
+  - {fileID: 419596457}
+  - {fileID: 486623910}
+  - {fileID: 632391586}
+  - {fileID: 587166078}
+  m_Father: {fileID: 100011}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &643107910
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 504562524}
+  - component: {fileID: 662979634}
+  - component: {fileID: 492074387}
+  - component: {fileID: 555320183}
+  m_Layer: 0
+  m_Name: Side Room Floor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &504562524
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 643107910}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 12.5, y: -0.05, z: 4.8}
+  m_LocalScale: {x: 3, y: 0.1, z: 3.6}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 609014006}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &598798341
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 419596457}
+  - component: {fileID: 400952338}
+  - component: {fileID: 600363727}
+  - component: {fileID: 403319900}
+  m_Layer: 0
+  m_Name: Side Room Ceiling
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &419596457
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 598798341}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 12.5, y: 2.75, z: 4.8}
+  m_LocalScale: {x: 3, y: 0.1, z: 3.6}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 609014006}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &576422231
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 486623910}
+  - component: {fileID: 505844096}
+  - component: {fileID: 623459588}
+  - component: {fileID: 618505105}
+  m_Layer: 0
+  m_Name: Side Room Wall North
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &486623910
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576422231}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 12.5, y: 1.35, z: 6.6}
+  m_LocalScale: {x: 3.12, y: 2.7, z: 0.12}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 609014006}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &636745302
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 632391586}
+  - component: {fileID: 545278709}
+  - component: {fileID: 655378478}
+  - component: {fileID: 416484749}
+  m_Layer: 0
+  m_Name: Side Room Wall East
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &632391586
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 636745302}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 14, y: 1.35, z: 4.8}
+  m_LocalScale: {x: 0.12, y: 2.7, z: 3.72}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 609014006}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &485724324
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 587166078}
+  - component: {fileID: 490017335}
+  - component: {fileID: 432706680}
+  - component: {fileID: 535599736}
+  m_Layer: 0
+  m_Name: Side Room Wall South
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &587166078
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485724324}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 12.5, y: 1.35, z: 3}
+  m_LocalScale: {x: 3.12, y: 2.7, z: 0.12}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 609014006}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &473755808
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 585402537}
+  m_Layer: 0
+  m_Name: Daddy - a few steps down the corridor (then it fades into the lift)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &585402537
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 473755808}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.707107, z: 0, w: 0.707107}
+  m_LocalPosition: {x: -2.6, y: 0, z: 3.35}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 100872}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &492861485
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 442027632}
+  m_Layer: 0
+  m_Name: Mommy - turned left inside the room, out of sight (then the door slams)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &442027632
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492861485}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 12, y: 0, z: 5.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 100872}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &662979634
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 643107910}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &492074387
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 643107910}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 37b3ebe684d4bb14bb26bd51e16f35ec, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &555320183
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 643107910}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &400952338
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 598798341}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &600363727
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 598798341}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 3dc57e9aceedd1540ae043785096d27e, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &403319900
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 598798341}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &505844096
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576422231}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &623459588
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576422231}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: fa9298f5392d8d649826c3035ef66ab2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &618505105
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 576422231}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &545278709
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 636745302}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &655378478
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 636745302}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: fa9298f5392d8d649826c3035ef66ab2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &416484749
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 636745302}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &490017335
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485724324}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &432706680
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485724324}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: fa9298f5392d8d649826c3035ef66ab2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &535599736
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485724324}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

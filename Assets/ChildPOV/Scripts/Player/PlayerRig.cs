@@ -162,9 +162,34 @@ namespace ChildPOV
         /// Keyboard view only: smoothly turns the camera towards a point (e.g. Daddy while he pulls you).
         /// Never turns a VR player's view for them, which causes motion sickness.
         /// </summary>
+        bool _spinning;
+        /// <summary>Desktop: turns the view to the right (clockwise) until it faces worldPoint, however far round that is.</summary>
+        public System.Collections.IEnumerator TurnClockwiseTo(Vector3 worldPoint, float degreesPerSecond = 220f)
+        {
+            if (HeadsetActive || head == null || rigRoot == null) yield break;
+            _spinning = true;
+            float turned = 0f;
+            while (turned < 360f)
+            {
+                Vector3 local = Quaternion.Inverse(rigRoot.rotation) * (worldPoint - head.position);
+                float targetYaw = Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg;
+                float left = Mathf.Repeat(targetYaw - _yaw, 360f);        // how far still to go, turning right
+                if (left < 3f || left > 357f) break;
+                float k = Mathf.Clamp01(left / 40f);                        // ease in at the end
+                float step = Mathf.Min(left, degreesPerSecond * Mathf.Max(0.25f, k) * Time.deltaTime);
+                _yaw += step; turned += step;
+                float targetPitch = -Mathf.Atan2(local.y, new Vector2(local.x, local.z).magnitude) * Mathf.Rad2Deg;
+                _pitch = Mathf.Clamp(Mathf.LerpAngle(_pitch, targetPitch, 1f - Mathf.Exp(-4f * Time.deltaTime)), -60f, 60f);
+                head.localRotation = Quaternion.Euler(_pitch, _yaw, 0f);
+                yield return null;
+            }
+            _spinning = false;
+        }
+
         public void LookTowards(Vector3 worldPoint, float sharpness = 2.5f)
         {
             if (HeadsetActive || head == null || rigRoot == null) return;
+            if (_spinning) return;
             Vector3 d = worldPoint - head.position;
             if (d.sqrMagnitude < 1e-4f) return;
             // The camera's rotation is local to the rig, so take the rig's own turn off the world direction.

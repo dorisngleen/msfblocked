@@ -84,7 +84,7 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 | 1b | Pick up the box: everything goes white | Pick up the box (**E** / trigger) |
 | 2 | The screen goes white: "10 years ago..." (beat 2's **Flash Card**). Memory (child height): the fight starts, watched from the hallway holding the yellow plush. Then two cards: **Keep watching** or **Hide in my room** | Pick a card (10 s countdown under the default card, then **Keep watching** happens) |
 | 2b | *Keep watching:* the fight gets louder, they mention you | Watch |
-| 3 | *Keep watching:* Daddy shoves Mommy, she stomps out. Daddy stops where he is, face in his hands. "Mummy... where you going?" She ignores you and slams the side door. Then the empathy bell | Watch, then tap the bell |
+| 3 | *Keep watching:* Daddy shoves Mommy, she stomps out and the view follows her. Daddy stops where he is, face in his hands. "Mummy... where you going?" She ignores you, goes through the side door, turns left out of sight, and the door slams. Then the empathy bell | Watch, then tap the bell |
 | 3a | *Hide:* you walk slowly to your room, to the corner by the wardrobe. The door stays open | Carried along |
 | 3b | *Hide:* you sit on the floor in the dark corner, facing the open door, hugging the plush. "I'm so scared..." The shouting comes in through the open door, muffled. Then it goes quiet. Then the empathy bell | Listen, then tap the bell |
 | 3c | *Keep watching:* the view turns to Daddy, in his spot, face in his hands, crying. "Daddy...?" He looks up and wipes his face | Watch |
@@ -95,8 +95,8 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 | 5 | Shoes at the main door. Daddy: "Quickly, wear your shoes." Then two cards: **Ask Daddy for help** or **Try it myself** | Use your shoes, then pick a card |
 | 5a | *Ask:* "Daddy... help me tie?" (the view goes up to Daddy's face) "No time! Do it yourself, quickly!" Then back down to the shoes / *Myself:* "I can do it... I big already." | Listen |
 | 5b | Daddy steps outside. You kneel and fumble at the laces and only tangle them. He shouts at you to hurry. Then the empathy bell | Watch, then tap the bell |
-| 6 | Dragged down the corridor, the shoes left tangled at the door: "Daddy! I haven't wear!" Daddy: "Shhh! Keep quiet!" "Daddy... why are you and Mummy fighting?" | Pulled along |
-| 7 | At the lift you stand side by side, Daddy on your right. In the lift he presses the button, then turns to you, right in front of you (the view goes to his face), and vents about Mommy. Then two cards: **Stay quiet** or **Say sorry** | Pick a card (10 s countdown, then you stay quiet) |
+| 6 | Dragged out, the shoes left tangled at the door: "Daddy! I haven't wear!" (you look back at them), then the view turns right round to Daddy: "Shhh! Keep quiet!" and fades straight into the lift | Pulled along |
+| 7 | In the lift: "Daddy... why are you and Mummy fighting?" "WHO SAYS WE'RE FIGHTING". He presses the button, then turns to you, right in front of you (the view goes to his face), and vents about Mommy. Then two cards: **Stay quiet** or **Say sorry** | Pick a card (10 s countdown, then you stay quiet) |
 | 7a | *Sorry:* "Okay... sorry..." / *Quiet:* "I don't want to make Daddy angry." Daddy says nothing either way. Then the empathy bell | Listen, then tap the bell |
 | 8 | Everything goes white, then you're back in the emptied flat as a teenager, already facing Daddy at the main door, holding the box with your old shoes and looking down at it | Nothing, just watch |
 | 8a | You look up at Daddy's face (older, grey hair, a different shirt): "Eh, faster leh! Movers are here liao.." | Listen |
