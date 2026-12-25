@@ -19087,7 +19087,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100874}
   m_Layer: 0
-  m_Name: Teen - far side of the table, facing the kitchen
+  m_Name: t - open box pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19118,7 +19118,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100876}
   m_Layer: 0
-  m_Name: Child - in the hallway, watching the fight
+  m_Name: c - watch fight pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19149,7 +19149,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100878}
   m_Layer: 0
-  m_Name: Child - pulled out of the hallway
+  m_Name: c - pulled out 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19180,7 +19180,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100880}
   m_Layer: 0
-  m_Name: Child - pulled across the dining area
+  m_Name: c - pulled out 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19211,7 +19211,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100882}
   m_Layer: 0
-  m_Name: Child - pulled across the dining area 2
+  m_Name: c - pulled out 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19242,7 +19242,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100884}
   m_Layer: 0
-  m_Name: Child - at main door, shoes
+  m_Name: c - at shoes pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19273,7 +19273,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100886}
   m_Layer: 0
-  m_Name: Child - out the main door
+  m_Name: c - out door pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19304,7 +19304,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100888}
   m_Layer: 0
-  m_Name: Child - corridor
+  m_Name: c - corridor pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19335,7 +19335,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100890}
   m_Layer: 0
-  m_Name: Child - corridor 2
+  m_Name: c - corridor 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19366,7 +19366,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100892}
   m_Layer: 0
-  m_Name: Child - in front of lift (left of Daddy)
+  m_Name: c - lift front pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19397,7 +19397,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100894}
   m_Layer: 0
-  m_Name: Child - inside lift, facing Daddy
+  m_Name: c - in lift pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19428,7 +19428,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100896}
   m_Layer: 0
-  m_Name: Daddy (present, older) - in the main doorway
+  m_Name: d - old dad door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19459,7 +19459,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100898}
   m_Layer: 0
-  m_Name: Daddy - fight spot (living room, door side)
+  m_Name: d - fight pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19490,7 +19490,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100900}
   m_Layer: 0
-  m_Name: Daddy - after pushing
+  m_Name: d - after push pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19521,7 +19521,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100902}
   m_Layer: 0
-  m_Name: Daddy - goes to child
+  m_Name: d - grab kid pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19552,7 +19552,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100904}
   m_Layer: 0
-  m_Name: Daddy - by the main door
+  m_Name: d - inside door pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19583,7 +19583,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100906}
   m_Layer: 0
-  m_Name: Daddy - corridor
+  m_Name: d - corridor pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19614,7 +19614,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100908}
   m_Layer: 0
-  m_Name: Daddy - at lift (right of the child)
+  m_Name: d - lift front pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19645,7 +19645,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100910}
   m_Layer: 0
-  m_Name: Daddy - inside lift, pressing buttons
+  m_Name: d - lift buttons pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19676,7 +19676,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100912}
   m_Layer: 0
-  m_Name: Mommy - fight spot (living room, window side)
+  m_Name: m - fight pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19707,7 +19707,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100914}
   m_Layer: 0
-  m_Name: Mommy - pushed back
+  m_Name: m - pushed back pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19738,7 +19738,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100916}
   m_Layer: 0
-  m_Name: Mommy - storming past Daddy
+  m_Name: m - storm off 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19769,7 +19769,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100918}
   m_Layer: 0
-  m_Name: Mommy - storming down the hallway
+  m_Name: m - storm off 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19800,7 +19800,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100920}
   m_Layer: 0
-  m_Name: Mommy - side door
+  m_Name: m - side door pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19831,7 +19831,7 @@ GameObject:
   m_Component:
   - component: {fileID: 100922}
   m_Layer: 0
-  m_Name: Mommy - gone
+  m_Name: m - into room pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21362,7 +21362,7 @@ GameObject:
   - component: {fileID: 100942}
   - component: {fileID: 100943}
   m_Layer: 0
-  m_Name: 06 Dragged out
+  m_Name: 06 Dragged to the lift
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21396,13 +21396,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ChildPOV.Runtime::ChildPOV.StoryBeat
   storyboardPanel: 6
-  description: "Daddy drags me out by the hand. My shoes stay at the door, still tangled. I look back at them, then turn round to Daddy: \"Shhh!\" Straight into the lift."
+  description: "Daddy drags me by the hand all the way down the corridor. My shoes stay at the door, still tangled. I look back at them, then turn round to Daddy: \"Shhh!\" We stop side by side at the lift, still holding hands, and I look up at him."
   playerMove: 3
   playerAnchor: {fileID: 100884}
   fadeToAnchorFirst: 0
   glidePath:
   - {fileID: 100886}
   - {fileID: 100888}
+  - {fileID: 100890}
+  - {fileID: 100892}
   glideSpeed: 1.2
   glideDelay: 0.8
   pulledBy: {fileID: 100862}
@@ -21458,9 +21460,19 @@ MonoBehaviour:
         m_Calls: []
   - actor: {fileID: 100862}
     action: 1
-    target: {fileID: 585402537}
+    target: {fileID: 100906}
     animTrigger: 
     delay: 0.4
+    speed: 1.3
+    waitUntilDone: 1
+    onCueDone:
+      m_PersistentCalls:
+        m_Calls: []
+  - actor: {fileID: 100862}
+    action: 1
+    target: {fileID: 100908}
+    animTrigger: 
+    delay: 0
     speed: 1.3
     waitUntilDone: 1
     onCueDone:
@@ -21492,10 +21504,10 @@ MonoBehaviour:
     lookAt: {fileID: 300435}
     turnClockwise: 1
   faceOnArrive: {fileID: 0}
-  desktopLookAt: {fileID: 0}
-  advanceWhen: 0
+  desktopLookAt: {fileID: 300435}
+  advanceWhen: 1
   playerActionBeforeDialogue: 0
-  seconds: 3
+  seconds: 1
   grabTarget: {fileID: 0}
   interactTarget: {fileID: 0}
   interactHint: 
@@ -31709,7 +31721,7 @@ GameObject:
   m_Component:
   - component: {fileID: 300438}
   m_Layer: 0
-  m_Name: Daddy - outside the main door, looking in at the child
+  m_Name: d - outside door pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31740,7 +31752,7 @@ GameObject:
   m_Component:
   - component: {fileID: 300440}
   m_Layer: 0
-  m_Name: Child - kneeling at the shoes
+  m_Name: c - kneel shoes pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31771,7 +31783,7 @@ GameObject:
   m_Component:
   - component: {fileID: 300442}
   m_Layer: 0
-  m_Name: Daddy - crouched, head in his hands
+  m_Name: d - crouch cry (unused)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31802,7 +31814,7 @@ GameObject:
   m_Component:
   - component: {fileID: 300444}
   m_Layer: 0
-  m_Name: Child - hiding in the bedroom, in the corner by the wardrobe
+  m_Name: c - hide corner pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31833,7 +31845,7 @@ GameObject:
   m_Component:
   - component: {fileID: 300446}
   m_Layer: 0
-  m_Name: Child - running to my room 1 (bedroom doorway)
+  m_Name: c - run room 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31864,7 +31876,7 @@ GameObject:
   m_Component:
   - component: {fileID: 300448}
   m_Layer: 0
-  m_Name: Child - running to my room 2
+  m_Name: c - run room 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31895,7 +31907,7 @@ GameObject:
   m_Component:
   - component: {fileID: 300450}
   m_Layer: 0
-  m_Name: Child - running to my room 3
+  m_Name: c - run room 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31926,7 +31938,7 @@ GameObject:
   m_Component:
   - component: {fileID: 300452}
   m_Layer: 0
-  m_Name: Child - peeking out of the bedroom door
+  m_Name: c - doorway peek pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31957,7 +31969,7 @@ GameObject:
   m_Component:
   - component: {fileID: 300454}
   m_Layer: 0
-  m_Name: Daddy - kneeling in front of the child (what I needed)
+  m_Name: d - kneel down (unused)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31988,7 +32000,7 @@ GameObject:
   m_Component:
   - component: {fileID: 300456}
   m_Layer: 0
-  m_Name: Look here - Mummy and Daddy (fight)
+  m_Name: look - fight spot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -32019,7 +32031,7 @@ GameObject:
   m_Component:
   - component: {fileID: 300458}
   m_Layer: 0
-  m_Name: Look here - the box in my hands (ending)
+  m_Name: look - box end spot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -32050,7 +32062,7 @@ GameObject:
   m_Component:
   - component: {fileID: 300465}
   m_Layer: 0
-  m_Name: Daddy - inside lift, in front of the child
+  m_Name: d - lift face kid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -35253,7 +35265,7 @@ GameObject:
   m_Component:
   - component: {fileID: 454046530}
   m_Layer: 0
-  m_Name: Child - flashback starts here, a few steps back in the hallway
+  m_Name: c - flashback walk start
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -35442,7 +35454,7 @@ GameObject:
   m_Component:
   - component: {fileID: 581102482}
   m_Layer: 0
-  m_Name: Look here - the half-packed flat (opening)
+  m_Name: look - packed room spot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36231,7 +36243,7 @@ GameObject:
   m_Component:
   - component: {fileID: 585402537}
   m_Layer: 0
-  m_Name: Daddy - a few steps down the corridor (then it fades into the lift)
+  m_Name: d - corridor stop (unused)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36262,7 +36274,7 @@ GameObject:
   m_Component:
   - component: {fileID: 442027632}
   m_Layer: 0
-  m_Name: Mommy - turned left inside the room, out of sight (then the door slams)
+  m_Name: m - gone left pos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

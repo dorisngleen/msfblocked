@@ -40,7 +40,7 @@ You can rename these or add more. They are just text in each beat's **Characters
 
 ## Moving the waypoints onto the real layout
 
-Everything the story needs to know about positions lives under **Waypoints**. Each one is an empty object named after what it is for (`Child - at dining table`, `Daddy - peeking in doorway`, `Mommy - front door`, ...). Move and rotate them so they sit on the friend's floor. The blue arrow (Z) is the way the person faces.
+Everything the story needs to know about positions lives under **Waypoints**. Each one is an empty object named with who it's for and a short note: `t -` the teen, `c -` the child, `d -` Daddy, `m -` Mommy, `look -` a spot the view turns to (e.g. `t - open box pos`, `c - watch fight pos`, `m - side door pos`). Names marked `(unused)` aren't used by the story any more. Move and rotate them so they sit on the friend's floor. The blue arrow (Z) is the way the person faces.
 
 - Child waypoints are where the **child's feet** go. The eyes are put 1.1 m above that (set on the `PlayerRig` component, `Child Eye Height`).
 - Then re-wire anything that's real in the friend's scene:

@@ -475,7 +475,7 @@ namespace ChildPOV
                 var last = new List<Transform> { beat.glidePath[beat.glidePath.Count - 1] };
                 yield return player.GlideAlong(last, 0.8f, false);
             }
-            StopPull();
+            // still holding hands: the hand is let go when the beat ends (side by side at the lift until then)
         }
 
         IEnumerator TugWhile(StoryBeat beat, HashSet<string> running)
