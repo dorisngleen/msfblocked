@@ -11,7 +11,7 @@ namespace ChildPOV
     {
         [Tooltip("Where the lid ends up, lying on the table beside the box.")]
         public Transform openSpot;
-        public float seconds = 0.9f;
+        public float seconds = 1.3f;
         public AudioClip openSound;
 
         Vector3 _closedPos; Quaternion _closedRot; bool _saved;
@@ -39,15 +39,24 @@ namespace ChildPOV
             StartCoroutine(Lift());
         }
 
-        IEnumerator Move(Vector3 b, Quaternion rb, float delay, float dur, float tilt)
+        [Tooltip("How high the lid lifts straight up before it moves sideways (m above the higher end), so its rim never cuts through the box.")]
+        public float liftHeight = 0.3f;
+
+        // Straight up until clear of the box, across (turning over on the way), then straight down.
+        // The lid never moves sideways while it is low, so it can't pass through the box.
+        IEnumerator Move(Vector3 b, Quaternion rb, float delay, float dur, float unusedTilt = 0f)
         {
             if (delay > 0) yield return new WaitForSeconds(delay);
             Vector3 a = transform.position; Quaternion ra = transform.rotation;
+            float h = Mathf.Max(a.y, b.y) + liftHeight;
+            Vector3 a2 = new Vector3(a.x, h, a.z), b2 = new Vector3(b.x, h, b.z);
             for (float t = 0; t < dur; t += Time.deltaTime)
             {
-                float k = Mathf.SmoothStep(0f, 1f, t / dur);
-                Vector3 p = Vector3.Lerp(a, b, k) + Vector3.up * Mathf.Sin(k * Mathf.PI) * 0.1f;
-                transform.SetPositionAndRotation(p, Quaternion.Slerp(ra, rb, k) * Quaternion.Euler(Mathf.Sin(k * Mathf.PI) * tilt, 0, 0));
+                float k = t / dur; Vector3 p; Quaternion r;
+                if (k < 0.3f) { float u = Mathf.SmoothStep(0f, 1f, k / 0.3f); p = Vector3.Lerp(a, a2, u); r = ra; }
+                else if (k < 0.7f) { float u = Mathf.SmoothStep(0f, 1f, (k - 0.3f) / 0.4f); p = Vector3.Lerp(a2, b2, u); r = Quaternion.Slerp(ra, rb, u); }
+                else { float u = Mathf.SmoothStep(0f, 1f, (k - 0.7f) / 0.3f); p = Vector3.Lerp(b2, b, u); r = rb; }
+                transform.SetPositionAndRotation(p, r);
                 yield return null;
             }
             transform.SetPositionAndRotation(b, rb);
@@ -56,17 +65,7 @@ namespace ChildPOV
         IEnumerator Lift()
         {
             if (openSpot == null) yield break;
-            Vector3 a = transform.position, b = openSpot.position;
-            Quaternion ra = transform.rotation, rb = openSpot.rotation;
-            for (float t = 0; t < seconds; t += Time.deltaTime)
-            {
-                float k = Mathf.SmoothStep(0f, 1f, t / seconds);
-                // up off the box, over, and down beside it, tilting as it goes
-                Vector3 p = Vector3.Lerp(a, b, k) + Vector3.up * Mathf.Sin(k * Mathf.PI) * 0.12f;
-                transform.SetPositionAndRotation(p, Quaternion.Slerp(ra, rb, k) * Quaternion.Euler(Mathf.Sin(k * Mathf.PI) * 35f, 0, 0));
-                yield return null;
-            }
-            transform.SetPositionAndRotation(b, rb);
+            yield return Move(openSpot.position, openSpot.rotation, 0f, seconds);
         }
     }
 }

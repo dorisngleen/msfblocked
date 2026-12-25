@@ -10,6 +10,7 @@ namespace ChildPOV
     ///  - Talking: the mouth opens and closes (Mouth Open sets how wide).
     ///  - Shout, Push, Grab, PressButton: one-off moves.
     ///  - Stomp: heavy, fast, arm-pumping stomping walk with the head down.
+    ///  - HandsOnHips (until HandsDown, Calm, or he takes the child's hand): both fists on his hips, elbows out, leaning in.
     ///  - Hold Target: the right arm reaches for something (Daddy holding the child's hand).
     /// StoryActor plays these when a beat fires the trigger of the same name, and when the character speaks.
     /// </summary>
@@ -30,6 +31,7 @@ namespace ChildPOV
         float _stompUntil;
         float _holdWeight, _angryWeight, _talkWeight, _stompWeight;
         bool _angry;
+        bool _hips; float _hipsWeight;
         bool _despair, _kneel, _cry; float _despairWeight;
         float _talkUntil; bool _shouting;
         float _switchAt; int _arms;   // 0 = right hand, 1 = left hand, 2 = both
@@ -72,7 +74,7 @@ namespace ChildPOV
         {
             UpdateHiddenHand(false);
             _angry = false; _gesture = null; _talkUntil = 0; _stompUntil = 0; _despair = false; _kneel = false; _cry = false; _despairWeight = 0;
-            _angryWeight = _talkWeight = _stompWeight = 0;
+            _angryWeight = _talkWeight = _stompWeight = 0; _hips = false; _hipsWeight = 0;
             if (animator) animator.speed = 1f;
         }
 
@@ -82,12 +84,14 @@ namespace ChildPOV
             switch (gesture)
             {
                 case "Angry": _angry = true; return true;
-                case "Despair": _despair = true; _kneel = false; _cry = false; _angry = false; return true;
-                case "Cry": _despair = true; _kneel = false; _cry = true; _angry = false; return true;
-                case "Kneel": _despair = true; _kneel = true; _cry = false; _angry = false; return true;
+                case "Despair": _hips = false; _despair = true; _kneel = false; _cry = false; _angry = false; return true;
+                case "Cry": _hips = false; _despair = true; _kneel = false; _cry = true; _angry = false; return true;
+                case "Kneel": _hips = false; _despair = true; _kneel = true; _cry = false; _angry = false; return true;
                 case "Stand": _despair = false; return true;
                 case "WipeFace": _length = 1.8f; break;
-                case "Calm": _angry = false; return true;
+                case "Calm": _angry = false; _hips = false; return true;
+                case "HandsOnHips": _hips = true; _angry = true; return true;
+                case "HandsDown": _hips = false; return true;
                 case "Stomp": _stompUntil = Time.time + 6f; return true;
                 case "Shout": _length = 1.4f; break;
                 case "Push": _length = 0.7f; break;
@@ -126,6 +130,9 @@ namespace ChildPOV
             _angryWeight = Mathf.MoveTowards(_angryWeight, _angry ? 1f : 0f, dt * 2f);
             _stompWeight = Mathf.MoveTowards(_stompWeight, stomping ? 1f : 0f, dt * 5f);
             _holdWeight = Mathf.MoveTowards(_holdWeight, holdTarget ? 1f : 0f, dt * 3f);
+            if (holdTarget) _hips = false;   // he lets go of his hips to take the child's hand
+            _hipsWeight = Mathf.MoveTowards(_hipsWeight, _hips ? 1f : 0f, dt * 3f);
+            float freeArms = 1f - _hipsWeight;   // the angry arm-waving gives way to the hands-on-hips pose
 
             UpdateMouth(talking, now);
             if (animator == null || !animator.isHuman) return;
@@ -151,7 +158,7 @@ namespace ChildPOV
                 // ---- angry stance while listening: tense, arms held stiff, small fidgets ----
                 if (_angryWeight > 0f)
                 {
-                    float w = _angryWeight * (1f - _talkWeight) * 0.6f;
+                    float w = _angryWeight * (1f - _talkWeight) * 0.6f * freeArms;
                     Bend(HumanBodyBones.Spine, right, 4f * w);
                     Aim(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, (-up + right * 0.35f + fwd * 0.1f).normalized, w);
                     Aim(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, (-up - right * 0.35f + fwd * 0.1f).normalized, w);
@@ -168,7 +175,7 @@ namespace ChildPOV
                         _arms = next == _arms ? (next + 1) % 3 : next;
                         _switchAt = Time.time + Random.Range(0.8f, 1.6f);
                     }
-                    float w = _talkWeight * armMovement * (_shouting ? 1f : 0.65f);
+                    float w = _talkWeight * armMovement * (_shouting ? 1f : 0.65f) * freeArms;
                     float a = now * (_shouting ? 4.6f : 3.2f);
                     Vector3 r = (fwd * 0.75f + right * (0.25f + 0.55f * Mathf.Sin(a)) + up * (0.15f + 0.45f * Mathf.Abs(Mathf.Sin(a * 0.7f + 1f)))).normalized;
                     Vector3 l = (fwd * 0.75f - right * (0.25f + 0.55f * Mathf.Sin(a * 0.83f + 2f)) + up * (0.05f + 0.4f * Mathf.Abs(Mathf.Sin(a * 0.6f)))).normalized;
@@ -184,6 +191,9 @@ namespace ChildPOV
                     Bend(HumanBodyBones.Head, up, 6f * w * Mathf.Sin(a * 1.7f));
                 }
             }
+
+            // ---- hands on hips: fists on the sides of the hips (just outside the body), elbows out and a little back ----
+            if (_hipsWeight > 0f) HandsOnHips(Mathf.SmoothStep(0f, 1f, _hipsWeight), fwd, right, up);
 
             // ---- crouched down, head in his hands (after Mommy storms out) ----
             _despairWeight = Mathf.MoveTowards(_despairWeight, _despair ? 1f : 0f, dt * 1.1f);
@@ -356,6 +366,32 @@ namespace ChildPOV
             TwoBone(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, face + right * 0.065f * s, -up + fwd * 0.2f + right * 0.7f, w);
             Aim(HumanBodyBones.LeftHand, HumanBodyBones.LeftMiddleProximal, (up + right * 0.25f + fwd * 0.1f).normalized, w * 0.8f);
             Aim(HumanBodyBones.RightHand, HumanBodyBones.RightMiddleProximal, (up - right * 0.25f + fwd * 0.1f).normalized, w * 0.8f);
+        }
+
+        [Tooltip("Hands on hips: how far out from the middle of the hips the hands sit (m, for a 1.55 m-tall head). Raise it if the hands sink into the body.")]
+        public float hipsHandOut = 0.175f;
+        [Tooltip("Hands on hips: how far above the hip bone the hands sit (m).")]
+        public float hipsHandUp = 0.1f;
+
+        void HandsOnHips(float w, Vector3 fwd, Vector3 right, Vector3 up)
+        {
+            var hips = animator.GetBoneTransform(HumanBodyBones.Hips);
+            if (hips == null) return;
+            float s = BodyScale();
+            Bend(HumanBodyBones.Spine, right, 6f * w);    // leans in towards the child
+            Bend(HumanBodyBones.Head, right, 10f * w);    // glaring down
+            for (int sd = -1; sd <= 1; sd += 2)
+            {
+                bool left = sd < 0; Vector3 side = right * sd;
+                Vector3 target = hips.position + side * hipsHandOut * s + up * hipsHandUp * s;
+                Vector3 elbow = side - fwd * 0.35f;
+                if (left) TwoBone(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, HumanBodyBones.LeftHand, target, elbow, w);
+                else TwoBone(HumanBodyBones.RightUpperArm, HumanBodyBones.RightLowerArm, HumanBodyBones.RightHand, target, elbow, w);
+                // the back of the hand faces out, fingers pointing forward and down along the hip
+                Vector3 fingers = (fwd * 0.55f - up * 0.75f - side * 0.15f).normalized;
+                if (left) Aim(HumanBodyBones.LeftHand, HumanBodyBones.LeftMiddleProximal, fingers, w * 0.9f);
+                else Aim(HumanBodyBones.RightHand, HumanBodyBones.RightMiddleProximal, fingers, w * 0.9f);
+            }
         }
 
         void Cry(float w, float now, Vector3 fwd, Vector3 right, Vector3 up)

@@ -185,7 +185,7 @@ namespace ChildPOV
             var col = root.AddComponent<BoxCollider>(); col.isTrigger = true; col.size = new Vector3(w, h, 0.02f);
             var canvas = UIKit.MakeCanvas("Button", root.transform, Vector3.zero, new Vector2(400, 110), w / 400f, 120);
             pill = UIKit.Panel("Pill", canvas.transform, UIKit.Rounded, gold, new Vector2(400, 110), Vector2.zero, sliced: true);
-            pill.pixelsPerUnitMultiplier = 0.45f;   // fully round ends
+            pill.pixelsPerUnitMultiplier = 40f / (110 * 0.5f);   // a true pill, like Begin: the rounded corners are exactly half the height
             label = UIKit.Label("Text", canvas.transform, UIKit.Bold, 46, new Color(0.1f, 0.08f, 0.05f), TextAnchor.MiddleCenter, new Vector2(400, 110), Vector2.zero);
             label.text = "Continue  \u203A";
             UIOnTop.Apply(label);
