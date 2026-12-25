@@ -284,7 +284,7 @@ namespace ChildPOV
                 if (fader && !_black) yield return fader.FadeOut(fs);
                 _black = true;
                 if (fader) fader.HideCard();
-                yield return _screens.Show(beat.screen, player.head, echo, beat.cardSeconds, () => _skip);
+                yield return _screens.Show(beat.screen, player.head, echo, beat.cardSeconds, () => _skip, EchoClips(beat));
                 echo = null;
             }
             if (!string.IsNullOrEmpty(echo)) cardList.Add(echo);
@@ -365,7 +365,7 @@ namespace ChildPOV
             if (!string.IsNullOrEmpty(beat.empathyGuide) && !_skip)
             {
                 if (subtitles) subtitles.Hide();
-                yield return _bell.Run(player, _interactor, beat.empathyGuide, () => _skip);
+                yield return _bell.Run(player, _interactor, beat.empathyGuide, () => _skip, beat.empathyGuideClip);
             }
 
             if (_skip) { StopBeatRoutines(); FinishInstantly(beat); }
@@ -377,10 +377,21 @@ namespace ChildPOV
 
         // ---------- pieces ----------
 
-        StoryBeat _lookBeat;
+        StoryBeat _lookBeat, _lookRunning;
+        Transform _lookTarget;
         IEnumerator LookAtWhileBeat(StoryBeat beat, Transform target)
         {
-            while (target && player && _lookBeat == beat) { player.LookTowards(target.position, 1.5f); yield return null; }
+            _lookTarget = target; _lookRunning = beat;
+            while (_lookTarget && player && _lookBeat == beat) { player.LookTowards(_lookTarget.position, 1.5f); yield return null; }
+            if (_lookRunning == beat) _lookRunning = null;
+        }
+
+        /// <summary>A line's Look At: turn the view to it (the beat's own look comes back after the last line).</summary>
+        void LookForLine(StoryBeat beat, Transform target)
+        {
+            if (target == null || _lookBeat != beat) return;
+            if (_lookRunning == beat) _lookTarget = target;
+            else StartBeatRoutine(LookAtWhileBeat(beat, target));
         }
 
         IEnumerator RunCues(StoryBeat beat)
@@ -471,9 +482,11 @@ namespace ChildPOV
 
         IEnumerator RunDialogue(StoryBeat beat)
         {
+            bool lineLooks = false;
             foreach (var line in beat.lines)
             {
-                if (_skip) yield break;
+                if (_skip) break;
+                if (line.lookAt) { LookForLine(beat, line.lookAt); lineLooks = true; }
                 if (line.delayBefore > 0) yield return new WaitForSeconds(line.delayBefore);
                 bool hasText = !string.IsNullOrEmpty(line.text);
                 bool parent = line.speaker == Speaker.Daddy || line.speaker == Speaker.Mommy;
@@ -509,6 +522,8 @@ namespace ChildPOV
                 _skipLine = false;
                 if (subtitles) subtitles.Hide();
             }
+            // back to the beat's own look (or free)
+            if (lineLooks && _lookBeat == beat && _lookRunning == beat) _lookTarget = beat.desktopLookAt;
         }
 
         IEnumerator WaitForAdvance(StoryBeat beat)
@@ -516,6 +531,11 @@ namespace ChildPOV
             float t = 0, lookDown = 0;
             if (beat.advanceWhen == AdvanceWhen.PlayerInteracts && beat.interactTarget)
             {
+                if (beat.interactAfterSeconds > 0f)
+                {
+                    beat.interactTarget.Available = false;
+                    float w = 0; while (w < beat.interactAfterSeconds && !_skip) { w += Time.deltaTime; yield return null; }
+                }
                 beat.interactTarget.Available = true;
                 if (_interactor && beat.hintAfterSeconds <= 0f && !string.IsNullOrEmpty(beat.interactHint)) _interactor.SetHint(beat.interactHint);
             }
@@ -553,6 +573,23 @@ namespace ChildPOV
         // ---------- helpers ----------
 
         /// <summary>The lines of a beat's Choice Echoes that match what the player chose, joined into one card.</summary>
+        /// <summary>The voiceovers of the echo lines that match the player's choices, in the same order as EchoText.</summary>
+        List<AudioClip> EchoClips(StoryBeat beat)
+        {
+            var list = new List<AudioClip>();
+            if (beat.choiceEchoes == null) return list;
+            for (int i = 0; i < beat.choiceEchoes.Length; i++)
+            {
+                string e = beat.choiceEchoes[i];
+                if (string.IsNullOrEmpty(e)) continue;
+                int bar = e.IndexOf('|'), eq = e.IndexOf('=');
+                if (bar < 0 || eq < 0 || eq > bar) continue;
+                if (Choice(e.Substring(0, eq).Trim()) != e.Substring(eq + 1, bar - eq - 1).Trim()) continue;
+                list.Add(beat.choiceEchoClips != null && i < beat.choiceEchoClips.Length ? beat.choiceEchoClips[i] : null);
+            }
+            return list;
+        }
+
         string EchoText(StoryBeat beat)
         {
             if (beat.choiceEchoes == null || beat.choiceEchoes.Length == 0) return null;

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace ChildPOV
 {
-    public enum ScreenKind { None, Start, Warning, EndMessage, ForParents }
+    public enum ScreenKind { None, Start, Warning, EndMessage, ForParents, Choices }
 
     /// <summary>
     /// The full screens of "In My Little Shoes": the start screen (logo, Begin), the warning (I'm ready),
@@ -24,6 +24,10 @@ namespace ChildPOV
         public float unit = 0.001f;
         public Color gold = new Color(1f, 0.796f, 0.278f);
         public Color cream = new Color(0.965f, 0.937f, 0.894f);
+
+        [Tooltip("The screens stay in view: if the player turns more than Follow Angle away, the screen glides back in front.")]
+        public bool followView = true;
+        [Range(10f, 60f)] public float followAngle = 30f;
 
         [Header("Voiceovers (optional: drag a recording in and it plays when that screen shows)")]
         public AudioClip startVoice;
@@ -44,39 +48,36 @@ namespace ChildPOV
         [TextArea(2, 4)] public string warningStop = "To stop at any time, <color=#FFCB47><b>hold both grip buttons for 2 seconds.</b></color>";
         public string readyLabel = "I'm ready";
 
+        [Header("What you chose")]
+        [Tooltip("Seconds between the lines appearing (each waits longer if its voiceover is longer).")]
+        public float lineSeconds = 2f;
+        public string choicesButton = "Continue";
+
         [Header("End message")]
-        [TextArea(2, 4)] public string endMessage = "Too little to explain.\nNot too little to feel.";
+        [TextArea(2, 4)] public string endMessage = "Too young to explain.\nNever too young to feel.";
+        [Tooltip("Also show a line for each thing the player chose (the end beat's Choice Echoes) under the message.")]
+        public bool showChoiceLines = false;
 
         [Header("For parents")]
-        public string parentsTitle = "After a fight";
-        public string[] tipTitles = { "Go to them", "Get down low", "Tell them" };
-        [TextArea(2, 4)] public string[] tipWords = { "Don't wait for your child to come to you.", "Kneel until you are at their height.", "\"This is not your fault. We both love you.\"" };
-        public string supportLead = "Need someone to talk to?";
-        [Tooltip("PLACEHOLDER: replace with the support contact confirmed by MSF.")]
-        public string supportContact = "[MSF support contact goes here]";
-        public string thanks = "Thank you. You can take off the headset now.";
+        public string parentsTitle = "SUPPORTING A CHILD AFTER A CONFLICT";
+        public string[] tipTitles = { "Initiate Contact", "Connect at Eye Level", "Offer Reassurance" };
+        [TextArea(2, 4)] public string[] tipWords = { "Take the first step\u2014do not wait for your child to approach you.", "Kneel down until you are at their height.", "Speak gently: \u201CThis is not your fault. We both love you.\u201D" };
+        public string thanks = "Thank you. You may remove the headset now.";
 
         readonly List<Graphic> _fade = new List<Graphic>();
         readonly List<float> _alpha = new List<float>();
+        readonly List<Graphic> _lines = new List<Graphic>();
 
         /// <summary>Show a screen and wait: until its button is used (Start, Warning), or for the given seconds (the end screens).</summary>
-        public IEnumerator Show(ScreenKind kind, Transform head, string choiceLines, float seconds, Func<bool> skip)
+        public IEnumerator Show(ScreenKind kind, Transform head, string choiceLines, float seconds, Func<bool> skip, IList<AudioClip> lineClips = null)
         {
             if (kind == ScreenKind.None || head == null) yield break;
-            _fade.Clear(); _alpha.Clear();
+            _fade.Clear(); _alpha.Clear(); _lines.Clear();
             var root = new GameObject("Screen: " + kind); ChoiceCards.Track(root);
-            Vector3 fwd = head.forward; fwd.y = 0; if (fwd.sqrMagnitude < 1e-4f) fwd = Vector3.forward; fwd.Normalize();
-            // come closer (and smaller, so it looks the same) if a wall is in the way, so the buttons can always be pointed at
-            Quaternion rot = Quaternion.LookRotation(fwd, Vector3.up);
-            float d = distance;
-            foreach (float x in new[] { 0f, -0.8f, 0.8f })
-            {
-                Vector3 to = rot * new Vector3(x, 0f, distance); float len = to.magnitude;
-                if (Physics.Raycast(head.position, to / len, out var hit, len + 0.1f, ~0, QueryTriggerInteraction.Ignore))
-                    d = Mathf.Min(d, Mathf.Max(0.5f, (hit.distance - 0.1f) * distance / len));
-            }
-            root.transform.SetPositionAndRotation(head.position + fwd * d, rot);
-            root.transform.localScale = Vector3.one * (d / distance);
+            Spot(head, out var p0, out var r0, out var s0);
+            root.transform.SetPositionAndRotation(p0, r0);
+            root.transform.localScale = Vector3.one * s0;
+            _gliding = false;
             var canvas = UIKit.MakeCanvas("Screen", root.transform, Vector3.zero, new Vector2(1600, 900), unit, 130);
             Transform c = canvas.transform;
 
@@ -87,8 +88,14 @@ namespace ChildPOV
                 case ScreenKind.Warning: button = BuildWarning(c, root.transform, out pill); break;
                 case ScreenKind.EndMessage: BuildEnd(c, choiceLines); break;
                 case ScreenKind.ForParents: BuildParents(c); break;
+                case ScreenKind.Choices: button = BuildChoices(c, root.transform, choiceLines, out pill); break;
             }
             foreach (var g in _fade) { _alpha.Add(g.color.a); UIOnTop.Apply(g); }
+            // the choice lines start hidden and appear one by one
+            var lineIdx = new List<int>();
+            foreach (var l in _lines) { int i = _fade.IndexOf(l); if (i >= 0) { lineIdx.Add(i); } }
+            var lineFull = new List<float>();
+            foreach (int i in lineIdx) { lineFull.Add(_alpha[i]); _alpha[i] = 0f; }
 
             AudioClip voice = kind == ScreenKind.Start ? startVoice : kind == ScreenKind.Warning ? warningVoice
                             : kind == ScreenKind.EndMessage ? endMessageVoice : forParentsVoice;
@@ -101,6 +108,28 @@ namespace ChildPOV
                 seconds = Mathf.Max(seconds, voice.length + 1.5f);   // the timed screens stay up until the voice has finished
             }
             yield return FadeAll(0f, 1f, 0.6f);
+            if (kind == ScreenKind.Choices)
+            {
+                yield return new WaitForSeconds(0.4f);
+                for (int n = 0; n < lineIdx.Count && !(skip != null && skip()); n++)
+                {
+                    AudioClip clip = lineClips != null && n < lineClips.Count ? lineClips[n] : null;
+                    if (clip)
+                    {
+                        if (src == null) { src = gameObject.GetComponent<AudioSource>(); if (src == null) { src = gameObject.AddComponent<AudioSource>(); src.playOnAwake = false; src.spatialBlend = 0f; } }
+                        src.PlayOneShot(clip, voiceVolume);
+                    }
+                    float wait = Mathf.Max(lineSeconds, clip ? clip.length + 0.3f : 0f);
+                    for (float s = 0; s < wait && !(skip != null && skip()); s += Time.deltaTime)
+                    {
+                        _alpha[lineIdx[n]] = lineFull[n] * Mathf.Clamp01(s / 0.6f); Set(1f);
+                        Follow(root.transform, head);
+                        yield return null;
+                    }
+                    _alpha[lineIdx[n]] = lineFull[n]; Set(1f);
+                }
+                if (button) { button.gameObject.SetActive(true); foreach (var g in button.GetComponentsInChildren<Graphic>(true)) UIOnTop.Apply(g); }
+            }
             if (button)
             {
                 yield return new WaitForSeconds(0.6f);   // so a press from the last visitor doesn't skip it
@@ -109,6 +138,7 @@ namespace ChildPOV
                 while (!button.WasUsed && !(skip != null && skip()))
                 {
                     t += Time.deltaTime;
+                    Follow(root.transform, head);
                     bool hi = button.Highlighted;
                     button.transform.localScale = Vector3.one * Mathf.MoveTowards(button.transform.localScale.x, hi ? 1.08f : 1f, Time.deltaTime * 1.5f);
                     if (pill) pill.color = hi ? new Color(1f, 0.88f, 0.5f) : gold;
@@ -118,12 +148,50 @@ namespace ChildPOV
             else
             {
                 float t = 0f;
-                while (t < seconds && !(skip != null && skip())) { t += Time.deltaTime; yield return null; }
+                while (t < seconds && !(skip != null && skip())) { t += Time.deltaTime; Follow(root.transform, head); yield return null; }
             }
             if (src && src.isPlaying && (skip != null && skip())) src.Stop();
             yield return FadeAll(1f, 0f, 0.5f);
             if (src && src.isPlaying && src.clip == voice) src.Stop();
             Destroy(root);
+        }
+
+        bool _gliding; Vector3 _toPos; Quaternion _toRot; float _toScale;
+
+        /// <summary>Where the screen goes: straight ahead (level), closer and smaller if a wall is in the way, so the buttons can always be pointed at.</summary>
+        void Spot(Transform head, out Vector3 pos, out Quaternion rot, out float scale)
+        {
+            Vector3 fwd = head.forward; fwd.y = 0; if (fwd.sqrMagnitude < 1e-4f) fwd = Vector3.forward; fwd.Normalize();
+            rot = Quaternion.LookRotation(fwd, Vector3.up);
+            float d = distance;
+            foreach (float x in new[] { 0f, -0.8f, 0.8f })
+            {
+                Vector3 to = rot * new Vector3(x, 0f, distance); float len = to.magnitude;
+                if (Physics.Raycast(head.position, to / len, out var hit, len + 0.1f, ~0, QueryTriggerInteraction.Ignore))
+                    d = Mathf.Min(d, Mathf.Max(0.5f, (hit.distance - 0.1f) * distance / len));
+            }
+            pos = head.position + fwd * d; scale = d / distance;
+        }
+
+        /// <summary>Keeps the screen in view: if the player turns away (or walks off), it glides back in front. Otherwise it holds still, so a button can be pointed at.</summary>
+        void Follow(Transform root, Transform head)
+        {
+            if (!followView || head == null) return;
+            if (!_gliding)
+            {
+                Vector3 f = head.forward; f.y = 0; Vector3 to = root.position - head.position; to.y = 0;
+                bool away = f.sqrMagnitude > 1e-4f && Vector3.Angle(f, to) > followAngle;
+                bool moved = Mathf.Abs(to.magnitude - distance * root.localScale.x) > 0.5f;
+                if (away || moved) { _gliding = true; Spot(head, out _toPos, out _toRot, out _toScale); }
+            }
+            if (_gliding)
+            {
+                float k = 1f - Mathf.Exp(-Time.deltaTime * 4f);
+                root.position = Vector3.Lerp(root.position, _toPos, k);
+                root.rotation = Quaternion.Slerp(root.rotation, _toRot, k);
+                root.localScale = Vector3.one * Mathf.Lerp(root.localScale.x, _toScale, k);
+                if ((root.position - _toPos).sqrMagnitude < 0.0004f && Quaternion.Angle(root.rotation, _toRot) < 1f) _gliding = false;
+            }
         }
 
         IEnumerator FadeAll(float from, float to, float seconds)
@@ -209,33 +277,57 @@ namespace ChildPOV
             return Button(c, root, readyLabel, new Vector2(0, -190), new Vector2(316, 96), out pill);
         }
 
+        /// <summary>What you chose: one line for each choice, appearing one after another, then a button to the end board.</summary>
+        StoryInteractable BuildChoices(Transform c, Transform root, string choiceLines, out Image pill)
+        {
+            Pic("Background", c, "screen_bg", new Vector2(1600, 900), Vector2.zero);
+            var lines = string.IsNullOrEmpty(choiceLines) ? new string[0] : choiceLines.Split(new[] { "\n\n" }, StringSplitOptions.RemoveEmptyEntries);
+            float step = 120f, top = (lines.Length - 1) * step * 0.5f + 70f;
+            for (int i = 0; i < lines.Length; i++)
+                _lines.Add(Words("Line " + (i + 1), c, UIKit.Hand, 58, Color.white, TextAnchor.MiddleCenter, new Vector2(1450, 110), new Vector2(0, top - i * step), lines[i].Trim()));
+            var b = Button(c, root, choicesButton, new Vector2(0, -300), new Vector2(300, 96), out pill);
+            b.gameObject.SetActive(false);   // appears after the last line
+            return b;
+        }
+
+        /// <summary>The end board: the message, a thin line, then what parents can do after a fight.</summary>
         void BuildEnd(Transform c, string choiceLines)
         {
             Pic("Background", c, "screen_bg", new Vector2(1600, 900), Vector2.zero);
-            Pic("Heart", c, "heart_4", new Vector2(250, 250), new Vector2(0, 230));
-            Words("Message", c, UIKit.Hand, 84, Color.white, TextAnchor.MiddleCenter, new Vector2(1400, 220), new Vector2(0, 0), endMessage);
-            if (!string.IsNullOrEmpty(choiceLines))
-                Words("What I Chose", c, UIKit.Regular, 32, new Color(0.85f, 0.81f, 0.75f), TextAnchor.UpperCenter, new Vector2(1300, 280), new Vector2(0, -280), choiceLines);
+            bool lines = showChoiceLines && !string.IsNullOrEmpty(choiceLines);
+            Words("Message", c, UIKit.Hand, 84, Color.white, TextAnchor.MiddleCenter, new Vector2(1400, 200), new Vector2(0, lines ? 300 : 255), endMessage);
+            if (lines)
+                Words("What I Chose", c, UIKit.Regular, 26, new Color(0.85f, 0.81f, 0.75f), TextAnchor.MiddleCenter, new Vector2(1300, 110), new Vector2(0, 150), choiceLines.Replace("\n\n", "\n"));
+            Add(UIKit.Panel("Divider", c, null, new Color(1f, 1f, 1f, 0.22f), new Vector2(140, 2), new Vector2(0, lines ? 82 : 115)));
+            Words("Heading", c, UIKit.Regular, 28, new Color(0.78f, 0.75f, 0.71f), TextAnchor.MiddleCenter, new Vector2(1400, 50), new Vector2(0, 20), parentsTitle);
+            Tips(c, -135f, 190f, 46, 30);
+            Words("Thanks", c, UIKit.Regular, 30, new Color(0.78f, 0.75f, 0.71f), TextAnchor.MiddleCenter, new Vector2(1400, 50), new Vector2(0, -345), thanks);
         }
 
-        void BuildParents(Transform c)
+        void Tips(Transform c, float y, float h, int titleSize, int wordSize)
         {
-            Pic("Background", c, "screen_bg", new Vector2(1600, 900), Vector2.zero);
-            Words("Title", c, UIKit.Hand, 76, Color.white, TextAnchor.MiddleCenter, new Vector2(1400, 100), new Vector2(0, 300), parentsTitle);
             int n = Mathf.Min(tipTitles.Length, tipWords.Length);
-            float w = 456, gap = 28, x0 = -(n * w + (n - 1) * gap) * 0.5f + w * 0.5f;
+            float w = 474, gap = 30, x0 = -(n * w + (n - 1) * gap) * 0.5f + w * 0.5f;
             for (int i = 0; i < n; i++)
             {
                 float x = x0 + i * (w + gap);
-                var card = Add(UIKit.Panel("Tip " + (i + 1), c, UIKit.Rounded, new Color(0.173f, 0.149f, 0.125f), new Vector2(w, 256), new Vector2(x, 112), sliced: true));
-                card.pixelsPerUnitMultiplier = 0.6f;
-                Words("Tip Title " + (i + 1), c, UIKit.Hand, 54, Color.white, TextAnchor.MiddleCenter, new Vector2(w - 40, 70), new Vector2(x, 172), tipTitles[i]);
-                Words("Tip Words " + (i + 1), c, UIKit.Regular, 31, cream, TextAnchor.UpperCenter, new Vector2(w - 60, 130), new Vector2(x, 72), tipWords[i]);
+                // a thin light edge, then the card
+                var edge = Add(UIKit.Panel("Tip Edge " + (i + 1), c, UIKit.Rounded, new Color(1f, 1f, 1f, 0.12f), new Vector2(w + 4, h + 4), new Vector2(x, y), sliced: true));
+                edge.pixelsPerUnitMultiplier = 0.9f;
+                var card = Add(UIKit.Panel("Tip " + (i + 1), c, UIKit.Rounded, new Color(0.17f, 0.155f, 0.14f, 0.96f), new Vector2(w, h), new Vector2(x, y), sliced: true));
+                card.pixelsPerUnitMultiplier = 0.9f;
+                Words("Tip Title " + (i + 1), c, UIKit.Hand, titleSize, Color.white, TextAnchor.MiddleCenter, new Vector2(w - 30, 60), new Vector2(x, y + h * 0.5f - 46f), tipTitles[i]);
+                Words("Tip Words " + (i + 1), c, UIKit.Regular, wordSize, new Color(0.85f, 0.82f, 0.78f), TextAnchor.UpperCenter, new Vector2(w - 50, 100), new Vector2(x, y + h * 0.5f - 84f - 50f), tipWords[i]);
             }
-            Pic("Support Frame", c, "dashed_frame", new Vector2(1420, 100), new Vector2(0, -150));
-            Words("Support", c, UIKit.Bold, 32, Color.white, TextAnchor.MiddleCenter, new Vector2(1380, 90), new Vector2(0, -150),
-                  supportLead + "   <color=#FFCB47>" + supportContact + "</color>");
-            Words("Thanks", c, UIKit.Regular, 28, new Color(0.85f, 0.81f, 0.75f), TextAnchor.MiddleCenter, new Vector2(1400, 50), new Vector2(0, -258), thanks);
+        }
+
+        /// <summary>What parents can do on its own (the end board already has it; kept for a beat set to For Parents).</summary>
+        void BuildParents(Transform c)
+        {
+            Pic("Background", c, "screen_bg", new Vector2(1600, 900), Vector2.zero);
+            Words("Title", c, UIKit.Hand, 76, Color.white, TextAnchor.MiddleCenter, new Vector2(1400, 100), new Vector2(0, 220), parentsTitle);
+            Tips(c, 0f, 256f, 54, 31);
+            Words("Thanks", c, UIKit.Regular, 28, new Color(0.85f, 0.81f, 0.75f), TextAnchor.MiddleCenter, new Vector2(1400, 50), new Vector2(0, -220), thanks);
         }
     }
 }

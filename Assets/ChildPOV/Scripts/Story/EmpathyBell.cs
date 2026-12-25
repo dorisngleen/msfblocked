@@ -19,6 +19,8 @@ namespace ChildPOV
         [Tooltip("Seconds before the prompt tells the player to tap the bell.")]
         public float promptAfter = 5f;
         public string tapPrompt = "Tap the bell to read the empathy guide";
+        [Tooltip("Volume of the guide voiceovers (each beat's Empathy Guide Clip).")]
+        [Range(0f, 1f)] public float voiceVolume = 1f;
         [Tooltip("Seconds the card shows before Continue appears.")]
         public float readSeconds = 3f;
         [Tooltip("Where the bell appears, relative to where the player is looking (m): right, up, forward.")]
@@ -63,7 +65,7 @@ namespace ChildPOV
             return p;
         }
 
-        public IEnumerator Run(PlayerRig rig, PlayerInteractor interactor, string text, System.Func<bool> cancelled = null)
+        public IEnumerator Run(PlayerRig rig, PlayerInteractor interactor, string text, System.Func<bool> cancelled = null, AudioClip voice = null)
         {
             if (string.IsNullOrEmpty(text) || rig == null || rig.head == null) yield break;
             Transform head = rig.head;
@@ -119,7 +121,9 @@ namespace ChildPOV
             var card = MakeCard(head, text, out var group);
             for (float s = 0; s < 0.35f; s += Time.deltaTime) { group.alpha = s / 0.35f; yield return null; }
             group.alpha = 1f;
-            yield return new WaitForSeconds(readSeconds);
+            if (voice) { _audio.PlayOneShot(voice, voiceVolume); }
+            float wait = voice ? Mathf.Max(readSeconds, voice.length) : readSeconds;
+            for (float w = 0; w < wait && !(cancelled != null && cancelled()); w += Time.deltaTime) yield return null;
             var next = MakeContinue(card.transform, out var pill, out var pillText);
             for (float s = 0; s < 0.25f; s += Time.deltaTime) { next.transform.localScale = Vector3.one * Mathf.SmoothStep(0.6f, 1f, s / 0.25f); yield return null; }
             float hintAt = promptAfter; t = 0f;
@@ -133,6 +137,7 @@ namespace ChildPOV
                 yield return null;
             }
             if (interactor) interactor.SetHint(null);
+            if (voice && _audio.isPlaying) _audio.Stop();
             Destroy(next.gameObject);
             for (float s = 0; s < 0.3f; s += Time.deltaTime) { group.alpha = 1f - s / 0.3f; yield return null; }
             Destroy(card);

@@ -20,10 +20,15 @@ namespace ChildPOV
             if (fadeImage) fadeImage.color = new Color(0, 0, 0, 0);
             UIOnTop.Apply(fadeImage);
             UIOnTop.Apply(cardText);
+            // the words must draw in front of the fade (same order = the nearer fade would cover them)
+            var fc = fadeImage ? fadeImage.canvas : null; var cc = cardText ? cardText.canvas : null;
+            if (fc && cc && cc != fc && cc.sortingOrder <= fc.sortingOrder) cc.sortingOrder = fc.sortingOrder + 1;
             HideCard();
         }
 
-        Font _cardFont; Color _cardColor; bool _cardSaved;
+        Font _cardFont; Color _cardColor; bool _cardSaved, _cardFit; int _cardSize, _cardMax;
+        [Tooltip("Size of short words on the white flash (like '10 years ago...').")]
+        public int memoryYearSize = 130;
 
         public void ShowCard(string text) { if (cardText) { RestoreCardStyle(); cardText.text = text; cardText.enabled = true; } }
 
@@ -31,12 +36,14 @@ namespace ChildPOV
         public void ShowMemoryCard(string text)
         {
             if (cardText == null) return;
-            if (!_cardSaved) { _cardFont = cardText.font; _cardColor = cardText.color; _cardSaved = true; }
+            if (!_cardSaved) { _cardFont = cardText.font; _cardColor = cardText.color; _cardSize = cardText.fontSize; _cardFit = cardText.resizeTextForBestFit; _cardMax = cardText.resizeTextMaxSize; _cardSaved = true; }
+            RestoreCardStyle();
+            if (text.Length <= 16) { cardText.resizeTextForBestFit = false; cardText.fontSize = memoryYearSize; }   // a few words like "10 years ago...", big
             cardText.font = UIKit.Hand; cardText.color = new Color(0.25f, 0.22f, 0.2f, 1f);
             cardText.text = text; cardText.enabled = true;
         }
 
-        void RestoreCardStyle() { if (_cardSaved && cardText) { cardText.font = _cardFont; cardText.color = _cardColor; } }
+        void RestoreCardStyle() { if (_cardSaved && cardText) { cardText.font = _cardFont; cardText.color = _cardColor; cardText.fontSize = _cardSize; cardText.resizeTextForBestFit = _cardFit; cardText.resizeTextMaxSize = _cardMax; } }
 
         /// <summary>Fade to a colour (e.g. white for the memory flash).</summary>
         public IEnumerator FadeTo(Color color, float seconds) { yield return Fade(fadeImage, color, seconds); }

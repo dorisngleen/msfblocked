@@ -28,6 +28,8 @@ namespace ChildPOV
         [Range(0f, 1f)] public float hurt = 0f;
         [Tooltip("When this line starts, the heart is mended (plasters over the cracks).")]
         public bool mendsHeart = false;
+        [Tooltip("Turn the view to this when the line starts (e.g. Daddy's face, or the shoe left behind). After the last line the view goes back to the beat's Desktop Look At, or is free again.")]
+        public Transform lookAt;
     }
 
     [Serializable]
@@ -149,10 +151,14 @@ namespace ChildPOV
         [Tooltip("Cards on black that look back at what the player chose. One per line: 'fight=hide | You hid. You still heard everything.' " +
                  "All the matching lines are shown together on one card, before this beat's Cards.")]
         [TextArea(1, 3)] public string[] choiceEchoes = new string[0];
+        [Tooltip("Optional voiceover for each Choice Echo, in the same order: plays when that line appears.")]
+        public AudioClip[] choiceEchoClips = new AudioClip[0];
 
         [Header("Empathy guide")]
         [Tooltip("When this beat ends, a bell appears and the story waits until the player taps it and reads this. Empty = no guide.")]
         [TextArea(3, 6)] public string empathyGuide;
+        [Tooltip("Optional voiceover of the guide: plays when the card opens. Continue waits until it has finished.")]
+        public AudioClip empathyGuideClip;
 
         [Header("Characters")]
         public List<ActorCue> actorCues = new List<ActorCue>();
@@ -177,6 +183,8 @@ namespace ChildPOV
         public string interactHint;
         [Tooltip("0 = the hint shows straight away.")]
         public float hintAfterSeconds = 0f;
+        [Tooltip("The thing to use only becomes usable after this many seconds (and its prompt only shows then), so the player gets a good look first. 0 = straight away.")]
+        public float interactAfterSeconds = 0f;
         [Range(0.3f, 1f)] public float lookDownThreshold = 0.65f;
         public float lookDownHoldSeconds = 1.2f;
         public Transform reachPoint;
