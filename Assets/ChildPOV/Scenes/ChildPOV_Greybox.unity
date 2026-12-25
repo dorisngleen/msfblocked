@@ -17529,12 +17529,12 @@ MonoBehaviour:
       m_Name: Head Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: b6971745-80ca-4ef4-9bc4-24c874ab96e2
+      m_Id: d67efed6-064f-482a-bec3-9ab4d3a41af8
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: e43d4472-0c63-4367-a4d6-6f97afcf6b07
+        m_Id: b9bcd22e-971a-42e4-844f-254378b8f6c7
         m_Path: <XRHMD>/centerEyePosition
         m_Interactions: 
         m_Processors: 
@@ -17549,12 +17549,12 @@ MonoBehaviour:
       m_Name: Head Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 48ec4a30-3268-41c6-9093-ed38ff493cfc
+      m_Id: a8c07cb8-ee4a-4ca3-be7e-1c1e7b9b82b7
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: ac608690-bb7d-49aa-8811-09b459b09177
+        m_Id: 9921510d-9f13-48d1-b23f-fae5046eb47b
         m_Path: <XRHMD>/centerEyeRotation
         m_Interactions: 
         m_Processors: 
@@ -17569,7 +17569,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: 5995da21-8b9a-44e6-a2f2-4ba3b28932fb
+      m_Id: 23ba7072-49c4-4601-90d6-368ded88a249
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -17579,7 +17579,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 1213704c-8561-4c29-b4ba-4a54803d57c0
+    m_Id: 0c566586-80d8-40b0-a5dd-dda21a0626e4
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17588,7 +17588,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: bf9302c5-b543-46d7-8afb-d325251aa56d
+    m_Id: fef45cfa-7849-4093-b548-c0d028c0294c
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17646,12 +17646,12 @@ MonoBehaviour:
       m_Name: Left Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: 2d02af0d-07a3-4f8b-b38e-55dfaa272cbf
+      m_Id: 7dc87241-7d46-4c9c-a6ee-b2e37436f8cf
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 673aebce-606f-4c21-9a6e-d9fd9f7fd913
+        m_Id: ef61104f-97b9-4d05-a880-c9b2da4c4ee1
         m_Path: <XRController>{LeftHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -17666,12 +17666,12 @@ MonoBehaviour:
       m_Name: Left Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 040e9bd9-f9b3-48b7-8464-b393429cff9a
+      m_Id: d7d018ef-e301-40c7-aada-6b2d36a57aa8
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: fdb8990a-217a-408a-a481-cd2eea06a58b
+        m_Id: 0e320c4a-7289-4198-a8cc-15fc80136177
         m_Path: <XRController>{LeftHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -17686,7 +17686,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: 48259ee9-9a9d-4523-b301-7f5095cb62f9
+      m_Id: dc81143d-afc0-497b-8c04-d62aa3d826c3
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -17696,7 +17696,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: c964eb6b-f8f4-4993-a539-10aec766f929
+    m_Id: dec52c3d-13c5-4247-898c-cc9b58d07ead
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17705,7 +17705,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 8af24c92-0ebb-47b8-92ef-9d2af856dcbd
+    m_Id: 48c824a2-d547-4e7b-a8cb-ff08fc0b5465
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17763,12 +17763,12 @@ MonoBehaviour:
       m_Name: Right Position
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: 6df77f5a-3c5e-4580-a0d3-4438bf42c0db
+      m_Id: 7bf1da33-2c48-4c7c-b0c8-9e5fd30cee1d
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 0cfef43f-7932-4cff-ae23-d112b57a274b
+        m_Id: 715a5d7c-8fe6-4b59-914a-f9eaefb37924
         m_Path: <XRController>{RightHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -17783,12 +17783,12 @@ MonoBehaviour:
       m_Name: Right Rotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: dd962b37-2646-411b-a702-c54f2a721d7b
+      m_Id: 417bbafb-129e-423d-9d94-00f65bbc3f80
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 551e7170-8caa-4493-9e15-d79d6ed0d5a4
+        m_Id: 4f2a6cd8-f3ce-4ea8-8856-6cb5000f38fc
         m_Path: <XRController>{RightHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -17803,7 +17803,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: e964b540-ccb1-412e-94d8-9580aa3001cf
+      m_Id: 50ed8abc-5237-4324-9a3e-cb46a318bc36
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -17813,7 +17813,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: f89d005e-e431-4ea9-a146-4e2099101a36
+    m_Id: 6b2d6b5d-3ecd-485b-82e5-d082e8eb7a88
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -17822,7 +17822,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 65cb7580-f2d8-4072-aa8e-838c95ce7146
+    m_Id: de724e59-5f68-4a68-8c6d-59e2f01797d3
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -18291,7 +18291,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100823}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.8}
+  m_LocalPosition: {x: 0, y: -0.3694, z: 0.8}
   m_LocalScale: {x: 0.0006, y: 0.0006, z: 0.0006}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -18506,7 +18506,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100834}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.8}
+  m_LocalPosition: {x: 0, y: 0.374, z: 0.8}
   m_LocalScale: {x: 0.0006, y: 0.0006, z: 0.0006}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -19078,6 +19078,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1324823803644228720}
+  - {fileID: 431266170}
   m_Father: {fileID: 100857}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &100867
@@ -21055,7 +21056,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 2
-    text: I CAN'T STAND YOU!
+    text: "I CAN'T STAND YOU!"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 1.6
@@ -21066,7 +21067,7 @@ MonoBehaviour:
     mendsHeart: 0
     lookAt: {fileID: 0}
   - speaker: 0
-    text: Mummy... where you going?
+    text: "Mummy... where you going?"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.6
@@ -21075,7 +21076,7 @@ MonoBehaviour:
     thought: 0
     hurt: 0.06
     mendsHeart: 0
-    lookAt: {fileID: 0}
+    lookAt: {fileID: 431266170}
   faceOnArrive: {fileID: 0}
   desktopLookAt: {fileID: 0}
   advanceWhen: 0
@@ -32523,7 +32524,7 @@ MonoBehaviour:
     mendsHeart: 0
     lookAt: {fileID: 0}
   faceOnArrive: {fileID: 0}
-  desktopLookAt: {fileID: 300033}
+  desktopLookAt: {fileID: 100544}
   advanceWhen: 6
   playerActionBeforeDialogue: 0
   seconds: 3
@@ -33845,7 +33846,7 @@ MonoBehaviour:
         m_Calls: []
   lines:
   - speaker: 2
-    text: I CAN'T STAND YOU!
+    text: "I CAN'T STAND YOU!"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 1.6
@@ -33856,7 +33857,7 @@ MonoBehaviour:
     mendsHeart: 0
     lookAt: {fileID: 0}
   - speaker: 0
-    text: Mummy... where you going?
+    text: "Mummy... where you going?"
     clip: {fileID: 0}
     placeholderSeconds: 1.6
     delayBefore: 0.6
@@ -33865,9 +33866,9 @@ MonoBehaviour:
     thought: 0
     hurt: 0.06
     mendsHeart: 0
-    lookAt: {fileID: 0}
+    lookAt: {fileID: 431266170}
   faceOnArrive: {fileID: 0}
-  desktopLookAt: {fileID: 0}
+  desktopLookAt: {fileID: 300456}
   advanceWhen: 0
   playerActionBeforeDialogue: 0
   seconds: 3
@@ -35307,13 +35308,7 @@ MonoBehaviour:
   headsetOffSeconds: 20
   stillSeconds: 90
   holdToStopSeconds: 2
-  stoppedMessage: 'Stopped.
-
-
-    Take a moment. Take a deep breath.
-
-    You can
-    take the headset off whenever you''re ready.'
+  stoppedMessage: "Stopped.\n\nTake a moment. Take a deep breath.\nYou can take the headset off whenever you're ready."
   stoppedSeconds: 8
 --- !u!114 &300524
 MonoBehaviour:
@@ -35660,28 +35655,44 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 100859}
     m_Modifications:
-    - target: {fileID: 307318828372753173, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_Name
-      value: Hair (dark, memory)
-      objectReference: {fileID: 0}
-    - target: {fileID: 2041483497750148643, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: 100c1db2623e5f004d0ec66b36f04bc9, type: 2}
-    - target: {fileID: 2041483497750148643, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_ApplyRootMotion
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2252693341556562624, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: a1ebfcbb07b25219f99741dc9006dda3, type: 2}
-    - target: {fileID: 3626430853438140692, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_Name
-      value: Model (Minimal Poly)
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3980115917439720076, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_IsActive
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
@@ -35696,49 +35707,33 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 1.19048
       objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalPosition.x
+    - target: {fileID: 3626430853438140692, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_Name
+      value: Model (Minimal Poly)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2041483497750148643, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 100c1db2623e5f004d0ec66b36f04bc9, type: 2}
+    - target: {fileID: 2041483497750148643, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
+    - target: {fileID: 2252693341556562624, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: a1ebfcbb07b25219f99741dc9006dda3, type: 2}
+    - target: {fileID: 307318828372753173, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_Name
+      value: Hair (dark, memory)
       objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
+    - target: {fileID: 3980115917439720076, guid: 087c658005d534e9d820022711ea696d, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
+    m_AddedGameObjects: 
     - targetCorrespondingSourceObject: {fileID: 4504991534813187668, guid: 087c658005d534e9d820022711ea696d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2942902672321489729}
@@ -35752,14 +35747,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4504991582505916778}
     m_Modifications:
-    - target: {fileID: 2566096142497378288, guid: 7264da192c7a24e42aeeaec67b19b328, type: 3}
-      propertyPath: m_Name
-      value: Hair (grey, present day)
-      objectReference: {fileID: 0}
-    - target: {fileID: 2566096142497378288, guid: 7264da192c7a24e42aeeaec67b19b328, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2942902743917802826, guid: 7264da192c7a24e42aeeaec67b19b328, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -35800,8 +35787,16 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2566096142497378288, guid: 7264da192c7a24e42aeeaec67b19b328, type: 3}
+      propertyPath: m_Name
+      value: Hair (grey, present day)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2566096142497378288, guid: 7264da192c7a24e42aeeaec67b19b328, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4079248237446417957, guid: 7264da192c7a24e42aeeaec67b19b328, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 02b7d372b02d1138583936e3926cd95f, type: 2}
     m_RemovedComponents: []
@@ -35817,22 +35812,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 100866}
     m_Modifications:
-    - target: {fileID: 569859581733943510, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
-      propertyPath: m_Name
-      value: Model (Minimal Poly)
-      objectReference: {fileID: 0}
-    - target: {fileID: 1324823746263520099, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.13287
-      objectReference: {fileID: 0}
-    - target: {fileID: 1324823746263520099, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.13287
-      objectReference: {fileID: 0}
-    - target: {fileID: 1324823746263520099, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.13287
-      objectReference: {fileID: 0}
     - target: {fileID: 1324823746263520099, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -35872,6 +35851,22 @@ PrefabInstance:
     - target: {fileID: 1324823746263520099, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1324823746263520099, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.13287
+      objectReference: {fileID: 0}
+    - target: {fileID: 1324823746263520099, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.13287
+      objectReference: {fileID: 0}
+    - target: {fileID: 1324823746263520099, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.13287
+      objectReference: {fileID: 0}
+    - target: {fileID: 569859581733943510, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
+      propertyPath: m_Name
+      value: Model (Minimal Poly)
       objectReference: {fileID: 0}
     - target: {fileID: 5891605252934721829, guid: cc2a80c0398894702942d128ccca1dc1, type: 3}
       propertyPath: m_Controller
@@ -35926,6 +35921,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8628162677278332196, guid: 087c658005d534e9d820022711ea696d, type: 3}
   m_PrefabInstance: {fileID: 100861302590}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &566793159
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 431266170}
+  m_Layer: 0
+  m_Name: Mommy - face (look target)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &431266170
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 566793159}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.5, z: 0.06}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 100866}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

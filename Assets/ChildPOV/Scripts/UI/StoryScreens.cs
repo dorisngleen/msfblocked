@@ -28,6 +28,10 @@ namespace ChildPOV
         [Tooltip("The screens stay in view: if the player turns more than Follow Angle away, the screen glides back in front.")]
         public bool followView = true;
         [Range(10f, 60f)] public float followAngle = 30f;
+        [Tooltip("How far below / above level a page may appear, when the player is looking down or up.")]
+        public float maxDownAngle = 35f, maxUpAngle = 20f;
+        [Tooltip("A small restart button in the top left corner of the end board: back to the start screen, choices cleared.")]
+        public bool restartButton = true;
 
         [Header("Voiceovers (optional: drag a recording in and it plays when that screen shows)")]
         public AudioClip startVoice;
@@ -67,12 +71,15 @@ namespace ChildPOV
         readonly List<Graphic> _fade = new List<Graphic>();
         readonly List<float> _alpha = new List<float>();
         readonly List<Graphic> _lines = new List<Graphic>();
+        /// <summary>True when the visitor pressed the restart button on the end board (the story goes back to the start).</summary>
+        public bool RestartRequested { get; private set; }
 
         /// <summary>Show a screen and wait: until its button is used (Start, Warning), or for the given seconds (the end screens).</summary>
         public IEnumerator Show(ScreenKind kind, Transform head, string choiceLines, float seconds, Func<bool> skip, IList<AudioClip> lineClips = null)
         {
             if (kind == ScreenKind.None || head == null) yield break;
-            _fade.Clear(); _alpha.Clear(); _lines.Clear();
+            _fade.Clear(); _alpha.Clear(); _lines.Clear(); RestartRequested = false;
+            StoryInteractable restart = null; RawImage restartDisc = null;
             var root = new GameObject("Screen: " + kind); ChoiceCards.Track(root);
             Spot(head, out var p0, out var r0, out var s0);
             root.transform.SetPositionAndRotation(p0, r0);
@@ -86,7 +93,7 @@ namespace ChildPOV
             {
                 case ScreenKind.Start: button = BuildStart(c, root.transform, out pill); break;
                 case ScreenKind.Warning: button = BuildWarning(c, root.transform, out pill); break;
-                case ScreenKind.EndMessage: BuildEnd(c, choiceLines); break;
+                case ScreenKind.EndMessage: BuildEnd(c, choiceLines); if (restartButton) restart = RestartButton(root.transform, out restartDisc); break;
                 case ScreenKind.ForParents: BuildParents(c); break;
                 case ScreenKind.Choices: button = BuildChoices(c, root.transform, choiceLines, out pill); break;
             }
@@ -148,7 +155,20 @@ namespace ChildPOV
             else
             {
                 float t = 0f;
-                while (t < seconds && !(skip != null && skip())) { t += Time.deltaTime; Follow(root.transform, head); yield return null; }
+                if (restart) { yield return new WaitForSeconds(0.6f); restart.Available = true; }
+                while (t < seconds && !(skip != null && skip()))
+                {
+                    t += Time.deltaTime; Follow(root.transform, head);
+                    if (restart)
+                    {
+                        if (restart.WasUsed) { RestartRequested = true; break; }
+                        bool hi = restart.Highlighted;
+                        restart.transform.localScale = Vector3.one * Mathf.MoveTowards(restart.transform.localScale.x, hi ? 1.15f : 1f, Time.deltaTime * 1.5f);
+                        if (restartDisc) restartDisc.color = hi ? new Color(0.16f, 0.16f, 0.22f, 0.96f) : new Color(0.08f, 0.08f, 0.11f, 0.92f);
+                        if (_restartRing) _restartRing.color = hi ? Color.white : gold;
+                    }
+                    yield return null;
+                }
             }
             if (src && src.isPlaying && (skip != null && skip())) src.Stop();
             yield return FadeAll(1f, 0f, 0.5f);
@@ -161,7 +181,10 @@ namespace ChildPOV
         /// <summary>Where the screen goes: straight ahead (level), closer and smaller if a wall is in the way, so the buttons can always be pointed at.</summary>
         void Spot(Transform head, out Vector3 pos, out Quaternion rot, out float scale)
         {
-            Vector3 fwd = head.forward; fwd.y = 0; if (fwd.sqrMagnitude < 1e-4f) fwd = Vector3.forward; fwd.Normalize();
+            // where the player is looking, but never far up or down (so a page still appears in view if they were looking down at the box)
+            Vector3 flat = head.forward; flat.y = 0; if (flat.sqrMagnitude < 1e-4f) flat = Vector3.forward; flat.Normalize();
+            float pitch = Mathf.Clamp(Mathf.Asin(Mathf.Clamp(head.forward.y, -1f, 1f)) * Mathf.Rad2Deg, -maxDownAngle, maxUpAngle);
+            Vector3 fwd = Quaternion.AngleAxis(-pitch, Vector3.Cross(Vector3.up, flat)) * flat;
             rot = Quaternion.LookRotation(fwd, Vector3.up);
             float d = distance;
             foreach (float x in new[] { 0f, -0.8f, 0.8f })
@@ -179,8 +202,8 @@ namespace ChildPOV
             if (!followView || head == null) return;
             if (!_gliding)
             {
-                Vector3 f = head.forward; f.y = 0; Vector3 to = root.position - head.position; to.y = 0;
-                bool away = f.sqrMagnitude > 1e-4f && Vector3.Angle(f, to) > followAngle;
+                Vector3 to = root.position - head.position;
+                bool away = Vector3.Angle(head.forward, to) > followAngle;   // up, down or to the side
                 bool moved = Mathf.Abs(to.magnitude - distance * root.localScale.x) > 0.5f;
                 if (away || moved) { _gliding = true; Spot(head, out _toPos, out _toRot, out _toScale); }
             }
@@ -239,7 +262,7 @@ namespace ChildPOV
             var col = b.AddComponent<BoxCollider>(); col.isTrigger = true; col.size = new Vector3(size.x * unit, size.y * unit, 0.03f);
             var bc = UIKit.MakeCanvas("Button", b.transform, Vector3.zero, size, unit, 132);
             pill = Add(UIKit.Panel("Pill", bc.transform, UIKit.Rounded, gold, size, Vector2.zero, sliced: true));
-            pill.pixelsPerUnitMultiplier = 0.45f;   // fully round ends
+            pill.pixelsPerUnitMultiplier = 40f / (size.y * 0.5f);   // a true pill: the rounded sprite's 40 px corners become exactly half the height
             Words("Text", bc.transform, UIKit.Bold, 40, new Color(0.1f, 0.09f, 0.07f), TextAnchor.MiddleCenter, size, Vector2.zero, label);
             var it = b.AddComponent<StoryInteractable>();
             it.prompt = label; it.showMarker = false; it.showPrompt = false; it.holdWhenUsed = false; it.reusable = false; it.onlyWhenStoryAsks = false;
@@ -256,9 +279,9 @@ namespace ChildPOV
             var logoTex = UIKit.Picture("logo");
             float lh = 560f, lw = logoTex ? lh * logoTex.width / logoTex.height : lh;
             Pic("Logo", c, "logo", new Vector2(lw, lh), new Vector2(-800 + 120 + lw * 0.5f, 450 - 40 - lh * 0.5f));
-            Words("Tagline", c, UIKit.Regular, 38, cream, TextAnchor.MiddleLeft, new Vector2(700, 60), new Vector2(-800 + 136 + 350, -222), tagline);
-            Words("Hint", c, UIKit.Regular, 26, new Color(0.81f, 0.77f, 0.71f), TextAnchor.MiddleLeft, new Vector2(700, 40), new Vector2(-800 + 136 + 350, -418), beginHint);
-            return Button(c, root, beginLabel, new Vector2(-800 + 136 + 122, -333), new Vector2(244, 96), out pill);
+            Words("Tagline", c, UIKit.Regular, 38, cream, TextAnchor.MiddleLeft, new Vector2(700, 60), new Vector2(-800 + 136 + 350, -198), tagline);
+            Words("Hint", c, UIKit.Regular, 26, new Color(0.81f, 0.77f, 0.71f), TextAnchor.MiddleLeft, new Vector2(700, 40), new Vector2(-800 + 136 + 350, -358), beginHint);
+            return Button(c, root, beginLabel, new Vector2(-800 + 136 + 122, -276), new Vector2(244, 96), out pill);
         }
 
         StoryInteractable BuildWarning(Transform c, Transform root, out Image pill)
@@ -275,6 +298,31 @@ namespace ChildPOV
                 Words("Line " + (i + 1), c, UIKit.Regular, 34, cream, TextAnchor.MiddleLeft, new Vector2(1100, 110), new Vector2(-536 + 550, ys[i]), lines[i]);
             }
             return Button(c, root, readyLabel, new Vector2(0, -190), new Vector2(316, 96), out pill);
+        }
+
+        /// <summary>A small round button with a restart arrow, top left of the page.</summary>
+        RawImage _restartRing;
+        StoryInteractable RestartButton(Transform root, out RawImage disc)
+        {
+            var b = new GameObject("Restart"); ChoiceCards.Track(b);
+            b.SetActive(false);
+            b.transform.SetParent(root, false);
+            Vector2 pos = new Vector2(-800 + 70, 450 - 70);
+            b.transform.localPosition = new Vector3(pos.x * unit, pos.y * unit, -0.01f);
+            var col = b.AddComponent<BoxCollider>(); col.isTrigger = true; col.size = new Vector3(100 * unit, 100 * unit, 0.03f);
+            var bc = UIKit.MakeCanvas("Restart", b.transform, Vector3.zero, new Vector2(100, 100), unit, 132);
+            // like the empathy bell: a dark circle, a thin gold ring, a white icon
+            disc = Add(UIKit.Picture("Disc", bc.transform, UIKit.Picture("disc"), new Vector2(84, 84), Vector2.zero));
+            disc.color = new Color(0.08f, 0.08f, 0.11f, 0.92f);
+            _restartRing = Add(UIKit.Picture("Ring", bc.transform, UIKit.Picture("ring"), new Vector2(88, 88), Vector2.zero));
+            _restartRing.color = gold;
+            Add(UIKit.Picture("Icon", bc.transform, UIKit.Picture("icon_restart"), new Vector2(46, 46), Vector2.zero));
+            var it = b.AddComponent<StoryInteractable>();
+            it.prompt = "Start again"; it.showMarker = false; it.showPrompt = true; it.holdWhenUsed = false; it.reusable = false; it.onlyWhenStoryAsks = false;
+            it.maxDistance = 4f;
+            b.SetActive(true);
+            it.Available = false;
+            return it;
         }
 
         /// <summary>What you chose: one line for each choice, appearing one after another, then a button to the end board.</summary>

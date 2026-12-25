@@ -285,6 +285,7 @@ namespace ChildPOV
                 _black = true;
                 if (fader) fader.HideCard();
                 yield return _screens.Show(beat.screen, player.head, echo, beat.cardSeconds, () => _skip, EchoClips(beat));
+                if (_screens.RestartRequested) { StartCoroutine(RestartNextFrame()); yield break; }
                 echo = null;
             }
             if (!string.IsNullOrEmpty(echo)) cardList.Add(echo);
@@ -439,7 +440,10 @@ namespace ChildPOV
         IEnumerator Glide(StoryBeat beat)
         {
             if (beat.glideDelay > 0) yield return new WaitForSeconds(beat.glideDelay);
-            yield return player.GlideAlong(beat.glidePath, beat.glideSpeed, true);
+            // Face the way we're going, unless the beat has its own look (then that wins, e.g. Mummy and Daddy as I come out of my room)
+            yield return player.GlideAlong(beat.glidePath, beat.glideSpeed, beat.desktopLookAt == null);
+            // In the headset the view can't be turned for the player: on arrival, turn the whole rig once so they face the beat's look
+            if (beat.desktopLookAt && player.HeadsetActive && _lookBeat == beat) player.FaceNow(beat.desktopLookAt.position);
         }
 
         /// <summary>Dragged by the hand: trail behind the puller while their cues run, then settle on the last path point.</summary>
@@ -462,7 +466,8 @@ namespace ChildPOV
                     float step = Mathf.Min(slack, Mathf.Max(slack * 6f, 0.5f) * Time.deltaTime, 2.2f * Time.deltaTime);
                     player.rigRoot.position += to.normalized * step;
                 }
-                player.LookTowards(who.position + Vector3.up * 1.2f);
+                // look at Daddy while he pulls, unless a line is turning the view somewhere else (e.g. back at the lost shoe)
+                if (!(_lookRunning == beat && _lookTarget)) player.LookTowards(who.position + Vector3.up * 1.2f);
                 yield return null;
             }
             if (beat.glidePath.Count > 0)
@@ -573,6 +578,8 @@ namespace ChildPOV
         // ---------- helpers ----------
 
         /// <summary>The lines of a beat's Choice Echoes that match what the player chose, joined into one card.</summary>
+        IEnumerator RestartNextFrame() { yield return null; Play(0); }
+
         /// <summary>The voiceovers of the echo lines that match the player's choices, in the same order as EchoText.</summary>
         List<AudioClip> EchoClips(StoryBeat beat)
         {
