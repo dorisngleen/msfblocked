@@ -78,7 +78,7 @@ namespace ChildPOV
         public IEnumerator Show(ScreenKind kind, Transform head, string choiceLines, float seconds, Func<bool> skip, IList<AudioClip> lineClips = null)
         {
             if (kind == ScreenKind.None || head == null) yield break;
-            _fade.Clear(); _alpha.Clear(); _lines.Clear(); RestartRequested = false;
+            _fade.Clear(); _alpha.Clear(); _lines.Clear(); RestartRequested = false; _holdStill = false;
             StoryInteractable restart = null; RawImage restartDisc = null;
             var root = new GameObject("Screen: " + kind); ChoiceCards.Track(root);
             Spot(head, out var p0, out var r0, out var s0);
@@ -145,6 +145,7 @@ namespace ChildPOV
                 while (!button.WasUsed && !(skip != null && skip()))
                 {
                     t += Time.deltaTime;
+                    _holdStill = button.Highlighted;
                     Follow(root.transform, head);
                     bool hi = button.Highlighted;
                     button.transform.localScale = Vector3.one * Mathf.MoveTowards(button.transform.localScale.x, hi ? 1.08f : 1f, Time.deltaTime * 1.5f);
@@ -156,9 +157,12 @@ namespace ChildPOV
             {
                 float t = 0f;
                 if (restart) { yield return new WaitForSeconds(0.6f); restart.Available = true; }
-                while (t < seconds && !(skip != null && skip()))
+                // with a restart button the end board stays until it's pressed (Event Mode still starts over when the headset comes off)
+                while ((restart || t < seconds) && !(skip != null && skip()))
                 {
-                    t += Time.deltaTime; Follow(root.transform, head);
+                    t += Time.deltaTime;
+                    _holdStill = restart && restart.Highlighted;
+                    Follow(root.transform, head);
                     if (restart)
                     {
                         if (restart.WasUsed) { RestartRequested = true; break; }
@@ -176,7 +180,17 @@ namespace ChildPOV
             Destroy(root);
         }
 
-        bool _gliding; Vector3 _toPos; Quaternion _toRot; float _toScale;
+        bool _gliding, _holdStill; Vector3 _toPos; Quaternion _toRot; float _toScale;
+
+        /// <summary>Is the view (the centre dot) on the page, anywhere from corner to corner? Then it stays still, so a corner button can be aimed at.</summary>
+        bool LookingAtPage(Transform root, Transform head)
+        {
+            var plane = new Plane(root.forward, root.position);
+            var ray = new Ray(head.position, head.forward);
+            if (!plane.Raycast(ray, out float d) || d <= 0f) return false;
+            Vector3 local = root.InverseTransformPoint(ray.GetPoint(d)) / unit;   // canvas units
+            return Mathf.Abs(local.x) <= 800f && Mathf.Abs(local.y) <= 450f;
+        }
 
         /// <summary>Where the screen goes: straight ahead (level), closer and smaller if a wall is in the way, so the buttons can always be pointed at.</summary>
         void Spot(Transform head, out Vector3 pos, out Quaternion rot, out float scale)
@@ -203,7 +217,8 @@ namespace ChildPOV
             if (!_gliding)
             {
                 Vector3 to = root.position - head.position;
-                bool away = Vector3.Angle(head.forward, to) > followAngle;   // up, down or to the side
+                bool away = Vector3.Angle(head.forward, to) > followAngle && !LookingAtPage(root, head);   // up, down or to the side, and not looking at any part of it
+                if (_holdStill) away = false;   // pointing at one of its buttons: never move it out from under the dot
                 bool moved = Mathf.Abs(to.magnitude - distance * root.localScale.x) > 0.5f;
                 if (away || moved) { _gliding = true; Spot(head, out _toPos, out _toRot, out _toScale); }
             }

@@ -95,7 +95,7 @@ Select the **Story** object in the scene. Its children are the beats, one per st
 | 5 | Shoes at the main door. Daddy: "Quickly, wear your shoes." Then two cards: **Ask Daddy for help** or **Try it myself** | Use your shoes, then pick a card |
 | 5a | *Ask:* "Daddy... help me tie?" (the view goes up to Daddy's face) "No time! Do it yourself, quickly!" Then back down to the shoes / *Myself:* "I can do it... I big already." | Listen |
 | 5b | Daddy steps outside. You kneel and fumble at the laces and only tangle them. He shouts at you to hurry. Then the empathy bell | Watch, then tap the bell |
-| 6 | Dragged down the corridor, a shoe slips off: "Daddy! I haven't wear!" "Daddy... why are you and Mummy fighting?" | Pulled along |
+| 6 | Dragged down the corridor, the shoes left tangled at the door: "Daddy! I haven't wear!" Daddy: "Shhh! Keep quiet!" "Daddy... why are you and Mummy fighting?" | Pulled along |
 | 7 | At the lift you stand side by side, Daddy on your right. In the lift he presses the button, then turns to you, right in front of you (the view goes to his face), and vents about Mommy. Then two cards: **Stay quiet** or **Say sorry** | Pick a card (10 s countdown, then you stay quiet) |
 | 7a | *Sorry:* "Okay... sorry..." / *Quiet:* "I don't want to make Daddy angry." Daddy says nothing either way. Then the empathy bell | Listen, then tap the bell |
 | 8 | Everything goes white, then you're back in the emptied flat as a teenager, already facing Daddy at the main door, holding the box with your old shoes and looking down at it | Nothing, just watch |
