@@ -3441,7 +3441,7 @@ GameObject:
   - component: {fileID: 100225}
   - component: {fileID: 100226}
   m_Layer: 0
-  m_Name: Kids Table
+  m_Name: Beanbag
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3455,13 +3455,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100222}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.1, y: 0.25, z: 9.2}
+  m_LocalRotation: {x: -0, y: 0.4101534, z: -0, w: 0.91201663}
+  m_LocalPosition: {x: 6.009891, y: 0.25, z: 9.3442335}
   m_LocalScale: {x: 0.7, y: 0.25, z: 0.7}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 100196}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 48.429, z: 0}
 --- !u!33 &100224
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -3477,7 +3477,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 100222}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
