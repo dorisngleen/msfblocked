@@ -18442,7 +18442,7 @@ MonoBehaviour:
     turnClockwise: 0
   - speaker: 2
     text: Where do you always go, why are you always out?
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 77ce6768b8df647489ce059c95d73695, type: 3}
     placeholderSeconds: 3.8
     delayBefore: 0.3
     holdAfter: 0.5
@@ -18455,7 +18455,7 @@ MonoBehaviour:
   - speaker: 1
     text: I'm outside trying to put food on the table and caring for our bloody family
       lah!
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 33b28ad28babb554490d076ee5cc0e0d, type: 3}
     placeholderSeconds: 6.1
     delayBefore: 0.2
     holdAfter: 0.5
@@ -18909,7 +18909,7 @@ MonoBehaviour:
   lines:
   - speaker: 2
     text: I CAN'T STAND YOU!
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: e3c89de8a16e8024fa8772bf7bbea7c4, type: 3}
     placeholderSeconds: 1.6
     delayBefore: 1.6
     holdAfter: 0.5
@@ -19107,7 +19107,7 @@ MonoBehaviour:
   lines:
   - speaker: 1
     text: Let's go.
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 9d9ef0dab2f728941a52f0654211ecea, type: 3}
     placeholderSeconds: 1.6
     delayBefore: 1.2
     holdAfter: 0.5
@@ -19131,7 +19131,7 @@ MonoBehaviour:
     turnClockwise: 0
   - speaker: 1
     text: Don't ask so much. Come.
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: f371dd0f515d4b94eb740f8bd5ac1197, type: 3}
     placeholderSeconds: 1.9
     delayBefore: 0.3
     holdAfter: 0.5
@@ -19301,7 +19301,7 @@ MonoBehaviour:
   lines:
   - speaker: 1
     text: Quickly, wear your shoes.
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 32d50dc66fa0f5849ab31fea78484e2d, type: 3}
     placeholderSeconds: 1.6
     delayBefore: 0.3
     holdAfter: 0.5
@@ -19477,7 +19477,7 @@ MonoBehaviour:
     turnClockwise: 0
   - speaker: 1
     text: Shhh! Keep quiet!
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: eb16618773df1c3499d0ad98613186d8, type: 3}
     placeholderSeconds: 1.6
     delayBefore: 0.3
     holdAfter: 0.5
@@ -19703,7 +19703,7 @@ MonoBehaviour:
     turnClockwise: 0
   - speaker: 1
     text: WHO SAYS WE'RE FIGHTING
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: af0b6efb55c088142bef0727de037562, type: 3}
     placeholderSeconds: 1.6
     delayBefore: 0.4
     holdAfter: 0.5
@@ -19715,7 +19715,7 @@ MonoBehaviour:
     turnClockwise: 0
   - speaker: 1
     text: She's always arguing with me about so many pointless things..
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 1375abeda21ded84ba457fb15b25be2a, type: 3}
     placeholderSeconds: 3.8
     delayBefore: 0.4
     holdAfter: 0.5
@@ -30588,7 +30588,7 @@ MonoBehaviour:
   - speaker: 2
     text: Walao, you can't even pick your own kid up from school... what kind of
       husband are you??
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 4d00ed2e10866e5458b6349d859e6282, type: 3}
     placeholderSeconds: 6.5
     delayBefore: 0.2
     holdAfter: 0.5
@@ -30612,7 +30612,7 @@ MonoBehaviour:
     turnClockwise: 0
   - speaker: 1
     text: It was one bloody time, stop bringing it up leh!
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: cb4ae5524a94602419d29280f14e6d81, type: 3}
     placeholderSeconds: 3.8
     delayBefore: 0.2
     holdAfter: 0.5
@@ -30624,7 +30624,7 @@ MonoBehaviour:
     turnClockwise: 0
   - speaker: 1
     text: STOP PRETENDING TO BE THE VICTIM! YOU NEVER ONCE OFFERED TO HELP!
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: a446e926fa05547448dffc60eacb8484, type: 3}
     placeholderSeconds: 4.6
     delayBefore: 0.2
     holdAfter: 0.5
@@ -30636,7 +30636,7 @@ MonoBehaviour:
     turnClockwise: 0
   - speaker: 2
     text: IT'S ALWAYS EVERYONE'S FAULT BUT YOURS! YOU NEVER ADMIT IT'S YOUR FAULT!
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: d278dd7a4b5ffa143835d8d369f3bc02, type: 3}
     placeholderSeconds: 4.6
     delayBefore: 0.2
     holdAfter: 0.5
@@ -31011,7 +31011,7 @@ MonoBehaviour:
   - speaker: 2
     text: Walao, you can't even pick your own kid up from school... what kind of
       husband are you??
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 4d00ed2e10866e5458b6349d859e6282, type: 3}
     placeholderSeconds: 6.5
     delayBefore: 1.2
     holdAfter: 0.5
@@ -31035,7 +31035,7 @@ MonoBehaviour:
     turnClockwise: 0
   - speaker: 1
     text: STOP PRETENDING TO BE THE VICTIM! YOU NEVER ONCE OFFERED TO HELP!
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: a446e926fa05547448dffc60eacb8484, type: 3}
     placeholderSeconds: 4.6
     delayBefore: 0.3
     holdAfter: 0.5
@@ -31771,7 +31771,7 @@ MonoBehaviour:
   lines:
   - speaker: 2
     text: I CAN'T STAND YOU!
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: e3c89de8a16e8024fa8772bf7bbea7c4, type: 3}
     placeholderSeconds: 1.6
     delayBefore: 1.6
     holdAfter: 0.5
@@ -32123,7 +32123,7 @@ MonoBehaviour:
     turnClockwise: 0
   - speaker: 1
     text: No time! Do it yourself, quickly!
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 94a5f61a9f4111249b0fc67a8cc24dcb, type: 3}
     placeholderSeconds: 2.3
     delayBefore: 0.4
     holdAfter: 0.5
@@ -32433,7 +32433,7 @@ MonoBehaviour:
     turnClockwise: 0
   - speaker: 1
     text: Faster...
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: c3206190425533245ab3ff3c8e679c15, type: 3}
     placeholderSeconds: 1.6
     delayBefore: 0.6
     holdAfter: 0.5
@@ -32445,7 +32445,7 @@ MonoBehaviour:
     turnClockwise: 0
   - speaker: 1
     text: HURRY UP!
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: dd77070224c686440ae421616923c70c, type: 3}
     placeholderSeconds: 1.6
     delayBefore: 0.8
     holdAfter: 0.5
@@ -32932,7 +32932,7 @@ MonoBehaviour:
   lines:
   - speaker: 1
     text: Eh, faster leh! Movers are here liao..
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: b144b609c026999439358c97b0ae8fb1, type: 3}
     placeholderSeconds: 2.7
     delayBefore: 0.6
     holdAfter: 0.5
@@ -45510,9 +45510,9 @@ MonoBehaviour:
   maxDownAngle: 35
   maxUpAngle: 20
   restartButton: 1
-  startVoice: {fileID: 0}
-  warningVoice: {fileID: 0}
-  endMessageVoice: {fileID: 0}
+  startVoice: {fileID: 8300000, guid: db1897a97ee105c4a91b6d80c5c1d50b, type: 3}
+  warningVoice: {fileID: 8300000, guid: a933d586b9cad914eb9e2552b4fb2f94, type: 3}
+  endMessageVoice: {fileID: 8300000, guid: f6ebc208d40150e4d811316d16943dd1, type: 3}
   forParentsVoice: {fileID: 0}
   voiceVolume: 1
   tagline: A story through a child's eyes
